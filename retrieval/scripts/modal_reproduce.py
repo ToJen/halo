@@ -25,7 +25,8 @@ if CHECKOUT:
     image = image.add_local_dir(CHECKOUT, "/repo")
 
 
-@app.function(image=image, gpu="H100", timeout=60 * 60)
+# "H100!" pins the GPU type: a plain "H100" request may be served by an H200 (billed at the H100 rate).
+@app.function(image=image, gpu="H100!", timeout=60 * 60)
 def reproduce() -> dict:
     import subprocess
     import time
