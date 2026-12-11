@@ -1,0 +1,154 @@
+{
+ "leakage": {
+  "test-vs-dev": {
+   "docs_compared": [
+    3352,
+    1426
+   ],
+   "doc_exact_dupes": 0,
+   "doc_minhash_jaccard_ge_0.8": 0,
+   "doc_cosine_gt_0.95": 67,
+   "doc_max_cosine_p99": 0.9776104688644409,
+   "doc_max_cosine_max": 0.9888632893562317,
+   "query_exact_dupes": 3,
+   "query_cosine_gt_0.95": 15,
+   "query_same_need": 24
+  },
+  "test-vs-train": {
+   "docs_compared": [
+    3352,
+    6705
+   ],
+   "doc_exact_dupes": 0,
+   "doc_minhash_jaccard_ge_0.8": 0,
+   "doc_cosine_gt_0.95": 436,
+   "doc_max_cosine_p99": 0.9776900410652161,
+   "doc_max_cosine_max": 0.9934298396110535,
+   "query_exact_dupes": 25,
+   "query_cosine_gt_0.95": 148,
+   "query_same_need": 251
+  },
+  "dev-vs-train": {
+   "docs_compared": [
+    1426,
+    6705
+   ],
+   "doc_exact_dupes": 0,
+   "doc_minhash_jaccard_ge_0.8": 0,
+   "doc_cosine_gt_0.95": 192,
+   "doc_max_cosine_p99": 0.9672929048538208,
+   "doc_max_cosine_max": 0.9955969452857971,
+   "query_exact_dupes": 11,
+   "query_cosine_gt_0.95": 83,
+   "query_same_need": 170
+  }
+ },
+ "dropped_for_leakage": {
+  "test": {
+   "docs": 0,
+   "queries": 0
+  },
+  "dev": {
+   "docs": 67,
+   "queries": 34
+  },
+  "train": {
+   "docs": 535,
+   "queries": 530
+  }
+ },
+ "test": {
+  "docs": 3352,
+  "queries": 581,
+  "qrels": 11120,
+  "queries_dropped_no_relevant": 0,
+  "queries_dropped_overlap_recheck": 0,
+  "query_overlap_with_target_mean": 0.4072640455761344,
+  "qtype": {
+   "contradiction": 103,
+   "numeric": 122,
+   "temporal": 51,
+   "semantic": 62,
+   "multi": 136,
+   "catfeat": 107
+  },
+  "domain_docs": {
+   "products": 461,
+   "jobs": 661,
+   "grants": 520,
+   "rentals": 416,
+   "events": 653,
+   "recipes": 641
+  },
+  "corrected_docs": 523,
+  "queries_multi_positive": 581,
+  "mean_relevant": 19.139414802065403,
+  "median_relevant": 17.0,
+  "queries_with_hard_negatives": 581,
+  "groups": 178
+ },
+ "dev": {
+  "docs": 1359,
+  "queries": 305,
+  "qrels": 2784,
+  "queries_dropped_no_relevant": 0,
+  "queries_dropped_overlap_recheck": 0,
+  "query_overlap_with_target_mean": 0.38346457019926405,
+  "qtype": {
+   "multi": 85,
+   "temporal": 33,
+   "semantic": 26,
+   "numeric": 55,
+   "catfeat": 63,
+   "contradiction": 43
+  },
+  "domain_docs": {
+   "events": 265,
+   "recipes": 257,
+   "jobs": 293,
+   "rentals": 136,
+   "products": 192,
+   "grants": 216
+  },
+  "corrected_docs": 207,
+  "queries_multi_positive": 302,
+  "mean_relevant": 9.127868852459017,
+  "median_relevant": 8.0,
+  "queries_with_hard_negatives": 296,
+  "groups": 108
+ },
+ "train": {
+  "docs": 6170,
+  "queries": 2227,
+  "qrels": 58129,
+  "queries_dropped_no_relevant": 4,
+  "queries_dropped_overlap_recheck": 0,
+  "query_overlap_with_target_mean": 0.40419627127665203,
+  "qtype": {
+   "multi": 633,
+   "semantic": 114,
+   "catfeat": 379,
+   "temporal": 249,
+   "contradiction": 444,
+   "numeric": 408
+  },
+  "domain_docs": {
+   "events": 1186,
+   "products": 1036,
+   "jobs": 1210,
+   "rentals": 518,
+   "grants": 1085,
+   "recipes": 1135
+  },
+  "corrected_docs": 910,
+  "queries_multi_positive": 2210,
+  "mean_relevant": 26.101930848675348,
+  "median_relevant": 20.0,
+  "queries_with_hard_negatives": 2185,
+  "groups": 823,
+  "triplet_rows": 4800,
+  "pair_rows": 2227,
+  "p_other_row_positive_is_relevant_cross_group": 0.0038,
+  "p_two_rows_same_group": 0.001
+ }
+}

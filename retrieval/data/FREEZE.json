@@ -1,0 +1,28 @@
+{
+ "frozen_at_utc": "2026-12-11T20:29:39Z",
+ "statement": "Frozen before any training. dev/ and test/ are read-only and never edited after this point; a change makes a new version. Labels are computed by code from the records.",
+ "sources": {
+  "gen/schema.py": "31e9e3d9d88bb93874e99371c99c653f1b184138a304ed144eb6279ffba291ee",
+  "gen/build.py": "7479c046c1b5d850041bfb15ae6585640a2aff599403abd236cf20d21bc72f61",
+  "gen/finalize.py": "da4f6b7c61b65d1dd53b8ccdbb50c1e592dc3bde71aa8a35f6c8b474aee4343d",
+  "gen/modal_gen.py": "1b01e9ebb12a91b9212e15b570404d4ae9bac6b391c3c00090d2145715f3e3fa"
+ },
+ "files": {
+  "test/corpus.jsonl": "a14a77ee134ed92f93b49388463223bab723c0f6b5b99990202715b25ed969db",
+  "test/qrels.tsv": "ae21ad860047f4d0044ecde64011494ef7f12e1bb4d8982132bfda55c2910407",
+  "test/queries.jsonl": "31b7d3e78830d86c1b3aaf8eef6fb7cca03deaf7e2a59ed11ca7b48b4fac81b4",
+  "test/records.jsonl": "04d994cb36d7a3c1ff902a0bf4c7343faa4da00f8eab6480a987a7b5457336eb",
+  "dev/corpus.jsonl": "42917be66fed03a6e728c069567db10a1bd48cd4521c4822db1e9806b1f8c4cd",
+  "dev/qrels.tsv": "d606f57dbead1de413933eaace1e0ff8a8343a9c9b9ad74c8bac8a96ffde5845",
+  "dev/queries.jsonl": "77e4dcbbd0e02083090d39ca53836aa5960824c5f3007030ff5432b8077d3839",
+  "dev/records.jsonl": "3063238ab607482652ac34c5bea7d0f8f666f5c305d8f3fc4bf253112224ffea",
+  "train/corpus.jsonl": "34528cdbae5e7d2e9f60d2824c8e1dc95bee78292331fa2aa7597ae44f985df9",
+  "train/qrels.tsv": "daf062ccf75416e1b2e5ccd6d2a1506d6b93beade61c7ef0d30caa24edea54b6",
+  "train/queries.jsonl": "4f5d703d126ebd2ca457bb1997ba70632d343b2968105ff9fb24d6028023f02b",
+  "train/records.jsonl": "e0175a88d3781b21466273601133e3aafaa20457a3ef20af8b09b789bdfa6711",
+  "train/train_pairs.jsonl": "4ec4ad453edf55a66ddbb3c86db422283d26900d725edd111dc5482d69ac803a",
+  "train/train_triplets.jsonl": "729edc6a21b2020422667f2bc7cf94305f83b124aa76e1faf6a04380a78364a7",
+  "train/train_triplets.meta.jsonl": "bfd53152f222d22075a7f918a76c4091b1ce43fe37d5b5fe7ecd1659c929a58b",
+  "SUMMARY.json": "fbac771fe772a00a0ddf8d9981d6cc522b2a50d511f109bb28ce406b99715206"
+ }
+}

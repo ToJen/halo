@@ -1,0 +1,59 @@
+# Halo 1.3.0 embedding LoRA on google/embeddinggemma-2, one GPU (no EP/TP/FSDP2): the config of the submitted run.
+# Identical to the trained config except three lines: `dataset` is repo-relative (the run read the same frozen file,
+# sha256 729edc6a..., from a container path), `output_dir` is repo-relative (reproduce.sh overrides it), and
+# `model_revision` pins the Hub snapshot the run loaded (f9972ac2, still Hub main on 2026-12-11).
+# Derived from examples/embedding/qwen3/embedding-qwen3-4b-nq.yaml (MNRL, no_duplicates sampler).
+# Launch from the repository root:
+#   python scripts/training/embedding.py retrieval/recipes/embeddinggemma2-retrieval-lora.yaml \
+#       --output_dir=<new dir> --report_to=none
+# Then: retrieval/scripts/clean_export.py on checkpoint-142 (epoch 1, selected on dev) and
+# retrieval/scripts/interpolate.py --alpha 0.5 (see retrieval/README.md). bash retrieval/scripts/reproduce.sh does all.
+
+# --- Model ---
+model_name_or_path: google/embeddinggemma-2
+model_revision: f9972ac22e696a105c482202646979e33e4b5a1e
+# attn_implementation: leave UNSET. `sdpa` fails at load (the Gemma4AudioModel tower is eager-only and Halo has no
+# per-tower handling for model_type embedding_gemma2); a flash label cannot run the text tower's head_dim-512 layers.
+
+# --- Dataset ---
+dataset: retrieval/data/train/train_triplets.jsonl   # frozen (data/FREEZE.json), columns anchor, positive, negative
+test_size: 0.05                                       # Halo's own fixed-seed split: 240 rows for the loss monitor
+prompts:                                              # EmbeddingGemma's query/document prompts, per column
+  anchor: "task: search result | query: "
+  positive: "title: none | text: "
+  negative: "title: none | text: "
+
+# --- Training ---
+per_device_train_batch_size: 32     # MNRL in-batch negatives: bigger is better; 32 is the tested value
+per_device_eval_batch_size: 32
+num_train_epochs: 3
+gradient_accumulation_steps: 1      # does not grow the MNRL negative pool
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.01
+seed: 42
+
+# --- Embedding-specific ---
+loss_type: mnrl
+matryoshka_dimensions: [768, 512, 256, 128]
+pooling_mode: mean
+normalize_embeddings: true
+max_length: 256                     # documents are 33-107 words
+batch_sampler: no_duplicates
+dataloader_drop_last: true
+
+# --- LoRA: attention + MLP projections of the text tower only (regex, PEFT fullmatch on the module path) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: checkpoints/embeddinggemma2-retrieval-lora   # must be new or empty
+eval_strategy: epoch
+save_strategy: epoch
+save_total_limit: 3
+report_to: none
+logging_steps: 5
