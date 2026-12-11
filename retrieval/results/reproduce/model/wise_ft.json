@@ -1,0 +1,26 @@
+{
+ "alpha": 0.5,
+ "formula": "base + alpha * (trained - base) on language_model.*",
+ "base_weights_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+ "trained_weights_sha256": "a98d385cac2f63e53cbb745117b43c4292e8ae517c9aab062e80e5b78b71602d",
+ "base": "google/embeddinggemma-2@f9972ac22e696a105c482202646979e33e4b5a1e",
+ "trained": "/tmp/rr-reproduce/export-epoch1",
+ "n_interpolated_fp32": 168,
+ "n_text_unchanged_bf16": 245,
+ "n_other_base": 963,
+ "weights_sha256": "c86e178e4403363251032758766bc7f61065ce02a36b72f100ca71a48cf4d77d",
+ "weights_bytes": 1723796616,
+ "reload_dtype": "torch.float32",
+ "reload_max_abs_err_text_formula": 0.0,
+ "reload_max_abs_err_vision_vs_base": 0.0,
+ "reload_norms": [
+  0.9999999403953552,
+  1.0
+ ],
+ "modules": [
+  "Transformer",
+  "Pooling",
+  "Normalize"
+ ],
+ "prompts_query": "task: search result | query: "
+}

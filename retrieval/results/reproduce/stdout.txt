@@ -1,0 +1,440 @@
+1.62'}
+
+ 54%|█████▍    | 230/426 [01:28<01:07,  2.91it/s]
+ 54%|█████▍    | 231/426 [01:28<01:07,  2.87it/s]
+ 54%|█████▍    | 232/426 [01:29<01:08,  2.85it/s]
+ 55%|█████▍    | 233/426 [01:29<01:07,  2.85it/s]
+ 55%|█████▍    | 234/426 [01:29<01:06,  2.89it/s]
+ 55%|█████▌    | 235/426 [01:30<01:06,  2.86it/s]
+                                                 
+{'loss': '0.6854', 'grad_norm': '8.75', 'learning_rate': '4.575e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.3418', 'embed/triplet_margin': '0.291', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.655'}
+
+ 55%|█████▌    | 235/426 [01:30<01:06,  2.86it/s]
+ 55%|█████▌    | 236/426 [01:30<01:04,  2.93it/s]
+ 56%|█████▌    | 237/426 [01:30<01:04,  2.94it/s]
+ 56%|█████▌    | 238/426 [01:31<01:04,  2.90it/s]
+ 56%|█████▌    | 239/426 [01:31<01:03,  2.92it/s]
+ 56%|█████▋    | 240/426 [01:31<01:04,  2.90it/s]
+                                                 
+{'loss': '0.6962', 'grad_norm': '8.25', 'learning_rate': '4.383e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.4082', 'embed/triplet_margin': '0.1738', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.69'}
+
+ 56%|█████▋    | 240/426 [01:31<01:04,  2.90it/s]
+ 57%|█████▋    | 241/426 [01:32<01:03,  2.90it/s]
+ 57%|█████▋    | 242/426 [01:32<01:03,  2.90it/s]
+ 57%|█████▋    | 243/426 [01:32<01:03,  2.90it/s]
+ 57%|█████▋    | 244/426 [01:33<01:03,  2.86it/s]
+ 58%|█████▊    | 245/426 [01:33<01:03,  2.85it/s]
+                                                 
+{'loss': '0.765', 'grad_norm': '4.156', 'learning_rate': '4.191e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.6133', 'embed/neg_cos_sim': '0.3672', 'embed/triplet_margin': '0.2451', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.725'}
+
+ 58%|█████▊    | 245/426 [01:33<01:03,  2.85it/s]
+ 58%|█████▊    | 246/426 [01:33<01:02,  2.87it/s]
+ 58%|█████▊    | 247/426 [01:34<01:02,  2.87it/s]
+ 58%|█████▊    | 248/426 [01:34<01:02,  2.85it/s]
+ 58%|█████▊    | 249/426 [01:34<01:02,  2.85it/s]
+ 59%|█████▊    | 250/426 [01:35<01:01,  2.84it/s]
+                                                 
+{'loss': '0.6366', 'grad_norm': '5.125', 'learning_rate': '4.001e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.625', 'embed/neg_cos_sim': '0.3848', 'embed/triplet_margin': '0.2393', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.761'}
+
+ 59%|█████▊    | 250/426 [01:35<01:01,  2.84it/s]
+ 59%|█████▉    | 251/426 [01:35<01:01,  2.87it/s]
+ 59%|█████▉    | 252/426 [01:35<01:00,  2.89it/s]
+ 59%|█████▉    | 253/426 [01:36<01:00,  2.86it/s]
+ 60%|█████▉    | 254/426 [01:36<00:59,  2.87it/s]
+ 60%|█████▉    | 255/426 [01:37<00:59,  2.85it/s]
+                                                 
+{'loss': '0.6973', 'grad_norm': '8.688', 'learning_rate': '3.812e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6094', 'embed/neg_cos_sim': '0.418', 'embed/triplet_margin': '0.1934', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.796'}
+
+ 60%|█████▉    | 255/426 [01:37<00:59,  2.85it/s]
+ 60%|██████    | 256/426 [01:37<00:59,  2.88it/s]
+ 60%|██████    | 257/426 [01:37<00:57,  2.92it/s]
+ 61%|██████    | 258/426 [01:38<00:57,  2.90it/s]
+ 61%|██████    | 259/426 [01:38<00:57,  2.90it/s]
+ 61%|██████    | 260/426 [01:38<00:59,  2.79it/s]
+                                                 
+{'loss': '0.6921', 'grad_norm': '10.56', 'learning_rate': '3.625e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.4258', 'embed/triplet_margin': '0.208', 'embed/mrr': '0.9792', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.831'}
+
+ 61%|██████    | 260/426 [01:38<00:59,  2.79it/s]
+ 61%|██████▏   | 261/426 [01:39<01:00,  2.74it/s]
+ 62%|██████▏   | 262/426 [01:39<00:59,  2.76it/s]
+ 62%|██████▏   | 263/426 [01:39<00:59,  2.76it/s]
+ 62%|██████▏   | 264/426 [01:40<00:57,  2.80it/s]
+ 62%|██████▏   | 265/426 [01:40<00:57,  2.78it/s]
+                                                 
+{'loss': '0.8058', 'grad_norm': '6.312', 'learning_rate': '3.44e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5898', 'embed/neg_cos_sim': '0.3438', 'embed/triplet_margin': '0.2471', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.866'}
+
+ 62%|██████▏   | 265/426 [01:40<00:57,  2.78it/s]
+ 62%|██████▏   | 266/426 [01:41<01:26,  1.85it/s]
+ 63%|██████▎   | 267/426 [01:41<01:16,  2.07it/s]
+ 63%|██████▎   | 268/426 [01:42<01:09,  2.27it/s]
+ 63%|██████▎   | 269/426 [01:42<01:05,  2.41it/s]
+ 63%|██████▎   | 270/426 [01:42<01:01,  2.53it/s]
+                                                 
+{'loss': '0.6401', 'grad_norm': '6.219', 'learning_rate': '3.258e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3945', 'embed/triplet_margin': '0.2109', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.901'}
+
+ 63%|██████▎   | 270/426 [01:42<01:01,  2.53it/s]
+ 64%|██████▎   | 271/426 [01:43<00:59,  2.60it/s]
+ 64%|██████▍   | 272/426 [01:43<00:58,  2.65it/s]
+ 64%|██████▍   | 273/426 [01:44<00:56,  2.70it/s]
+ 64%|██████▍   | 274/426 [01:44<00:54,  2.77it/s]
+ 65%|██████▍   | 275/426 [01:44<00:54,  2.75it/s]
+                                                 
+{'loss': '0.7638', 'grad_norm': '14.75', 'learning_rate': '3.078e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.3887', 'embed/triplet_margin': '0.1943', 'embed/mrr': '0.9167', 'embed/recall@1': '0.8438', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.937'}
+
+ 65%|██████▍   | 275/426 [01:44<00:54,  2.75it/s]
+ 65%|██████▍   | 276/426 [01:45<00:55,  2.71it/s]
+ 65%|██████▌   | 277/426 [01:45<00:54,  2.74it/s]
+ 65%|██████▌   | 278/426 [01:45<00:53,  2.74it/s]
+ 65%|██████▌   | 279/426 [01:46<00:54,  2.71it/s]
+ 66%|██████▌   | 280/426 [01:46<00:55,  2.65it/s]
+                                                 
+{'loss': '0.7689', 'grad_norm': '6.969', 'learning_rate': '2.901e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.4062', 'embed/triplet_margin': '0.1914', 'embed/mrr': '0.9792', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.972'}
+
+ 66%|██████▌   | 280/426 [01:46<00:55,  2.65it/s]
+ 66%|██████▌   | 281/426 [01:46<00:54,  2.66it/s]
+ 66%|██████▌   | 282/426 [01:47<00:53,  2.69it/s]
+ 66%|██████▋   | 283/426 [01:47<00:52,  2.70it/s]
+ 67%|██████▋   | 284/426 [01:48<00:50,  2.80it/s][INFO|trainer.py:2957] 2026-12-11 21:59:00,317 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-11 21:59:00,318 >>   Num examples = 240
+[INFO|trainer.py:2962] 2026-12-11 21:59:00,318 >>   Batch size = 32
+
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 14.68it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  9.54it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  8.55it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  8.83it/s][A
+                                                 
+
+                                             
+[A{'eval_loss': '0.7732', 'eval_model_preparation_time': '0.0228', 'eval_embed/norm': '1', 'eval_embed/std': '0.03491', 'eval_embed/cos_sim': '0.596', 'eval_embed/neg_cos_sim': '0.3789', 'eval_embed/triplet_margin': '0.2167', 'eval_embed/mrr': '0.9736', 'eval_embed/recall@1': '0.9509', 'eval_embed/recall@3': '0.9955', 'eval_embed/recall@10': '1', 'eval_runtime': '0.9114', 'eval_samples_per_second': '263.3', 'eval_steps_per_second': '8.778', 'parallelism/dp_size': 1, 'epoch': '2'}
+
+ 67%|██████▋   | 284/426 [01:48<00:50,  2.80it/s]
+
+100%|██████████| 7/7 [00:00<00:00,  8.83it/s][A
+
+                                             [A[INFO|tokenization_utils_base.py:3417] 2026-12-11 21:59:01,341 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-11 21:59:01,341 >> tokenizer config file saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-11 21:59:01,659 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-11 21:59:01,660 >> processor saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/processor_config.json
+[INFO|configuration_utils.py:786] 2026-12-11 21:59:03,337 >> Configuration saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/config.json
+12/11/2026 21:59:04 - INFO - halo.checkpoint.parallel.completeness - Saved the resume adapter of merged checkpoint /tmp/rr-reproduce/checkpoints/checkpoint-284
+
+ 67%|██████▋   | 285/426 [01:52<03:29,  1.49s/it]
+                                                 
+{'loss': '0.6955', 'grad_norm': '9.188', 'learning_rate': '2.727e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.418', 'embed/triplet_margin': '0.2129', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.007'}
+
+ 67%|██████▋   | 285/426 [01:52<03:29,  1.49s/it]
+ 67%|██████▋   | 286/426 [01:52<02:40,  1.15s/it]
+ 67%|██████▋   | 287/426 [01:52<02:06,  1.10it/s]
+ 68%|██████▊   | 288/426 [01:53<01:42,  1.35it/s]
+ 68%|██████▊   | 289/426 [01:53<01:25,  1.60it/s]
+ 68%|██████▊   | 290/426 [01:53<01:13,  1.85it/s]
+                                                 
+{'loss': '0.4331', 'grad_norm': '8.812', 'learning_rate': '2.556e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.3535', 'embed/triplet_margin': '0.248', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.042'}
+
+ 68%|██████▊   | 290/426 [01:53<01:13,  1.85it/s]
+ 68%|██████▊   | 291/426 [01:54<01:05,  2.07it/s]
+ 69%|██████▊   | 292/426 [01:54<00:59,  2.25it/s]
+ 69%|██████▉   | 293/426 [01:54<00:55,  2.41it/s]
+ 69%|██████▉   | 294/426 [01:55<00:52,  2.52it/s]
+ 69%|██████▉   | 295/426 [01:55<00:50,  2.59it/s]
+                                                 
+{'loss': '0.5692', 'grad_norm': '9.625', 'learning_rate': '2.389e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.6172', 'embed/neg_cos_sim': '0.4395', 'embed/triplet_margin': '0.1797', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.077'}
+
+ 69%|██████▉   | 295/426 [01:55<00:50,  2.59it/s]
+ 69%|██████▉   | 296/426 [01:56<00:48,  2.65it/s]
+ 70%|██████▉   | 297/426 [01:56<00:47,  2.72it/s]
+ 70%|██████▉   | 298/426 [01:56<00:46,  2.77it/s]
+ 70%|███████   | 299/426 [01:57<00:45,  2.80it/s]
+ 70%|███████   | 300/426 [01:57<00:45,  2.78it/s]
+                                                 
+{'loss': '0.5498', 'grad_norm': '6.156', 'learning_rate': '2.226e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6094', 'embed/neg_cos_sim': '0.3691', 'embed/triplet_margin': '0.2402', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.113'}
+
+ 70%|███████   | 300/426 [01:57<00:45,  2.78it/s]
+ 71%|███████   | 301/426 [01:57<00:44,  2.81it/s]
+ 71%|███████   | 302/426 [01:58<00:43,  2.84it/s]
+ 71%|███████   | 303/426 [01:58<00:43,  2.83it/s]
+ 71%|███████▏  | 304/426 [01:58<00:43,  2.83it/s]
+ 72%|███████▏  | 305/426 [01:59<00:43,  2.79it/s]
+                                                 
+{'loss': '0.5129', 'grad_norm': '6.219', 'learning_rate': '2.067e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.332', 'embed/triplet_margin': '0.2676', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.148'}
+
+ 72%|███████▏  | 305/426 [01:59<00:43,  2.79it/s]
+ 72%|███████▏  | 306/426 [01:59<00:42,  2.83it/s]
+ 72%|███████▏  | 307/426 [01:59<00:42,  2.82it/s]
+ 72%|███████▏  | 308/426 [02:00<00:41,  2.84it/s]
+ 73%|███████▎  | 309/426 [02:00<00:41,  2.84it/s]
+ 73%|███████▎  | 310/426 [02:00<00:41,  2.83it/s]
+                                                 
+{'loss': '0.4624', 'grad_norm': '7.281', 'learning_rate': '1.913e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6094', 'embed/neg_cos_sim': '0.3965', 'embed/triplet_margin': '0.2109', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.183'}
+
+ 73%|███████▎  | 310/426 [02:00<00:41,  2.83it/s]
+ 73%|███████▎  | 311/426 [02:01<00:40,  2.82it/s]
+ 73%|███████▎  | 312/426 [02:01<00:40,  2.82it/s]
+ 73%|███████▎  | 313/426 [02:02<00:40,  2.81it/s]
+ 74%|███████▎  | 314/426 [02:02<00:40,  2.78it/s]
+ 74%|███████▍  | 315/426 [02:02<00:40,  2.72it/s]
+                                                 
+{'loss': '0.4671', 'grad_norm': '12.94', 'learning_rate': '1.763e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3535', 'embed/triplet_margin': '0.2393', 'embed/mrr': '0.9531', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.218'}
+
+ 74%|███████▍  | 315/426 [02:02<00:40,  2.72it/s]
+ 74%|███████▍  | 316/426 [02:03<00:40,  2.73it/s]
+ 74%|███████▍  | 317/426 [02:03<00:40,  2.72it/s]
+ 75%|███████▍  | 318/426 [02:03<00:39,  2.70it/s]
+ 75%|███████▍  | 319/426 [02:04<00:39,  2.69it/s]
+ 75%|███████▌  | 320/426 [02:04<00:39,  2.67it/s]
+                                                 
+{'loss': '0.5095', 'grad_norm': '5.344', 'learning_rate': '1.618e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3574', 'embed/triplet_margin': '0.2383', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.254'}
+
+ 75%|███████▌  | 320/426 [02:04<00:39,  2.67it/s]
+ 75%|███████▌  | 321/426 [02:05<00:38,  2.69it/s]
+ 76%|███████▌  | 322/426 [02:05<00:37,  2.77it/s]
+ 76%|███████▌  | 323/426 [02:05<00:37,  2.77it/s]
+ 76%|███████▌  | 324/426 [02:06<00:36,  2.78it/s]
+ 76%|███████▋  | 325/426 [02:06<00:36,  2.77it/s]
+                                                 
+{'loss': '0.3966', 'grad_norm': '6.094', 'learning_rate': '1.478e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5781', 'embed/neg_cos_sim': '0.3438', 'embed/triplet_margin': '0.2324', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.289'}
+
+ 76%|███████▋  | 325/426 [02:06<00:36,  2.77it/s]
+ 77%|███████▋  | 326/426 [02:06<00:35,  2.79it/s]
+ 77%|███████▋  | 327/426 [02:07<00:35,  2.82it/s]
+ 77%|███████▋  | 328/426 [02:07<00:34,  2.88it/s]
+ 77%|███████▋  | 329/426 [02:07<00:33,  2.89it/s]
+ 77%|███████▋  | 330/426 [02:08<00:34,  2.82it/s]
+                                                 
+{'loss': '0.6117', 'grad_norm': '9.938', 'learning_rate': '1.344e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3672', 'embed/triplet_margin': '0.2285', 'embed/mrr': '0.9635', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.324'}
+
+ 77%|███████▋  | 330/426 [02:08<00:34,  2.82it/s]
+ 78%|███████▊  | 331/426 [02:08<00:33,  2.81it/s]
+ 78%|███████▊  | 332/426 [02:08<00:33,  2.79it/s]
+ 78%|███████▊  | 333/426 [02:09<00:33,  2.76it/s]
+ 78%|███████▊  | 334/426 [02:09<00:33,  2.78it/s]
+ 79%|███████▊  | 335/426 [02:09<00:32,  2.77it/s]
+                                                 
+{'loss': '0.4318', 'grad_norm': '3.906', 'learning_rate': '1.214e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3789', 'embed/triplet_margin': '0.2266', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.359'}
+
+ 79%|███████▊  | 335/426 [02:09<00:32,  2.77it/s]
+ 79%|███████▉  | 336/426 [02:10<00:32,  2.78it/s]
+ 79%|███████▉  | 337/426 [02:10<00:31,  2.80it/s]
+ 79%|███████▉  | 338/426 [02:11<00:30,  2.84it/s]
+ 80%|███████▉  | 339/426 [02:11<00:30,  2.82it/s]
+ 80%|███████▉  | 340/426 [02:11<00:30,  2.79it/s]
+                                                 
+{'loss': '0.5065', 'grad_norm': '3.672', 'learning_rate': '1.091e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.3242', 'embed/triplet_margin': '0.2559', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.394'}
+
+ 80%|███████▉  | 340/426 [02:11<00:30,  2.79it/s]
+ 80%|████████  | 341/426 [02:12<00:30,  2.78it/s]
+ 80%|████████  | 342/426 [02:12<00:29,  2.81it/s]
+ 81%|████████  | 343/426 [02:12<00:29,  2.82it/s]
+ 81%|████████  | 344/426 [02:13<00:28,  2.87it/s]
+ 81%|████████  | 345/426 [02:13<00:28,  2.88it/s]
+                                                 
+{'loss': '0.4555', 'grad_norm': '8.375', 'learning_rate': '9.732e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3457', 'embed/triplet_margin': '0.252', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.43'}
+
+ 81%|████████  | 345/426 [02:13<00:28,  2.88it/s]
+ 81%|████████  | 346/426 [02:13<00:27,  2.89it/s]
+ 81%|████████▏ | 347/426 [02:14<00:27,  2.86it/s]
+ 82%|████████▏ | 348/426 [02:14<00:27,  2.80it/s]
+ 82%|████████▏ | 349/426 [02:14<00:27,  2.81it/s]
+ 82%|████████▏ | 350/426 [02:15<00:26,  2.84it/s]
+                                                 
+{'loss': '0.4175', 'grad_norm': '7.812', 'learning_rate': '8.616e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3594', 'embed/triplet_margin': '0.2363', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.465'}
+
+ 82%|████████▏ | 350/426 [02:15<00:26,  2.84it/s]
+ 82%|████████▏ | 351/426 [02:15<00:26,  2.88it/s]
+ 83%|████████▎ | 352/426 [02:15<00:25,  2.90it/s]
+ 83%|████████▎ | 353/426 [02:16<00:25,  2.87it/s]
+ 83%|████████▎ | 354/426 [02:16<00:25,  2.84it/s]
+ 83%|████████▎ | 355/426 [02:17<00:25,  2.83it/s]
+                                                 
+{'loss': '0.4781', 'grad_norm': '5.906', 'learning_rate': '7.561e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5898', 'embed/neg_cos_sim': '0.3594', 'embed/triplet_margin': '0.2324', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.5'}
+
+ 83%|████████▎ | 355/426 [02:17<00:25,  2.83it/s]
+ 84%|████████▎ | 356/426 [02:17<00:24,  2.86it/s]
+ 84%|████████▍ | 357/426 [02:17<00:23,  2.89it/s]
+ 84%|████████▍ | 358/426 [02:18<00:23,  2.88it/s]
+ 84%|████████▍ | 359/426 [02:18<00:22,  2.92it/s]
+ 85%|████████▍ | 360/426 [02:18<00:22,  2.88it/s]
+                                                 
+{'loss': '0.4842', 'grad_norm': '6.906', 'learning_rate': '6.57e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3555', 'embed/triplet_margin': '0.2373', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.535'}
+
+ 85%|████████▍ | 360/426 [02:18<00:22,  2.88it/s]
+ 85%|████████▍ | 361/426 [02:19<00:22,  2.87it/s]
+ 85%|████████▍ | 362/426 [02:19<00:22,  2.85it/s]
+ 85%|████████▌ | 363/426 [02:19<00:21,  2.89it/s]
+ 85%|████████▌ | 364/426 [02:20<00:21,  2.90it/s]
+ 86%|████████▌ | 365/426 [02:20<00:21,  2.83it/s]
+                                                 
+{'loss': '0.4903', 'grad_norm': '6.25', 'learning_rate': '5.644e-06', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3633', 'embed/triplet_margin': '0.2314', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.57'}
+
+ 86%|████████▌ | 365/426 [02:20<00:21,  2.83it/s]
+ 86%|████████▌ | 366/426 [02:20<00:21,  2.80it/s]
+ 86%|████████▌ | 367/426 [02:21<00:20,  2.83it/s]
+ 86%|████████▋ | 368/426 [02:21<00:20,  2.84it/s]
+ 87%|████████▋ | 369/426 [02:21<00:20,  2.82it/s]
+ 87%|████████▋ | 370/426 [02:22<00:19,  2.81it/s]
+                                                 
+{'loss': '0.4776', 'grad_norm': '3.328', 'learning_rate': '4.785e-06', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5781', 'embed/neg_cos_sim': '0.3691', 'embed/triplet_margin': '0.2109', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.606'}
+
+ 87%|████████▋ | 370/426 [02:22<00:19,  2.81it/s]
+ 87%|████████▋ | 371/426 [02:22<00:19,  2.81it/s]
+ 87%|████████▋ | 372/426 [02:22<00:19,  2.81it/s]
+ 88%|████████▊ | 373/426 [02:23<00:18,  2.83it/s]
+ 88%|████████▊ | 374/426 [02:23<00:18,  2.83it/s]
+ 88%|████████▊ | 375/426 [02:24<00:18,  2.79it/s]
+                                                 
+{'loss': '0.5268', 'grad_norm': '11.12', 'learning_rate': '3.993e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3477', 'embed/triplet_margin': '0.25', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.641'}
+
+ 88%|████████▊ | 375/426 [02:24<00:18,  2.79it/s]
+ 88%|████████▊ | 376/426 [02:24<00:17,  2.84it/s]
+ 88%|████████▊ | 377/426 [02:24<00:17,  2.83it/s]
+ 89%|████████▊ | 378/426 [02:25<00:16,  2.84it/s]
+ 89%|████████▉ | 379/426 [02:25<00:16,  2.83it/s]
+ 89%|████████▉ | 380/426 [02:25<00:16,  2.79it/s]
+                                                 
+{'loss': '0.3762', 'grad_norm': '3.406', 'learning_rate': '3.27e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5859', 'embed/neg_cos_sim': '0.3516', 'embed/triplet_margin': '0.2354', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.676'}
+
+ 89%|████████▉ | 380/426 [02:25<00:16,  2.79it/s]
+ 89%|████████▉ | 381/426 [02:26<00:16,  2.80it/s]
+ 90%|████████▉ | 382/426 [02:26<00:15,  2.81it/s]
+ 90%|████████▉ | 383/426 [02:26<00:15,  2.80it/s]
+ 90%|█████████ | 384/426 [02:27<00:15,  2.78it/s]
+ 90%|█████████ | 385/426 [02:27<00:14,  2.79it/s]
+                                                 
+{'loss': '0.3911', 'grad_norm': '5.312', 'learning_rate': '2.617e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6172', 'embed/neg_cos_sim': '0.3867', 'embed/triplet_margin': '0.2295', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.711'}
+
+ 90%|█████████ | 385/426 [02:27<00:14,  2.79it/s]
+ 91%|█████████ | 386/426 [02:27<00:14,  2.78it/s]
+ 91%|█████████ | 387/426 [02:28<00:14,  2.77it/s]
+ 91%|█████████ | 388/426 [02:28<00:13,  2.77it/s]
+ 91%|█████████▏| 389/426 [02:29<00:13,  2.80it/s]
+ 92%|█████████▏| 390/426 [02:29<00:12,  2.81it/s]
+                                                 
+{'loss': '0.3621', 'grad_norm': '7.781', 'learning_rate': '2.035e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.625', 'embed/neg_cos_sim': '0.3926', 'embed/triplet_margin': '0.2324', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.746'}
+
+ 92%|█████████▏| 390/426 [02:29<00:12,  2.81it/s]
+ 92%|█████████▏| 391/426 [02:29<00:12,  2.80it/s]
+ 92%|█████████▏| 392/426 [02:30<00:12,  2.82it/s]
+ 92%|█████████▏| 393/426 [02:30<00:11,  2.82it/s]
+ 92%|█████████▏| 394/426 [02:30<00:11,  2.86it/s]
+ 93%|█████████▎| 395/426 [02:31<00:11,  2.80it/s]
+                                                 
+{'loss': '0.49', 'grad_norm': '6.844', 'learning_rate': '1.525e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6211', 'embed/neg_cos_sim': '0.4141', 'embed/triplet_margin': '0.207', 'embed/mrr': '0.9792', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.782'}
+
+ 93%|█████████▎| 395/426 [02:31<00:11,  2.80it/s]
+ 93%|█████████▎| 396/426 [02:31<00:10,  2.82it/s]
+ 93%|█████████▎| 397/426 [02:31<00:10,  2.84it/s]
+ 93%|█████████▎| 398/426 [02:32<00:09,  2.82it/s]
+ 94%|█████████▎| 399/426 [02:32<00:09,  2.83it/s]
+ 94%|█████████▍| 400/426 [02:32<00:09,  2.80it/s]
+                                                 
+{'loss': '0.5551', 'grad_norm': '6.562', 'learning_rate': '1.087e-06', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.3555', 'embed/triplet_margin': '0.2275', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.817'}
+
+ 94%|█████████▍| 400/426 [02:32<00:09,  2.80it/s]
+ 94%|█████████▍| 401/426 [02:33<00:08,  2.80it/s]
+ 94%|█████████▍| 402/426 [02:33<00:08,  2.79it/s]
+ 95%|█████████▍| 403/426 [02:34<00:08,  2.78it/s]
+ 95%|█████████▍| 404/426 [02:34<00:07,  2.80it/s]
+ 95%|█████████▌| 405/426 [02:34<00:07,  2.80it/s]
+                                                 
+{'loss': '0.4733', 'grad_norm': '8.25', 'learning_rate': '7.227e-07', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3047', 'embed/triplet_margin': '0.291', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.852'}
+
+ 95%|█████████▌| 405/426 [02:34<00:07,  2.80it/s]
+ 95%|█████████▌| 406/426 [02:35<00:07,  2.82it/s]
+ 96%|█████████▌| 407/426 [02:35<00:06,  2.83it/s]
+ 96%|█████████▌| 408/426 [02:35<00:06,  2.80it/s]
+ 96%|█████████▌| 409/426 [02:36<00:06,  2.80it/s]
+ 96%|█████████▌| 410/426 [02:36<00:05,  2.75it/s]
+                                                 
+{'loss': '0.5946', 'grad_norm': '5.094', 'learning_rate': '4.32e-07', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3867', 'embed/triplet_margin': '0.207', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.887'}
+
+ 96%|█████████▌| 410/426 [02:36<00:05,  2.75it/s]
+ 96%|█████████▋| 411/426 [02:36<00:05,  2.73it/s]
+ 97%|█████████▋| 412/426 [02:37<00:05,  2.78it/s]
+ 97%|█████████▋| 413/426 [02:37<00:04,  2.81it/s]
+ 97%|█████████▋| 414/426 [02:37<00:04,  2.80it/s]
+ 97%|█████████▋| 415/426 [02:38<00:04,  2.70it/s]
+                                                 
+{'loss': '0.5083', 'grad_norm': '7.625', 'learning_rate': '2.154e-07', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3398', 'embed/triplet_margin': '0.2656', 'embed/mrr': '0.9635', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.923'}
+
+ 97%|█████████▋| 415/426 [02:38<00:04,  2.70it/s]
+ 98%|█████████▊| 416/426 [02:38<00:03,  2.70it/s]
+ 98%|█████████▊| 417/426 [02:39<00:03,  2.69it/s]
+ 98%|█████████▊| 418/426 [02:39<00:02,  2.68it/s]
+ 98%|█████████▊| 419/426 [02:39<00:02,  2.70it/s]
+ 99%|█████████▊| 420/426 [02:40<00:02,  2.65it/s]
+                                                 
+{'loss': '0.5314', 'grad_norm': '6', 'learning_rate': '7.333e-08', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5781', 'embed/neg_cos_sim': '0.3184', 'embed/triplet_margin': '0.2598', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.958'}
+
+ 99%|█████████▊| 420/426 [02:40<00:02,  2.65it/s]
+ 99%|█████████▉| 421/426 [02:40<00:01,  2.59it/s]
+ 99%|█████████▉| 422/426 [02:41<00:01,  2.56it/s]
+ 99%|█████████▉| 423/426 [02:41<00:01,  2.56it/s]
+100%|█████████▉| 424/426 [02:41<00:00,  2.55it/s]
+100%|█████████▉| 425/426 [02:42<00:00,  2.53it/s]
+                                                 
+{'loss': '0.548', 'grad_norm': '4.844', 'learning_rate': '5.987e-09', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3711', 'embed/triplet_margin': '0.2344', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.993'}
+
+100%|█████████▉| 425/426 [02:42<00:00,  2.53it/s]
+100%|██████████| 426/426 [02:42<00:00,  2.61it/s][INFO|trainer.py:2957] 2026-12-11 21:59:54,895 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-11 21:59:54,895 >>   Num examples = 240
+[INFO|trainer.py:2962] 2026-12-11 21:59:54,895 >>   Batch size = 32
+
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 12.89it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  8.55it/s][A
+
+ 71%|███████▏  | 5/7 [00:00<00:00,  7.79it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  7.32it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  7.59it/s][A
+                                                 
+
+                                             
+[A{'eval_loss': '0.7116', 'eval_model_preparation_time': '0.0228', 'eval_embed/norm': '1', 'eval_embed/std': '0.03498', 'eval_embed/cos_sim': '0.5921', 'eval_embed/neg_cos_sim': '0.3686', 'eval_embed/triplet_margin': '0.2235', 'eval_embed/mrr': '0.9803', 'eval_embed/recall@1': '0.9643', 'eval_embed/recall@3': '0.9955', 'eval_embed/recall@10': '1', 'eval_runtime': '1.052', 'eval_samples_per_second': '228.2', 'eval_steps_per_second': '7.608', 'parallelism/dp_size': 1, 'epoch': '3'}
+
+100%|██████████| 426/426 [02:43<00:00,  2.61it/s]
+
+100%|██████████| 7/7 [00:00<00:00,  7.59it/s][A
+
+                                             [A[INFO|tokenization_utils_base.py:3417] 2026-12-11 21:59:56,068 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-11 21:59:56,068 >> tokenizer config file saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-11 21:59:56,333 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-11 21:59:56,335 >> processor saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/processor_config.json
+[INFO|configuration_utils.py:786] 2026-12-11 21:59:58,160 >> Configuration saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/config.json
+12/11/2026 21:59:58 - INFO - halo.checkpoint.parallel.completeness - Saved the resume adapter of merged checkpoint /tmp/rr-reproduce/checkpoints/checkpoint-426
+[INFO|trainer.py:2003] 2026-12-11 21:59:58,933 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                                 
+{'train_runtime': '166.7', 'train_samples_per_second': '82.08', 'train_steps_per_second': '2.556', 'train_loss': '1.265', 'parallelism/dp_size': 1, 'epoch': '3'}
+
+100%|██████████| 426/426 [02:46<00:00,  2.61it/s]
+100%|██████████| 426/426 [02:46<00:00,  2.56it/s]
+12/11/2026 21:59:58 - INFO - halo.entrypoints.script - Embedding training completed successfully!
+epoch-1 checkpoint: /tmp/rr-reproduce/checkpoints/checkpoint-142
+tokenizer.json truncation: {'direction': 'Right', 'max_length': 256, 'strategy': 'LongestFirst', 'stride': 0} padding: {'strategy': 'BatchLongest', 'direction': 'Right', 'pad_to_multiple_of': None, 'pad_id': 0, 'pad_type_id': 0, 'pad_token': '<pad>'} -> null
+tokenizer_config.json model_max_length: 256 -> 1000000000000000019884624838656
+config.json dtype -> float32
+export files: ['1_Pooling', '2_Normalize', 'README.md', 'chat_template.jinja', 'config.json', 'config_sentence_transformers.json', 'model.safetensors', 'modules.json', 'processor_config.json', 'sentence_bert_config.json', 'tokenizer.json', 'tokenizer_config.json']
+{"base_weights_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79", "trained_weights_sha256": "a98d385cac2f63e53cbb745117b43c4292e8ae517c9aab062e80e5b78b71602d"}
+{"alpha": 0.5, "formula": "base + alpha * (trained - base) on language_model.*", "base_weights_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79", "trained_weights_sha256": "a98d385cac2f63e53cbb745117b43c4292e8ae517c9aab062e80e5b78b71602d", "base": "google/embeddinggemma-2@f9972ac22e696a105c482202646979e33e4b5a1e", "trained": "/tmp/rr-reproduce/export-epoch1", "n_interpolated_fp32": 168, "n_text_unchanged_bf16": 245, "n_other_base": 963, "weights_sha256": "c86e178e4403363251032758766bc7f61065ce02a36b72f100ca71a48cf4d77d", "weights_bytes": 1723796616, "reload_dtype": "torch.float32", "reload_max_abs_err_text_formula": 0.0, "reload_max_abs_err_vision_vs_base": 0.0, "reload_norms": [0.9999999403953552, 1.0], "modules": ["Transformer", "Pooling", "Normalize"], "prompts_query": "task: search result | query: "}
+base  nDCG@10 0.6445 R@10 0.3936 MRR@10 0.7623 HN-rejection 0.9277 target-rejection 0.5660 pairwise 0.7727 | nDCG@10 at 512d 0.6395 256d 0.6187 128d 0.5539
+model nDCG@10 0.7635 R@10 0.4809 MRR@10 0.8558 HN-rejection 0.9346 target-rejection 0.7378 pairwise 0.8191 | nDCG@10 at 512d 0.7574 256d 0.7474 128d 0.7131
+model - base nDCG@10 +0.1190 (95% CI +0.1028 .. +0.1355; paired bootstrap, 10,000 resamples over 581 queries)
+{"split": "test", "n_queries": 581, "n_docs": 3352, "seed": 0, "device": "cuda", "query_prompt": "task: search result | query: ", "doc_prompt": "title: none | text: ", "results": {"base": {"source": "google/embeddinggemma-2", "revision": "f9972ac22e696a105c482202646979e33e4b5a1e", "dtype": "torch.float32", "dim": 768, "load_s": 4.3, "encode_s": 6.5, "metrics": {"overall": {"n": 581, "r5": 0.24060791131458784, "r10": 0.3935549012584811, "ndcg10": 0.6444693141800322, "mrr10": 0.7623384695243559, "hn_reject": 0.927710843373494, "pair_acc": 0.772673672625174, "n_hn": 581, "hn_reject_target": 0.5659722222222222}, "semantic": {"n": 62, "r5": 0.13100621117748174, "r10": 0.2604990807867146, "ndcg10": 0.9295135361864879, "mrr10": 0.9487903225806452, "hn_reject": 1.0, "pair_acc": 0.9680587501623877, "n_hn": 62, "hn_reject_target": 0.9354838709677419}, "numeric": {"n": 122, "r5": 0.14962990961502698, "r10": 0.29067503427778907, "ndcg10": 0.6114578898796826, "mrr10": 0.7657884465261514, "hn_reject": 0.9672131147540983, "pair_acc": 0.7386177942842861, "n_hn": 122, "hn_reject_target": 0.5166666666666667}, "temporal": {"n": 51, "r5": 0.25621534063716117, "r10": 0.39448084398336397, "ndcg10": 0.6017198284097846, "mrr10": 0.7352941176470589, "hn_reject": 0.9215686274509803, "pair_acc": 0.730184845945942, "n_hn": 51, "hn_reject_target": 0.6078431372549019}, "catfeat": {"n": 107, "r5": 0.28224775695024357, "r10": 0.4547230704574167, "ndcg10": 0.726225410975677, "mrr10": 0.8361222370568165, "hn_reject": 0.9626168224299065, "pair_acc": 0.8226250317043404, "n_hn": 107, "hn_reject_target": 0.6822429906542056}, "contradiction": {"n": 103, "r5": 0.1671229639070018, "r10": 0.321670440243594, "ndcg10": 0.5461862914074924, "mrr10": 0.6793535213438127, "hn_reject": 0.9223300970873787, "pair_acc": 0.7283016963016333, "n_hn": 103, "hn_reject_target": 0.4117647058823529}, "multi": {"n": 136, "r5": 0.3892265055819554, "r10": 0.552471717009747, "ndcg10": 0.5702790550841689, "mrr10": 0.6891835901027077, "hn_reject": 0.8382352941176471, "pair_acc": 0.7243897803514663, "n_hn": 136, "hn_reject_target": 0.44776119402985076}}, "matryoshka": {"512": {"n": 581, "r5": 0.2337207175470293, "r10": 0.39013658858306816, "ndcg10": 0.6395396139438413, "mrr10": 0.7485253940933804, "hn_reject": 0.9242685025817556, "pair_acc": 0.7722963447314647, "n_hn": 581, "hn_reject_target": 0.5677083333333334}, "256": {"n": 581, "r5": 0.22345716195810802, "r10": 0.37646584507186137, "ndcg10": 0.6187390415871089, "mrr10": 0.7452278501762151, "hn_reject": 0.9242685025817556, "pair_acc": 0.7719456198193936, "n_hn": 581, "hn_reject_target": 0.5711805555555556}, "128": {"n": 581, "r5": 0.1951784453193525, "r10": 0.3366674120309368, "ndcg10": 0.5539251139543395, "mrr10": 0.6835109144059229, "hn_reject": 0.9345955249569707, "pair_acc": 0.7569024409287372, "n_hn": 581, "hn_reject_target": 0.5659722222222222}}}, "model": {"source": "/tmp/rr-reproduce/model", "revision": null, "dtype": "torch.float32", "dim": 768, "load_s": 2.9, "encode_s": 6.2, "metrics": {"overall": {"n": 581, "r5": 0.3005006562453158, "r10": 0.4808992260586159, "ndcg10": 0.7634641149695641, "mrr10": 0.8558362702510723, "hn_reject": 0.9345955249569707, "pair_acc": 0.8191192473235348, "n_hn": 581, "hn_reject_target": 0.7378472222222222}, "semantic": {"n": 62, "r5": 0.13653025702410818, "r10": 0.2727173431491086, "ndcg10": 0.980289839665041, "mrr10": 0.9838709677419355, "hn_reject": 1.0, "pair_acc": 0.9859630101565586, "n_hn": 62, "hn_reject_target": 0.9838709677419355}, "numeric": {"n": 122, "r5": 0.2008255036338257, "r10": 0.3614844899662954, "ndcg10": 0.7068299574771616, "mrr10": 0.8644808743169399, "hn_reject": 0.9590163934426229, "pair_acc": 0.7590516690450013, "n_hn": 122, "hn_reject_target": 0.7}, "temporal": {"n": 51, "r5": 0.35375020230008547, "r10": 0.5500756957176964, "ndcg10": 0.7849280227437402, "mrr10": 0.8905228758169935, "hn_reject": 0.9803921568627451, "pair_acc": 0.765099329824753, "n_hn": 51, "hn_reject_target": 0.9019607843137255}, "catfeat": {"n": 107, "r5": 0.31542723768527436, "r10": 0.5226173929329774, "ndcg10": 0.8415288071446779, "mrr10": 0.8998442367601246, "hn_reject": 0.9719626168224299, "pair_acc": 0.9269085223860603, "n_hn": 107, "hn_reject_target": 0.8504672897196262}, "contradiction": {"n": 103, "r5": 0.24217448861804539, "r10": 0.43407310441102204, "ndcg10": 0.6958097014074427, "mrr10": 0.8026121128062876, "hn_reject": 0.9320388349514563, "pair_acc": 0.7606307615052322, "n_hn": 103, "hn_reject_target": 0.6176470588235294}, "multi": {"n": 136, "r5": 0.4771275501648503, "r10": 0.6596280588908583, "ndcg10": 0.6971920232095049, "mrr10": 0.782390873015873, "hn_reject": 0.8382352941176471, "pair_acc": 0.7766913697821113, "n_hn": 136, "hn_reject_target": 0.5970149253731343}}, "matryoshka": {"512": {"n": 581, "r5": 0.29960806667063955, "r10": 0.47785723199146685, "ndcg10": 0.7574467545947399, "mrr10": 0.8574741141436494, "hn_reject": 0.9397590361445783, "pair_acc": 0.8178185676008548, "n_hn": 581, "hn_reject_target": 0.7361111111111112}, "256": {"n": 581, "r5": 0.293940769080253, "r10": 0.46699056768979225, "ndcg10": 0.7474095268219919, "mrr10": 0.8422253640411987, "hn_reject": 0.9397590361445783, "pair_acc": 0.8167521318324762, "n_hn": 581, "hn_reject_target": 0.7395833333333334}, "128": {"n": 581, "r5": 0.275096627264427, "r10": 0.44351413846749893, "ndcg10": 0.7130896315970001, "mrr10": 0.8210454061142528, "hn_reject": 0.9414802065404475, "pair_acc": 0.8142544098660083, "n_hn": 581, "hn_reject_target": 0.7239583333333334}}}}, "ndcg10_diff": {"model_minus_base": 0.11899480078953203, "ci95_paired_bootstrap": [0.10276946753483322, 0.13548276065074225], "resamples": 10000, "share_improved": 0.6179001721170396, "share_worse": 0.19104991394148021}}
+minutes: train 3.4, export + interpolate 0.5, score 0.5, total 4.6

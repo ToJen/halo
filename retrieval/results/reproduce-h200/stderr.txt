@@ -1,0 +1,19 @@
+[INFO|training_args.py:1845] 2026-12-11 21:51:15,116 >> PyTorch: setting up devices
+
+Loading weights:   0%|          | 0/1376 [00:00<?, ?it/s]
+Loading weights:  27%|██▋       | 367/1376 [00:00<00:00, 3660.53it/s]
+Loading weights:  53%|█████▎    | 734/1376 [00:00<00:00, 3505.10it/s]
+Loading weights:  79%|███████▉  | 1085/1376 [00:00<00:00, 2506.45it/s]
+Loading weights: 100%|██████████| 1376/1376 [00:00<00:00, 3107.71it/s]
+
+Loading weights:   0%|          | 0/1376 [00:00<?, ?it/s]
+Loading weights:  31%|███       | 422/1376 [00:00<00:00, 4218.21it/s]
+Loading weights:  61%|██████▏   | 844/1376 [00:00<00:00, 2170.98it/s]
+Loading weights:  96%|█████████▌| 1321/1376 [00:00<00:00, 2942.18it/s]
+Loading weights: 100%|██████████| 1376/1376 [00:00<00:00, 2701.11it/s]
+
+Loading weights:   0%|          | 0/1376 [00:00<?, ?it/s]
+Loading weights:  24%|██▎       | 325/1376 [00:00<00:00, 3245.23it/s]
+Loading weights:  47%|████▋     | 650/1376 [00:00<00:00, 3236.61it/s]
+Loading weights:  71%|███████   | 974/1376 [00:00<00:00, 2079.57it/s]
+Loading weights: 100%|██████████| 1376/1376 [00:00<00:00, 2915.88it/s]

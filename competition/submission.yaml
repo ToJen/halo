@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-gemma"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Constraint-aware retrieval: EmbeddingGemma-2 post-trained with Halo, weight-interpolated to keep general retrieval"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Post-trained google/embeddinggemma-2 with Halo 1.3.0's embedding trainer to rank listings that meet every hard constraint (price, date, weekday, time, spec, level, yes/no feature, corrected values such as 'moved to Sunday') above near-duplicates that miss one. New benchmark in retrieval/: six neutral domains, records made by seeded code, labels only from code over the whole corpus, one-constraint-off hard negatives, documents written by Gemma 4 26B-A4B, queries by Qwen3-30B-A3B and checks by gpt-oss-20b (all Apache-2.0), splits by scenario group with a leakage filter, frozen by sha256 before training (test: 581 queries over 3,352 documents). Halo run: LoRA r16 on the text tower, MNRL with hard negatives, Matryoshka 768/512/256/128, 3 epochs on one GPU (169 s on a Modal H100 request served by an H200), epoch 1 chosen on dev. That plain fine-tune reached 0.8249 test nDCG@10 but lost 0.030 on SciFact and 0.019 on NFCorpus, failing the 0.01 public-regression limit set before training, so the submitted model is a weight interpolation (WiSE-FT) of it with the base at alpha 0.5, picked on dev data by a rule registered before any interpolated model was scored: test nDCG@10 0.6445 -> 0.7631 (+0.1186, 95% CI +0.1026..+0.1350), target-vs-near-duplicate rejection 0.566 -> 0.736, every query type up with a CI above zero, SciFact -0.0057 and NFCorpus -0.0065. Untuned baselines on the same test: BM25 0.434, all-MiniLM-L6-v2 0.494, Qwen3-Embedding-0.6B 0.535, BM25+EmbeddingGemma-2 hybrid 0.600. Halo itself is unchanged."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +54,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash retrieval/scripts/reproduce.sh"       # ONE command that reproduces your result
+  config: "retrieval/recipes/embeddinggemma2-retrieval-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 4.6     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,36 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "nDCG@10 on the frozen RR test split (581 queries over 3,352 documents, binary qrels over the whole corpus)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "nDCG@10 (0 to 1)"
+  baseline: 0.6445    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.7631       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "eval_command (retrieval/scripts/judge_eval.py) on one H100 in the public Halo 1.3.0 image: float32, query prompt 'task: search result | query: ', document prompt 'title: none | text: ', batch 32, 768 dimensions, exhaustive cosine search, ties broken by corpus order; deterministic, so seeds 0 1 2 give identical numbers (repeats = those 3 seeds); base = google/embeddinggemma-2 at f9972ac2; model = alpha 0.5 interpolation of the epoch-1 Halo LoRA export (training seed 42), weights sha256 779966117eae..."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+  - {label: "nDCG@10, eval seed 0", baseline: 0.6445, value: 0.7631}
+  - {label: "nDCG@10, eval seed 1", baseline: 0.6445, value: 0.7631}
+  - {label: "nDCG@10, eval seed 2", baseline: 0.6445, value: 0.7631}
+  - {label: "Recall@10", baseline: 0.3936, value: 0.4807}
+  - {label: "MRR@10", baseline: 0.7623, value: 0.8537}
+  - {label: "hard-negative rejection", baseline: 0.9277, value: 0.9432}
+  - {label: "target rejection (target above all its near-duplicates)", baseline: 0.566, value: 0.7361}
+  - {label: "pairwise accuracy (positive vs hard negative)", baseline: 0.7727, value: 0.8198}
+  - {label: "nDCG@10 at 512 dimensions", baseline: 0.6395, value: 0.7587}
+  - {label: "nDCG@10 at 256 dimensions", baseline: 0.6187, value: 0.7461}
+  - {label: "nDCG@10 at 128 dimensions", baseline: 0.5539, value: 0.7129}
+  - {label: "public mteb/scifact test nDCG@10 (regression check)", baseline: 0.8645, value: 0.8587}
+  - {label: "public mteb/nfcorpus test nDCG@10 (regression check)", baseline: 0.3587, value: 0.3522}
+  - {label: "plain fine-tune without interpolation (not submitted), test nDCG@10", baseline: 0.6445, value: 0.8249}
+  - {label: "plain fine-tune (not submitted), mteb/scifact test nDCG@10", baseline: 0.8645, value: 0.8344}
+  - {label: "plain fine-tune (not submitted), mteb/nfcorpus test nDCG@10", baseline: 0.3587, value: 0.3393}
+  - {label: "run.command rehearsal on an H100 (retrained from scratch), test nDCG@10", baseline: 0.6445, value: 0.7635}
+  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +120,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/lifeoftomi/embeddinggemma-2-realizationbench-retrieval"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "retrieval/recipes/embeddinggemma2-retrieval-lora.yaml"            # path of the Halo config you trained with
+  command: "python scripts/training/embedding.py retrieval/recipes/embeddinggemma2-retrieval-lora.yaml --report_to=none (run with the dataset at the same frozen train_triplets.jsonl and a fresh output_dir, one Modal GPU in the Halo 1.3.0 image, seed 42); then python retrieval/scripts/clean_export.py <output_dir>/checkpoint-142 <export> --base google/embeddinggemma-2 --dtype float32 (epoch 1, best dev nDCG@10) and python retrieval/scripts/interpolate.py --trained <export> --out <model> --alpha 0.5; bash retrieval/scripts/reproduce.sh runs the same steps"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/lifeoftomi/realizationbench-retrieval"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "retrieval/gen/ (schema.py records, hard negatives and labels; build.py prompts and checks; modal_gen.py the Modal vLLM runner; finalize.py leakage check, qrels and training files)"      # path of the code that generated it
+  generated_with: ["modal: google/gemma-4-26B-A4B-it", "modal: Qwen/Qwen3-30B-A3B-Instruct-2507", "modal: openai/gpt-oss-20b"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python retrieval/scripts/judge_eval.py --model lifeoftomi/embeddinggemma-2-realizationbench-retrieval"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "retrieval/data/test (also the test split of https://huggingface.co/datasets/lifeoftomi/realizationbench-retrieval)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,8 +138,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal (competition credits; USD 0 billed): every GPU and CPU job of this entry, about USD 8.5 in total per Modal's billing report for 2026-12-11. Data generation with vLLM 0.35.0 on H100s (apps rbx-gen-*: Gemma 4 26B-A4B writing documents USD 2.34, Qwen3-30B-A3B writing queries USD 1.59, gpt-oss-20b verification USD 1.85, weight caching on CPU USD 0.18; about 1.4 H100-hours); the Halo 1.3.0 compatibility smoke test for EmbeddingGemma-2 (rbx-smoke-embed, USD 0.74); the Halo training run in the public Halo image (rbx-train-eg2, USD 0.34) and its public regression check (USD 0.17); building the interpolated models on CPU and their public dev and test checks on an L40S (rbx-wise, USD 0.37); the eval_command check and the two run.command rehearsals (rbx-reproduce-gemma, USD 0.90). Untuned baselines and the dev/test scoring of the research runs ran on a laptop at no cost."          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/lifeoftomi/realizationbench-retrieval"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -149,17 +167,24 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+builds_on: ["WiSE-FT weight interpolation: Wortsman et al., Robust fine-tuning of zero-shot models, CVPR 2022, https://arxiv.org/abs/2109.01903"]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/lifeoftomi/realizationbench-retrieval"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:
+- retrieval/results/reproduce
+- retrieval/results/reproduce-h200
+- retrieval/results/judge-eval
+- retrieval/results/research
+# paths with logs, traces or profiles
+agents:
+- {name: "Claude Code", model: "claude-opus-5-5"}
+# coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Dataset, scorer, recipe and scripts are new (retrieval/); Halo is unchanged. Gates, each written before its result: G1 Halo smoke passed (EmbeddingGemma-2 needs attn_implementation unset, since its audio tower is eager-only, and a tokenizer clean of the export, retrieval/scripts/clean_export.py, since Halo bakes the training max_length into tokenizer.json); G2 headroom passed (untuned 0.644 < 0.85); G3 failed: the plain fine-tune gained +0.180 nDCG@10 (CI +0.161..+0.201) but dropped SciFact by 0.030 and NFCorpus by 0.019, over the 0.01 limit; G4, registered before any interpolated model was scored: alpha in {0.25, 0.5, 0.75} chosen on our dev split plus SciFact train and NFCorpus dev (alpha 0.75 dropped NFCorpus-dev by 0.01004 and was excluded), the selected alpha 0.5 scored once on test and the public test splits: passed. The submitted run's Modal H100 request was served by an H200. A rehearsal of run.command from a clean archive on such a GPU reproduced the submitted weights byte for byte (sha256 779966117eae..., 4.9 minutes); a rehearsal pinned to an H100 took 4.6 minutes and its retrain, not bit-identical, scored 0.7635 (+0.1190, CI +0.1028..+0.1355). retrieval/scripts/interpolate.py rebuilds the submitted weights byte for byte from the epoch-1 export, and eval_command matches the research scorer (eval.py on a laptop) to four decimals. Agent trajectories are not included in this submission."           # free form: anything else the judges should know
+limitations: "The benchmark is synthetic: listings written by an LLM from fact sheets, one invented city, one currency (CA$), dates in 2027, English; no real-world corpus was evaluated. Query wording is an LLM's, guarded by three filters (word-overlap cap, a code check for added filters, a gpt-oss-20b audit) and a small manual spot check. The interpolation gives up about a third of the plain fine-tune's in-domain gain (0.8249 -> 0.7631) to stay within 0.01 on the public tasks, which are two scientific/medical BEIR sets only; other domains may move more. Most test queries have several relevant documents (median 17), so Recall@k is capped and hard-negative rejection is lenient; nDCG@10 and target rejection are the metrics to read. Only text was trained and evaluated; the model is the full 744M multimodal checkpoint with the vision and audio towers unchanged."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "google/embeddinggemma-2", base_revision: "f9972ac22e696a105c482202646979e33e4b5a1e", weights_sha256: "779966117eae15f2efb0956cf49c6ae8f77134d3ed25003f7bb4b3217bc289cf", interpolation_alpha: "0.5", selected_checkpoint: "checkpoint-142 (epoch 1)"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
