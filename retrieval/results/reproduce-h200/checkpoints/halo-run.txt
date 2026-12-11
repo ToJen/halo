@@ -1,0 +1,2048 @@
+12/11/2026 21:51:15 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/11/2026 21:51:15 - INFO - halo.data.pipeline.coordinated_map - [loading dataset retrieval/data/train/train_triplets.jsonl] Main (rank 0)...
+12/11/2026 21:51:15 - INFO - halo.data.sources.loading - Loading dataset from local file: retrieval/data/train/train_triplets.jsonl
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 4800 examples [00:00, 259054.24 examples/s]
+12/11/2026 21:51:15 - INFO - halo.data.pipeline.coordinated_map - [loading dataset retrieval/data/train/train_triplets.jsonl] Main (rank 0) completed
+12/11/2026 21:51:15 - INFO - halo.data.sources.loading - Training data after schema normalization: 4560
+12/11/2026 21:51:15 - INFO - halo.data.sources.loading - Columns in training dataset: ['anchor', 'positive', 'negative']
+12/11/2026 21:51:15 - INFO - halo.data.sources.loading - Test data after schema normalization: 240
+12/11/2026 21:51:15 - INFO - halo.data.sources.loading - Columns in test dataset: ['anchor', 'positive', 'negative']
+12/11/2026 21:51:15 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/11/2026 21:51:16 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO|configuration_utils.py:1037] 2026-12-11 21:51:16,236 >> loading configuration file config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 21:51:16,250 >> Model config EmbeddingGemma2Config {
+  "architectures": [
+    "EmbeddingGemma2Model"
+  ],
+  "audio_config": {
+    "attention_chunk_size": 12,
+    "attention_context_left": 13,
+    "attention_context_right": 0,
+    "attention_invalid_logits_value": -1000000000.0,
+    "attention_logit_cap": 50.0,
+    "conv_kernel_size": 5,
+    "dtype": "bfloat16",
+    "gradient_clipping": 10000000000.0,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "model_type": "gemma4_audio",
+    "num_attention_heads": 8,
+    "num_hidden_layers": 12,
+    "output_proj_dims": 1536,
+    "residual_weight": 0.5,
+    "rms_norm_eps": 1e-06,
+    "subsampling_conv_channels": [
+      128,
+      32
+    ],
+    "use_clipped_linears": true
+  },
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "embedding_gemma2",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "embedding_dim": 768,
+    "eos_token_id": 1,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 512,
+    "hidden_size_per_layer_input": 512,
+    "initializer_range": 0.02,
+    "intermediate_size": 2048,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "embedding_gemma2_text",
+    "num_attention_heads": 4,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 2,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "rope_theta": 1000000.0,
+        "rope_type": "default"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 512,
+    "vocab_size": 262144
+  },
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 64,
+    "head_dim": 64,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 16,
+    "num_key_value_heads": 12,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": false,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/11/2026 21:51:16 - INFO - __main__ - Train dataset: 4560 examples
+12/11/2026 21:51:16 - INFO - __main__ - Train dataset columns: ['anchor', 'positive', 'negative']
+12/11/2026 21:51:16 - INFO - __main__ - Eval dataset: 240 examples
+[INFO|configuration_utils.py:1037] 2026-12-11 21:51:16,251 >> loading configuration file config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 21:51:16,257 >> Model config EmbeddingGemma2Config {
+  "architectures": [
+    "EmbeddingGemma2Model"
+  ],
+  "audio_config": {
+    "attention_chunk_size": 12,
+    "attention_context_left": 13,
+    "attention_context_right": 0,
+    "attention_invalid_logits_value": -1000000000.0,
+    "attention_logit_cap": 50.0,
+    "conv_kernel_size": 5,
+    "dtype": "bfloat16",
+    "gradient_clipping": 10000000000.0,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "model_type": "gemma4_audio",
+    "num_attention_heads": 8,
+    "num_hidden_layers": 12,
+    "output_proj_dims": 1536,
+    "residual_weight": 0.5,
+    "rms_norm_eps": 1e-06,
+    "subsampling_conv_channels": [
+      128,
+      32
+    ],
+    "use_clipped_linears": true
+  },
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "embedding_gemma2",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "embedding_dim": 768,
+    "eos_token_id": 1,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 512,
+    "hidden_size_per_layer_input": 512,
+    "initializer_range": 0.02,
+    "intermediate_size": 2048,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "embedding_gemma2_text",
+    "num_attention_heads": 4,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 2,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "rope_theta": 1000000.0,
+        "rope_type": "default"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 512,
+    "vocab_size": 262144
+  },
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 64,
+    "head_dim": 64,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 16,
+    "num_key_value_heads": 12,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": false,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]
+Fetching 15 files:  13%|█▎        | 2/15 [00:00<00:00, 13.46it/s]
+Fetching 15 files:  60%|██████    | 9/15 [00:00<00:00, 33.17it/s]
+Fetching 15 files:  87%|████████▋ | 13/15 [00:01<00:00,  8.26it/s]
+Fetching 15 files: 100%|██████████| 15/15 [00:05<00:00,  1.79it/s]
+Fetching 15 files: 100%|██████████| 15/15 [00:05<00:00,  2.74it/s]
+[INFO|configuration_utils.py:1037] 2026-12-11 21:51:21,810 >> loading configuration file config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 21:51:21,816 >> Model config EmbeddingGemma2Config {
+  "architectures": [
+    "EmbeddingGemma2Model"
+  ],
+  "audio_config": {
+    "attention_chunk_size": 12,
+    "attention_context_left": 13,
+    "attention_context_right": 0,
+    "attention_invalid_logits_value": -1000000000.0,
+    "attention_logit_cap": 50.0,
+    "conv_kernel_size": 5,
+    "dtype": "bfloat16",
+    "gradient_clipping": 10000000000.0,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "model_type": "gemma4_audio",
+    "num_attention_heads": 8,
+    "num_hidden_layers": 12,
+    "output_proj_dims": 1536,
+    "residual_weight": 0.5,
+    "rms_norm_eps": 1e-06,
+    "subsampling_conv_channels": [
+      128,
+      32
+    ],
+    "use_clipped_linears": true
+  },
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "embedding_gemma2",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "embedding_dim": 768,
+    "eos_token_id": 1,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 512,
+    "hidden_size_per_layer_input": 512,
+    "initializer_range": 0.02,
+    "intermediate_size": 2048,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "embedding_gemma2_text",
+    "num_attention_heads": 4,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 2,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "rope_theta": 1000000.0,
+        "rope_type": "default"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 512,
+    "vocab_size": 262144
+  },
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 64,
+    "head_dim": 64,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 16,
+    "num_key_value_heads": 12,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": false,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/11/2026 21:51:21 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/11/2026 21:51:21 - INFO - sentence_transformers.base.model - No device provided, using cuda:0
+12/11/2026 21:51:21 - INFO - sentence_transformers.base.model - Loading SentenceTransformer model from google/embeddinggemma-2.
+[INFO|configuration_utils.py:1037] 2026-12-11 21:51:21,990 >> loading configuration file config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 21:51:21,997 >> Model config EmbeddingGemma2Config {
+  "architectures": [
+    "EmbeddingGemma2Model"
+  ],
+  "audio_config": {
+    "attention_chunk_size": 12,
+    "attention_context_left": 13,
+    "attention_context_right": 0,
+    "attention_invalid_logits_value": -1000000000.0,
+    "attention_logit_cap": 50.0,
+    "conv_kernel_size": 5,
+    "dtype": "bfloat16",
+    "gradient_clipping": 10000000000.0,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "model_type": "gemma4_audio",
+    "num_attention_heads": 8,
+    "num_hidden_layers": 12,
+    "output_proj_dims": 1536,
+    "residual_weight": 0.5,
+    "rms_norm_eps": 1e-06,
+    "subsampling_conv_channels": [
+      128,
+      32
+    ],
+    "use_clipped_linears": true
+  },
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "embedding_gemma2",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "embedding_dim": 768,
+    "eos_token_id": 1,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 512,
+    "hidden_size_per_layer_input": 512,
+    "initializer_range": 0.02,
+    "intermediate_size": 2048,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "embedding_gemma2_text",
+    "num_attention_heads": 4,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 2,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "rope_theta": 1000000.0,
+        "rope_type": "default"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 512,
+    "vocab_size": 262144
+  },
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 64,
+    "head_dim": 64,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 16,
+    "num_key_value_heads": 12,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": false,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|modeling_utils.py:764] 2026-12-11 21:51:22,016 >> loading weights file model.safetensors from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/model.safetensors
+
+Loading weights:   0%|          | 0/1376 [00:00<?, ?it/s]
+Loading weights:  39%|███▉      | 540/1376 [00:00<00:00, 5397.55it/s]
+Loading weights:  78%|███████▊  | 1080/1376 [00:00<00:00, 4543.52it/s]
+Loading weights: 100%|██████████| 1376/1376 [00:00<00:00, 5136.70it/s]
+[INFO|processing_utils.py:1513] 2026-12-11 21:51:22,842 >> loading configuration file processor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/processor_config.json
+[INFO|processing_utils.py:1513] 2026-12-11 21:51:22,923 >> loading configuration file processor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/processor_config.json
+[INFO|feature_extraction_utils.py:555] 2026-12-11 21:51:22,923 >> loading configuration file preprocessor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/preprocessor_config.json
+[INFO|feature_extraction_utils.py:555] 2026-12-11 21:51:22,926 >> loading configuration file preprocessor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/preprocessor_config.json
+[INFO|feature_extraction_utils.py:594] 2026-12-11 21:51:22,927 >> Feature extractor Gemma4AudioFeatureExtractor {
+  "dither": 0.0,
+  "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+  "feature_size": 128,
+  "fft_length": 512,
+  "fft_overdrive": false,
+  "frame_length": 320,
+  "hop_length": 160,
+  "input_scale_factor": 1.0,
+  "max_frequency": 8000.0,
+  "mel_floor": 0.001,
+  "min_frequency": 0.0,
+  "padding_side": "right",
+  "padding_value": 0.0,
+  "per_bin_mean": null,
+  "per_bin_stddev": null,
+  "preemphasis": 0.0,
+  "preemphasis_htk_flavor": true,
+  "return_attention_mask": true,
+  "sampling_rate": 16000
+}
+
+[INFO|image_processing_base.py:360] 2026-12-11 21:51:22,928 >> loading configuration file preprocessor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/preprocessor_config.json
+[INFO|image_processing_base.py:360] 2026-12-11 21:51:22,931 >> loading configuration file preprocessor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/preprocessor_config.json
+[INFO|image_processing_base.py:401] 2026-12-11 21:51:22,932 >> Image processor Gemma4ImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_processor_type": "Gemma4ImageProcessor",
+  "image_seq_length": 280,
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 280,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098
+}
+
+[INFO|configuration_utils.py:1037] 2026-12-11 21:51:22,932 >> loading configuration file config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 21:51:22,938 >> Model config EmbeddingGemma2Config {
+  "architectures": [
+    "EmbeddingGemma2Model"
+  ],
+  "audio_config": {
+    "attention_chunk_size": 12,
+    "attention_context_left": 13,
+    "attention_context_right": 0,
+    "attention_invalid_logits_value": -1000000000.0,
+    "attention_logit_cap": 50.0,
+    "conv_kernel_size": 5,
+    "dtype": "bfloat16",
+    "gradient_clipping": 10000000000.0,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "initializer_range": 0.02,
+    "model_type": "gemma4_audio",
+    "num_attention_heads": 8,
+    "num_hidden_layers": 12,
+    "output_proj_dims": 1536,
+    "residual_weight": 0.5,
+    "rms_norm_eps": 1e-06,
+    "subsampling_conv_channels": [
+      128,
+      32
+    ],
+    "use_clipped_linears": true
+  },
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "embedding_gemma2",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "embedding_dim": 768,
+    "eos_token_id": 1,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 512,
+    "hidden_size_per_layer_input": 512,
+    "initializer_range": 0.02,
+    "intermediate_size": 2048,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "embedding_gemma2_text",
+    "num_attention_heads": 4,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 2,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 1
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "rope_theta": 1000000.0,
+        "rope_type": "default"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 512,
+    "vocab_size": 262144
+  },
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 64,
+    "head_dim": 64,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 768,
+    "initializer_range": 0.02,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 16,
+    "num_key_value_heads": 12,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": false,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|video_processing_utils.py:425] 2026-12-11 21:51:25,927 >> loading configuration file video_preprocessor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/preprocessor_config.json
+[INFO|video_processing_utils.py:425] 2026-12-11 21:51:25,933 >> loading configuration file video_preprocessor_config.json from cache at /tmp/hf/hub/models--google--embeddinggemma-2/snapshots/f9972ac22e696a105c482202646979e33e4b5a1e/preprocessor_config.json
+[INFO|video_processing_utils.py:466] 2026-12-11 21:51:25,934 >> Video processor EmbeddingGemma2VideoProcessor {
+  "add_timestamps": false,
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 1,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_frames": 32,
+  "max_soft_tokens": 140,
+  "overflow_strategy": "uniform",
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "video_processor_type": "EmbeddingGemma2VideoProcessor"
+}
+
+[INFO|processing_utils.py:1588] 2026-12-11 21:51:25,935 >> Processor EmbeddingGemma2Processor:
+- feature_extractor: Gemma4AudioFeatureExtractor {
+  "dither": 0.0,
+  "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+  "feature_size": 128,
+  "fft_length": 512,
+  "fft_overdrive": false,
+  "frame_length": 320,
+  "hop_length": 160,
+  "input_scale_factor": 1.0,
+  "max_frequency": 8000.0,
+  "mel_floor": 0.001,
+  "min_frequency": 0.0,
+  "padding_side": "right",
+  "padding_value": 0.0,
+  "per_bin_mean": null,
+  "per_bin_stddev": null,
+  "preemphasis": 0.0,
+  "preemphasis_htk_flavor": true,
+  "return_attention_mask": true,
+  "sampling_rate": 16000
+}
+
+- image_processor: Gemma4ImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_processor_type": "Gemma4ImageProcessor",
+  "image_seq_length": 280,
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 280,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098
+}
+
+- tokenizer: GemmaTokenizer(name_or_path='google/embeddinggemma-2', vocab_size=262144, model_max_length=1000000000000000019884624838656, padding_side='right', truncation_side='right', special_tokens={'bos_token': '<bos>', 'eos_token': '<eos>', 'unk_token': '<unk>', 'pad_token': '<pad>', 'mask_token': '<mask>', 'audio_token': '<|audio|>', 'boa_token': '<|audio>', 'boi_token': '<|image>', 'eoa_token': '<audio|>', 'eoc_token': '<channel|>', 'eoi_token': '<image|>', 'eot_token': '<turn|>', 'escape_token': '<|"|>', 'etc_token': '<tool_call|>', 'etd_token': '<tool|>', 'etr_token': '<tool_response|>', 'image_token': '<|image|>', 'soc_token': '<|channel>', 'sot_token': '<|turn>', 'stc_token': '<|tool_call>', 'std_token': '<|tool>', 'str_token': '<|tool_response>', 'think_token': '<|think|>', 'video_token': '<|video|>'}, added_tokens_decoder={
+	0: AddedToken("<pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	1: AddedToken("<eos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	2: AddedToken("<bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	3: AddedToken("<unk>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	4: AddedToken("<mask>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	46: AddedToken("<|tool>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	47: AddedToken("<tool|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	48: AddedToken("<|tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	49: AddedToken("<tool_call|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	50: AddedToken("<|tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	51: AddedToken("<tool_response|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	52: AddedToken("<|"|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	98: AddedToken("<|think|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	100: AddedToken("<|channel>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	101: AddedToken("<channel|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	105: AddedToken("<|turn>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	106: AddedToken("<turn|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	255999: AddedToken("<|image>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	256000: AddedToken("<|audio>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258880: AddedToken("<|image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258881: AddedToken("<|audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258882: AddedToken("<image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258883: AddedToken("<audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	258884: AddedToken("<|video|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+- video_processor: EmbeddingGemma2VideoProcessor {
+  "add_timestamps": false,
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 1,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_frames": 32,
+  "max_soft_tokens": 140,
+  "overflow_strategy": "uniform",
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "video_processor_type": "EmbeddingGemma2VideoProcessor"
+}
+
+
+{
+  "audio_ms_per_token": 40,
+  "audio_seq_length": 280,
+  "feature_extractor": {
+    "dither": 0.0,
+    "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+    "feature_size": 128,
+    "fft_length": 512,
+    "fft_overdrive": false,
+    "frame_length": 320,
+    "hop_length": 160,
+    "input_scale_factor": 1.0,
+    "max_frequency": 8000.0,
+    "mel_floor": 0.001,
+    "min_frequency": 0.0,
+    "padding_side": "right",
+    "padding_value": 0.0,
+    "per_bin_mean": null,
+    "per_bin_stddev": null,
+    "preemphasis": 0.0,
+    "preemphasis_htk_flavor": true,
+    "return_attention_mask": true,
+    "sampling_rate": 16000
+  },
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": false,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_processor_type": "Gemma4ImageProcessor",
+    "image_seq_length": 280,
+    "image_std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_soft_tokens": 280,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098
+  },
+  "image_seq_length": 280,
+  "processor_class": "EmbeddingGemma2Processor",
+  "video_processor": {
+    "add_timestamps": false,
+    "do_convert_rgb": true,
+    "do_normalize": false,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 1,
+    "image_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_frames": 32,
+    "max_soft_tokens": 140,
+    "overflow_strategy": "uniform",
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "video_processor_type": "EmbeddingGemma2VideoProcessor"
+  }
+}
+
+12/11/2026 21:51:26 - INFO - sentence_transformers.base.model - Loaded 20 prompts with these keys: ['query', 'document', 'BitextMining', 'Classification', 'Clustering', 'CodeRetrieval', 'Document', 'FactChecking', 'InstructionRetrieval', 'MultilabelClassification', 'PairClassification', 'QuestionAnswering', 'Reranking', 'Retrieval', 'Retrieval-document', 'Retrieval-query', 'STS', 'SearchQuery', 'SentenceSimilarity', 'Summarization']
+12/11/2026 21:51:26 - INFO - halo.model_loading.buffer_repair - Fixed 3 rotary embedding inv_freq buffer(s) to float32
+12/11/2026 21:51:26 - INFO - halo.model_loading.buffer_repair - Fixed 1 non-persistent buffer(s)
+12/11/2026 21:51:26 - INFO - __main__ - Model: SentenceTransformer(
+  (0): Transformer({'transformer_task': 'feature-extraction', 'modality_config': {'text': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'image': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'audio': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'video': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'message': {'method': 'forward', 'method_output_name': 'last_hidden_state', 'format': 'structured'}}, 'module_output_name': 'token_embeddings', 'architecture': 'EmbeddingGemma2Model'})
+  (1): Pooling({'embedding_dimension': 768, 'pooling_mode': 'mean', 'include_prompt': True})
+  (2): Normalize({'module_input_name': 'sentence_embedding', 'module_output_name': 'sentence_embedding'})
+)
+/repo/scripts/training/embedding.py:468: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  logger.info(f"Embedding dimension: {model.get_sentence_embedding_dimension()}")
+12/11/2026 21:51:26 - INFO - __main__ - Embedding dimension: 768
+12/11/2026 21:51:27 - INFO - __main__ - Applied LoRA adapters (r=16); trainable params: 5.05M
+[INFO|training_args.py:1845] 2026-12-11 21:51:27,209 >> PyTorch: setting up devices
+12/11/2026 21:51:27 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+12/11/2026 21:51:27 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/11/2026 21:51:27 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+                                                                     
+12/11/2026 21:51:27 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/11/2026 21:51:28 - INFO - halo.entrypoints.script - Starting Embedding training (mode: gmm)...
+12/11/2026 21:51:28 - INFO - halo.entrypoints.script -   DP size: 1
+12/11/2026 21:51:28 - INFO - halo.entrypoints.script -   Attention: sdpa
+12/11/2026 21:51:28 - INFO - halo.entrypoints.script -   Loss: mnrl
+[WARNING|liger.py:53] 2026-12-11 21:51:28,094 >> The model is not an instance of PreTrainedModel. No liger kernels will be applied.
+12/11/2026 21:51:28 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 5.0M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-11 21:51:28,697 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-11 21:51:28,697 >>   Num examples = 4,560
+[INFO|trainer.py:1620] 2026-12-11 21:51:28,697 >>   Num Epochs = 3
+[INFO|trainer.py:1621] 2026-12-11 21:51:28,697 >>   Num update steps per epoch = 142
+[INFO|trainer.py:1622] 2026-12-11 21:51:28,697 >>   Instantaneous batch size per device = 32
+[INFO|trainer.py:1625] 2026-12-11 21:51:28,698 >>   Total train batch size (w. parallel, distributed & accumulation) = 32
+[INFO|trainer.py:1626] 2026-12-11 21:51:28,698 >>   Gradient Accumulation steps = 1
+[INFO|trainer.py:1627] 2026-12-11 21:51:28,698 >>   Total optimization steps = 426
+[INFO|trainer.py:1628] 2026-12-11 21:51:28,703 >>   Number of trainable parameters = 5,046,272
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - SentenceTransformer(
+  (0): Transformer({'transformer_task': 'feature-extraction', 'modality_config': {'text': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'image': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'audio': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'video': {'method': 'forward', 'method_output_name': 'last_hidden_state'}, 'message': {'method': 'forward', 'method_output_name': 'last_hidden_state', 'format': 'structured'}}, 'module_output_name': 'token_embeddings', 'architecture': 'EmbeddingGemma2Model'})
+  (1): Pooling({'embedding_dimension': 768, 'pooling_mode': 'mean', 'include_prompt': True})
+  (2): Normalize({'module_input_name': 'sentence_embedding', 'module_output_name': 'sentence_embedding'})
+)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 749,417,760
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 5,046,272
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 0.67%
+
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.q_proj.lora_A.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.q_proj.lora_B.default.weight - trainable: 458,752 / 458,752 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.k_proj.lora_A.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.k_proj.lora_B.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.v_proj.lora_A.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.v_proj.lora_B.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.o_proj.lora_A.default.weight - trainable: 458,752 / 458,752 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.o_proj.lora_B.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.gate_proj.lora_A.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.gate_proj.lora_B.default.weight - trainable: 786,432 / 786,432 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.up_proj.lora_A.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.up_proj.lora_B.default.weight - trainable: 786,432 / 786,432 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.down_proj.lora_A.default.weight - trainable: 786,432 / 786,432 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.down_proj.lora_B.default.weight - trainable: 196,608 / 196,608 (100.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.patch_embedder.position_embedding_table - trainable: 0 / 15,728,640 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.patch_embedder.input_proj.weight - trainable: 0 / 589,824 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.self_attn.q_proj.linear.weight - trainable: 0 / 9,437,184 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.self_attn.k_proj.linear.weight - trainable: 0 / 9,437,184 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.self_attn.v_proj.linear.weight - trainable: 0 / 9,437,184 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.self_attn.o_proj.linear.weight - trainable: 0 / 9,437,184 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.self_attn.q_norm.weight - trainable: 0 / 1,024 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.self_attn.k_norm.weight - trainable: 0 / 1,024 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.mlp.gate_proj.linear.weight - trainable: 0 / 37,748,736 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.mlp.up_proj.linear.weight - trainable: 0 / 37,748,736 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.mlp.down_proj.linear.weight - trainable: 0 / 37,748,736 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.input_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.post_attention_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.pre_feedforward_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.vision_tower.encoder.layers.X.post_feedforward_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.embed_tokens.weight - trainable: 0 / 134,217,728 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.q_proj.base_layer.weight - trainable: 0 / 14,680,064 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.k_proj.base_layer.weight - trainable: 0 / 6,291,456 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.v_proj.base_layer.weight - trainable: 0 / 6,291,456 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.o_proj.base_layer.weight - trainable: 0 / 14,680,064 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.q_norm.weight - trainable: 0 / 7,168 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.self_attn.k_norm.weight - trainable: 0 / 7,168 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.gate_proj.base_layer.weight - trainable: 0 / 25,165,824 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.up_proj.base_layer.weight - trainable: 0 / 25,165,824 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.mlp.down_proj.base_layer.weight - trainable: 0 / 25,165,824 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.input_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.post_attention_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.pre_feedforward_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.post_feedforward_layernorm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.ple_block.per_layer_input_gate.weight - trainable: 0 / 6,291,456 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.ple_block.per_layer_projection.weight - trainable: 0 / 6,291,456 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.layers.X.ple_block.post_per_layer_input_norm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.norm.weight - trainable: 0 / 512 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.ple.per_layer_model_projection.weight - trainable: 0 / 6,291,456 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.ple.per_layer_projection_norm.weight - trainable: 0 / 512 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.language_model.embedding_projection.weight - trainable: 0 / 393,216 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.subsample_conv_projection.layer0.conv.weight - trainable: 0 / 1,152 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.subsample_conv_projection.layer0.norm.weight - trainable: 0 / 128 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.subsample_conv_projection.layer1.conv.weight - trainable: 0 / 36,864 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.subsample_conv_projection.layer1.norm.weight - trainable: 0 / 32 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.subsample_conv_projection.input_proj_linear.weight - trainable: 0 / 1,048,576 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward1.ffw_layer_1.linear.weight - trainable: 0 / 50,331,648 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward1.ffw_layer_2.linear.weight - trainable: 0 / 50,331,648 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward1.pre_layer_norm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward1.post_layer_norm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward2.ffw_layer_1.linear.weight - trainable: 0 / 50,331,648 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward2.ffw_layer_2.linear.weight - trainable: 0 / 50,331,648 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward2.pre_layer_norm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.feed_forward2.post_layer_norm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.self_attn.per_dim_scale - trainable: 0 / 1,536 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.self_attn.q_proj.linear.weight - trainable: 0 / 12,582,912 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.self_attn.k_proj.linear.weight - trainable: 0 / 12,582,912 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.self_attn.v_proj.linear.weight - trainable: 0 / 12,582,912 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.self_attn.post.linear.weight - trainable: 0 / 12,582,912 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.self_attn.relative_k_proj.weight - trainable: 0 / 12,582,912 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.lconv1d.linear_start.linear.weight - trainable: 0 / 25,165,824 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.lconv1d.linear_end.linear.weight - trainable: 0 / 12,582,912 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.lconv1d.depthwise_conv1d.weight - trainable: 0 / 61,440 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.lconv1d.pre_layer_norm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.lconv1d.conv_norm.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.norm_pre_attn.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.norm_post_attn.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.layers.X.norm_out.weight - trainable: 0 / 12,288 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.output_proj.weight - trainable: 0 / 1,572,864 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.audio_tower.output_proj.bias - trainable: 0 / 1,536 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.embed_vision.embedding_projection.weight - trainable: 0 / 393,216 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   X.model.embed_audio.embedding_projection.weight - trainable: 0 / 786,432 (0.00%)
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 749,417,760 params, trainable: 5,046,272 (0.67%), memory: 1.40 GB
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 1.40 GB
+12/11/2026 21:51:28 - INFO - halo.callbacks.parameter_stats - ========================================
+
+
+  0%|          | 0/426 [00:00<?, ?it/s]
+  0%|          | 1/426 [00:03<24:20,  3.44s/it]
+  0%|          | 2/426 [00:03<12:04,  1.71s/it]
+  1%|          | 3/426 [00:04<07:49,  1.11s/it]
+  1%|          | 4/426 [00:04<05:51,  1.20it/s]
+  1%|          | 5/426 [00:05<04:44,  1.48it/s]
+                                               
+{'loss': '6.519', 'grad_norm': '7.062', 'learning_rate': '2e-05', 'embed/norm': '1', 'embed/std': '0.02332', 'embed/cos_sim': '0.7695', 'embed/neg_cos_sim': '0.7305', 'embed/triplet_margin': '0.03906', 'embed/mrr': '0.8354', 'embed/recall@1': '0.7188', 'embed/recall@3': '0.9375', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.03521'}
+
+  1%|          | 5/426 [00:05<04:44,  1.48it/s]
+  1%|▏         | 6/426 [00:05<04:05,  1.71it/s]
+  2%|▏         | 7/426 [00:05<03:40,  1.90it/s]
+  2%|▏         | 8/426 [00:06<03:24,  2.04it/s]
+  2%|▏         | 9/426 [00:06<03:10,  2.18it/s]
+  2%|▏         | 10/426 [00:07<03:08,  2.21it/s]
+                                                
+{'loss': '6.372', 'grad_norm': '7.406', 'learning_rate': '4.5e-05', 'embed/norm': '1', 'embed/std': '0.02332', 'embed/cos_sim': '0.7617', 'embed/neg_cos_sim': '0.7227', 'embed/triplet_margin': '0.03906', 'embed/mrr': '0.7857', 'embed/recall@1': '0.625', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.07042'}
+
+  2%|▏         | 10/426 [00:07<03:08,  2.21it/s]
+  3%|▎         | 11/426 [00:07<03:09,  2.19it/s]
+  3%|▎         | 12/426 [00:08<03:08,  2.20it/s]
+  3%|▎         | 13/426 [00:08<02:58,  2.31it/s]
+  3%|▎         | 14/426 [00:08<03:04,  2.24it/s]
+  4%|▎         | 15/426 [00:09<03:02,  2.26it/s]
+                                                
+{'loss': '5.9', 'grad_norm': '7.812', 'learning_rate': '7e-05', 'embed/norm': '1', 'embed/std': '0.02405', 'embed/cos_sim': '0.7656', 'embed/neg_cos_sim': '0.7148', 'embed/triplet_margin': '0.05225', 'embed/mrr': '0.8649', 'embed/recall@1': '0.7812', 'embed/recall@3': '0.9375', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.1056'}
+
+  4%|▎         | 15/426 [00:09<03:02,  2.26it/s]
+  4%|▍         | 16/426 [00:09<02:56,  2.33it/s]
+  4%|▍         | 17/426 [00:10<02:49,  2.41it/s]
+  4%|▍         | 18/426 [00:10<02:43,  2.50it/s]
+  4%|▍         | 19/426 [00:10<02:39,  2.55it/s]
+  5%|▍         | 20/426 [00:11<02:40,  2.53it/s]
+                                                
+{'loss': '5.043', 'grad_norm': '7.344', 'learning_rate': '9.5e-05', 'embed/norm': '1', 'embed/std': '0.02551', 'embed/cos_sim': '0.7578', 'embed/neg_cos_sim': '0.7266', 'embed/triplet_margin': '0.0332', 'embed/mrr': '0.7682', 'embed/recall@1': '0.5625', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.1408'}
+
+  5%|▍         | 20/426 [00:11<02:40,  2.53it/s]
+  5%|▍         | 21/426 [00:11<02:36,  2.58it/s]
+  5%|▌         | 22/426 [00:12<02:39,  2.53it/s]
+  5%|▌         | 23/426 [00:12<02:37,  2.56it/s]
+  6%|▌         | 24/426 [00:12<02:35,  2.59it/s]
+  6%|▌         | 25/426 [00:13<02:35,  2.58it/s]
+                                                
+{'loss': '4.629', 'grad_norm': '6.5', 'learning_rate': '9.998e-05', 'embed/norm': '1', 'embed/std': '0.0271', 'embed/cos_sim': '0.7109', 'embed/neg_cos_sim': '0.668', 'embed/triplet_margin': '0.04492', 'embed/mrr': '0.7979', 'embed/recall@1': '0.6562', 'embed/recall@3': '0.9062', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.1761'}
+
+  6%|▌         | 25/426 [00:13<02:35,  2.58it/s]
+  6%|▌         | 26/426 [00:13<02:38,  2.53it/s]
+  6%|▋         | 27/426 [00:14<02:34,  2.59it/s]
+  7%|▋         | 28/426 [00:14<02:33,  2.59it/s]
+  7%|▋         | 29/426 [00:14<02:30,  2.63it/s]
+  7%|▋         | 30/426 [00:15<02:31,  2.62it/s]
+                                                
+{'loss': '3.312', 'grad_norm': '5.594', 'learning_rate': '9.988e-05', 'embed/norm': '1', 'embed/std': '0.02917', 'embed/cos_sim': '0.7031', 'embed/neg_cos_sim': '0.5938', 'embed/triplet_margin': '0.1113', 'embed/mrr': '0.8646', 'embed/recall@1': '0.75', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.2113'}
+
+  7%|▋         | 30/426 [00:15<02:31,  2.62it/s]
+  7%|▋         | 31/426 [00:15<02:31,  2.61it/s]
+  8%|▊         | 32/426 [00:15<02:33,  2.57it/s]
+  8%|▊         | 33/426 [00:16<02:31,  2.60it/s]
+  8%|▊         | 34/426 [00:16<02:28,  2.63it/s]
+  8%|▊         | 35/426 [00:17<02:29,  2.61it/s]
+                                                
+{'loss': '2.806', 'grad_norm': '5.375', 'learning_rate': '9.971e-05', 'embed/norm': '1', 'embed/std': '0.03076', 'embed/cos_sim': '0.6914', 'embed/neg_cos_sim': '0.582', 'embed/triplet_margin': '0.1079', 'embed/mrr': '0.7708', 'embed/recall@1': '0.5938', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.2465'}
+
+  8%|▊         | 35/426 [00:17<02:29,  2.61it/s]
+  8%|▊         | 36/426 [00:17<02:28,  2.64it/s]
+  9%|▊         | 37/426 [00:17<02:26,  2.65it/s]
+  9%|▉         | 38/426 [00:18<02:29,  2.60it/s]
+  9%|▉         | 39/426 [00:18<02:26,  2.63it/s]
+  9%|▉         | 40/426 [00:18<02:26,  2.63it/s]
+                                                
+{'loss': '2.86', 'grad_norm': '5.188', 'learning_rate': '9.946e-05', 'embed/norm': '1', 'embed/std': '0.03174', 'embed/cos_sim': '0.6875', 'embed/neg_cos_sim': '0.5039', 'embed/triplet_margin': '0.1826', 'embed/mrr': '0.8177', 'embed/recall@1': '0.6562', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.2817'}
+
+  9%|▉         | 40/426 [00:18<02:26,  2.63it/s]
+ 10%|▉         | 41/426 [00:19<02:25,  2.66it/s]
+ 10%|▉         | 42/426 [00:19<02:23,  2.68it/s]
+ 10%|█         | 43/426 [00:20<02:22,  2.69it/s]
+ 10%|█         | 44/426 [00:20<02:25,  2.63it/s]
+ 11%|█         | 45/426 [00:20<02:26,  2.60it/s]
+                                                
+{'loss': '2.841', 'grad_norm': '6.031', 'learning_rate': '9.914e-05', 'embed/norm': '1', 'embed/std': '0.03271', 'embed/cos_sim': '0.6367', 'embed/neg_cos_sim': '0.5', 'embed/triplet_margin': '0.1348', 'embed/mrr': '0.8984', 'embed/recall@1': '0.8125', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.3169'}
+
+ 11%|█         | 45/426 [00:20<02:26,  2.60it/s]
+ 11%|█         | 46/426 [00:21<02:24,  2.62it/s]
+ 11%|█         | 47/426 [00:21<02:22,  2.66it/s]
+ 11%|█▏        | 48/426 [00:21<02:22,  2.66it/s]
+ 12%|█▏        | 49/426 [00:22<02:20,  2.69it/s]
+ 12%|█▏        | 50/426 [00:22<02:22,  2.64it/s]
+                                                
+{'loss': '2.561', 'grad_norm': '5.938', 'learning_rate': '9.875e-05', 'embed/norm': '1', 'embed/std': '0.03271', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.4922', 'embed/triplet_margin': '0.1396', 'embed/mrr': '0.901', 'embed/recall@1': '0.8125', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.3521'}
+
+ 12%|█▏        | 50/426 [00:22<02:22,  2.64it/s]
+ 12%|█▏        | 51/426 [00:23<02:23,  2.61it/s]
+ 12%|█▏        | 52/426 [00:23<02:22,  2.62it/s]
+ 12%|█▏        | 53/426 [00:23<02:22,  2.61it/s]
+ 13%|█▎        | 54/426 [00:24<02:21,  2.62it/s]
+ 13%|█▎        | 55/426 [00:24<02:24,  2.57it/s]
+                                                
+{'loss': '2.149', 'grad_norm': '7.062', 'learning_rate': '9.828e-05', 'embed/norm': '1', 'embed/std': '0.03296', 'embed/cos_sim': '0.6211', 'embed/neg_cos_sim': '0.4863', 'embed/triplet_margin': '0.1328', 'embed/mrr': '0.8802', 'embed/recall@1': '0.7812', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.3873'}
+
+ 13%|█▎        | 55/426 [00:24<02:24,  2.57it/s]
+ 13%|█▎        | 56/426 [00:25<02:23,  2.58it/s]
+ 13%|█▎        | 57/426 [00:25<02:25,  2.54it/s]
+ 14%|█▎        | 58/426 [00:25<02:24,  2.55it/s]
+ 14%|█▍        | 59/426 [00:26<02:23,  2.56it/s]
+ 14%|█▍        | 60/426 [00:26<02:23,  2.54it/s]
+                                                
+{'loss': '2.313', 'grad_norm': '7.406', 'learning_rate': '9.774e-05', 'embed/norm': '1', 'embed/std': '0.03296', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.457', 'embed/triplet_margin': '0.1484', 'embed/mrr': '0.9167', 'embed/recall@1': '0.8438', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.4225'}
+
+ 14%|█▍        | 60/426 [00:26<02:23,  2.54it/s]
+ 14%|█▍        | 61/426 [00:27<02:21,  2.57it/s]
+ 15%|█▍        | 62/426 [00:27<02:18,  2.63it/s]
+ 15%|█▍        | 63/426 [00:27<02:16,  2.65it/s]
+ 15%|█▌        | 64/426 [00:28<02:15,  2.67it/s]
+ 15%|█▌        | 65/426 [00:28<02:15,  2.67it/s]
+                                                
+{'loss': '2.178', 'grad_norm': '5.594', 'learning_rate': '9.713e-05', 'embed/norm': '1', 'embed/std': '0.0332', 'embed/cos_sim': '0.6719', 'embed/neg_cos_sim': '0.5', 'embed/triplet_margin': '0.1699', 'embed/mrr': '0.9323', 'embed/recall@1': '0.875', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.4577'}
+
+ 15%|█▌        | 65/426 [00:28<02:15,  2.67it/s]
+ 15%|█▌        | 66/426 [00:28<02:12,  2.71it/s]
+ 16%|█▌        | 67/426 [00:29<02:10,  2.74it/s]
+ 16%|█▌        | 68/426 [00:29<02:11,  2.72it/s]
+ 16%|█▌        | 69/426 [00:29<02:13,  2.67it/s]
+ 16%|█▋        | 70/426 [00:30<02:15,  2.63it/s]
+                                                
+{'loss': '1.962', 'grad_norm': '5.781', 'learning_rate': '9.645e-05', 'embed/norm': '1', 'embed/std': '0.0332', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.4355', 'embed/triplet_margin': '0.167', 'embed/mrr': '0.9453', 'embed/recall@1': '0.9062', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.493'}
+
+ 16%|█▋        | 70/426 [00:30<02:15,  2.63it/s]
+ 17%|█▋        | 71/426 [00:30<02:16,  2.61it/s]
+ 17%|█▋        | 72/426 [00:31<02:15,  2.61it/s]
+ 17%|█▋        | 73/426 [00:31<02:15,  2.60it/s]
+ 17%|█▋        | 74/426 [00:31<02:15,  2.59it/s]
+ 18%|█▊        | 75/426 [00:32<02:17,  2.56it/s]
+                                                
+{'loss': '1.816', 'grad_norm': '9.375', 'learning_rate': '9.57e-05', 'embed/norm': '1', 'embed/std': '0.03345', 'embed/cos_sim': '0.6094', 'embed/neg_cos_sim': '0.4648', 'embed/triplet_margin': '0.1436', 'embed/mrr': '0.849', 'embed/recall@1': '0.7188', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.5282'}
+
+ 18%|█▊        | 75/426 [00:32<02:17,  2.56it/s]
+ 18%|█▊        | 76/426 [00:32<02:14,  2.61it/s]
+ 18%|█▊        | 77/426 [00:33<02:11,  2.65it/s]
+ 18%|█▊        | 78/426 [00:33<02:10,  2.66it/s]
+ 19%|█▊        | 79/426 [00:33<02:09,  2.67it/s]
+ 19%|█▉        | 80/426 [00:34<02:10,  2.65it/s]
+                                                
+{'loss': '1.794', 'grad_norm': '10.5', 'learning_rate': '9.488e-05', 'embed/norm': '1', 'embed/std': '0.03345', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.4473', 'embed/triplet_margin': '0.1367', 'embed/mrr': '0.8568', 'embed/recall@1': '0.75', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.5634'}
+
+ 19%|█▉        | 80/426 [00:34<02:10,  2.65it/s]
+ 19%|█▉        | 81/426 [00:34<02:11,  2.62it/s]
+ 19%|█▉        | 82/426 [00:34<02:11,  2.62it/s]
+ 19%|█▉        | 83/426 [00:35<02:11,  2.62it/s]
+ 20%|█▉        | 84/426 [00:35<02:14,  2.54it/s]
+ 20%|█▉        | 85/426 [00:36<02:14,  2.54it/s]
+                                                
+{'loss': '1.644', 'grad_norm': '7.938', 'learning_rate': '9.399e-05', 'embed/norm': '1', 'embed/std': '0.03394', 'embed/cos_sim': '0.6211', 'embed/neg_cos_sim': '0.4512', 'embed/triplet_margin': '0.1719', 'embed/mrr': '0.9167', 'embed/recall@1': '0.8438', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.5986'}
+
+ 20%|█▉        | 85/426 [00:36<02:14,  2.54it/s]
+ 20%|██        | 86/426 [00:36<02:12,  2.57it/s]
+ 20%|██        | 87/426 [00:36<02:11,  2.57it/s]
+ 21%|██        | 88/426 [00:37<02:10,  2.59it/s]
+ 21%|██        | 89/426 [00:37<02:09,  2.61it/s]
+ 21%|██        | 90/426 [00:38<02:08,  2.62it/s]
+                                                
+{'loss': '1.794', 'grad_norm': '10.12', 'learning_rate': '9.304e-05', 'embed/norm': '1', 'embed/std': '0.03369', 'embed/cos_sim': '0.5703', 'embed/neg_cos_sim': '0.4219', 'embed/triplet_margin': '0.1504', 'embed/mrr': '0.8802', 'embed/recall@1': '0.7812', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.6338'}
+
+ 21%|██        | 90/426 [00:38<02:08,  2.62it/s]
+ 21%|██▏       | 91/426 [00:38<02:09,  2.59it/s]
+ 22%|██▏       | 92/426 [00:38<02:07,  2.61it/s]
+ 22%|██▏       | 93/426 [00:39<02:06,  2.63it/s]
+ 22%|██▏       | 94/426 [00:39<02:06,  2.62it/s]
+ 22%|██▏       | 95/426 [00:40<02:08,  2.58it/s]
+                                                
+{'loss': '1.366', 'grad_norm': '6.062', 'learning_rate': '9.202e-05', 'embed/norm': '1', 'embed/std': '0.03394', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.4141', 'embed/triplet_margin': '0.1885', 'embed/mrr': '0.975', 'embed/recall@1': '0.9688', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.669'}
+
+ 22%|██▏       | 95/426 [00:40<02:08,  2.58it/s]
+ 23%|██▎       | 96/426 [00:40<02:07,  2.59it/s]
+ 23%|██▎       | 97/426 [00:40<02:06,  2.61it/s]
+ 23%|██▎       | 98/426 [00:41<02:03,  2.66it/s]
+ 23%|██▎       | 99/426 [00:41<02:02,  2.68it/s]
+ 23%|██▎       | 100/426 [00:41<02:02,  2.66it/s]
+                                                 
+{'loss': '1.548', 'grad_norm': '5.062', 'learning_rate': '9.095e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.4375', 'embed/triplet_margin': '0.1973', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.7042'}
+
+ 23%|██▎       | 100/426 [00:41<02:02,  2.66it/s]
+ 24%|██▎       | 101/426 [00:42<02:02,  2.66it/s]
+ 24%|██▍       | 102/426 [00:42<02:00,  2.69it/s]
+ 24%|██▍       | 103/426 [00:42<02:00,  2.67it/s]
+ 24%|██▍       | 104/426 [00:43<01:58,  2.71it/s]
+ 25%|██▍       | 105/426 [00:43<01:59,  2.69it/s]
+                                                 
+{'loss': '1.22', 'grad_norm': '8.188', 'learning_rate': '8.98e-05', 'embed/norm': '1', 'embed/std': '0.03418', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.4258', 'embed/triplet_margin': '0.1699', 'embed/mrr': '0.9115', 'embed/recall@1': '0.8438', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.7394'}
+
+ 25%|██▍       | 105/426 [00:43<01:59,  2.69it/s]
+ 25%|██▍       | 106/426 [00:44<01:59,  2.68it/s]
+ 25%|██▌       | 107/426 [00:44<01:58,  2.68it/s]
+ 25%|██▌       | 108/426 [00:44<01:57,  2.71it/s]
+ 26%|██▌       | 109/426 [00:45<01:56,  2.72it/s]
+ 26%|██▌       | 110/426 [00:45<01:57,  2.69it/s]
+                                                 
+{'loss': '1.284', 'grad_norm': '8.812', 'learning_rate': '8.86e-05', 'embed/norm': '1', 'embed/std': '0.03418', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.4707', 'embed/triplet_margin': '0.1621', 'embed/mrr': '0.9323', 'embed/recall@1': '0.875', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.7746'}
+
+ 26%|██▌       | 110/426 [00:45<01:57,  2.69it/s]
+ 26%|██▌       | 111/426 [00:45<01:56,  2.71it/s]
+ 26%|██▋       | 112/426 [00:46<01:56,  2.70it/s]
+ 27%|██▋       | 113/426 [00:46<01:56,  2.69it/s]
+ 27%|██▋       | 114/426 [00:47<01:56,  2.68it/s]
+ 27%|██▋       | 115/426 [00:47<01:57,  2.64it/s]
+                                                 
+{'loss': '0.9992', 'grad_norm': '9.312', 'learning_rate': '8.735e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.4375', 'embed/triplet_margin': '0.1562', 'embed/mrr': '0.9375', 'embed/recall@1': '0.875', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.8099'}
+
+ 27%|██▋       | 115/426 [00:47<01:57,  2.64it/s]
+ 27%|██▋       | 116/426 [00:47<01:56,  2.66it/s]
+ 27%|██▋       | 117/426 [00:48<01:55,  2.68it/s]
+ 28%|██▊       | 118/426 [00:48<01:54,  2.69it/s]
+ 28%|██▊       | 119/426 [00:48<01:54,  2.68it/s]
+ 28%|██▊       | 120/426 [00:49<01:57,  2.60it/s]
+                                                 
+{'loss': '1.287', 'grad_norm': '11.56', 'learning_rate': '8.603e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.5664', 'embed/neg_cos_sim': '0.4238', 'embed/triplet_margin': '0.1426', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.8451'}
+
+ 28%|██▊       | 120/426 [00:49<01:57,  2.60it/s]
+ 28%|██▊       | 121/426 [00:49<01:55,  2.64it/s]
+ 29%|██▊       | 122/426 [00:50<01:54,  2.65it/s]
+ 29%|██▉       | 123/426 [00:50<01:51,  2.71it/s]
+ 29%|██▉       | 124/426 [00:50<01:50,  2.74it/s]
+ 29%|██▉       | 125/426 [00:51<01:49,  2.74it/s]
+                                                 
+{'loss': '1.397', 'grad_norm': '8.375', 'learning_rate': '8.466e-05', 'embed/norm': '1', 'embed/std': '0.03418', 'embed/cos_sim': '0.5859', 'embed/neg_cos_sim': '0.3809', 'embed/triplet_margin': '0.207', 'embed/mrr': '0.9375', 'embed/recall@1': '0.875', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.8803'}
+
+ 29%|██▉       | 125/426 [00:51<01:49,  2.74it/s]
+ 30%|██▉       | 126/426 [00:51<01:48,  2.76it/s]
+ 30%|██▉       | 127/426 [00:51<01:47,  2.79it/s]
+ 30%|███       | 128/426 [00:52<01:46,  2.79it/s]
+ 30%|███       | 129/426 [00:52<01:46,  2.78it/s]
+ 31%|███       | 130/426 [00:52<01:49,  2.71it/s]
+                                                 
+{'loss': '1.343', 'grad_norm': '7.531', 'learning_rate': '8.325e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.6094', 'embed/neg_cos_sim': '0.3828', 'embed/triplet_margin': '0.2256', 'embed/mrr': '0.9792', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.9155'}
+
+ 31%|███       | 130/426 [00:52<01:49,  2.71it/s]
+ 31%|███       | 131/426 [00:53<01:49,  2.69it/s]
+ 31%|███       | 132/426 [00:53<01:51,  2.65it/s]
+ 31%|███       | 133/426 [00:54<01:51,  2.63it/s]
+ 31%|███▏      | 134/426 [00:54<01:53,  2.58it/s]
+ 32%|███▏      | 135/426 [00:54<01:56,  2.50it/s]
+                                                 
+{'loss': '1.199', 'grad_norm': '6.594', 'learning_rate': '8.178e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.625', 'embed/neg_cos_sim': '0.4531', 'embed/triplet_margin': '0.1738', 'embed/mrr': '0.9375', 'embed/recall@1': '0.875', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.9507'}
+
+ 32%|███▏      | 135/426 [00:54<01:56,  2.50it/s]
+ 32%|███▏      | 136/426 [00:55<01:57,  2.46it/s]
+ 32%|███▏      | 137/426 [00:55<02:00,  2.40it/s]
+ 32%|███▏      | 138/426 [00:56<01:59,  2.41it/s]
+ 33%|███▎      | 139/426 [00:56<01:59,  2.41it/s]
+ 33%|███▎      | 140/426 [00:57<01:59,  2.40it/s]
+                                                 
+{'loss': '1.142', 'grad_norm': '10.75', 'learning_rate': '8.026e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.6367', 'embed/neg_cos_sim': '0.4785', 'embed/triplet_margin': '0.1572', 'embed/mrr': '0.9167', 'embed/recall@1': '0.8438', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '0.9859'}
+
+ 33%|███▎      | 140/426 [00:57<01:59,  2.40it/s]
+ 33%|███▎      | 141/426 [00:57<01:57,  2.42it/s]
+ 33%|███▎      | 142/426 [00:57<01:55,  2.47it/s][INFO|trainer.py:2957] 2026-12-11 21:52:26,638 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-11 21:52:26,638 >>   Num examples = 240
+[INFO|trainer.py:2962] 2026-12-11 21:52:26,638 >>   Batch size = 32
+
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 10.97it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  6.73it/s][A
+
+ 71%|███████▏  | 5/7 [00:00<00:00,  5.96it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  5.81it/s][A
+
+100%|██████████| 7/7 [00:01<00:00,  6.00it/s][A
+                                                 
+
+                                             
+[A{'eval_loss': '1.232', 'eval_model_preparation_time': '0.0255', 'eval_embed/norm': '1', 'eval_embed/std': '0.03453', 'eval_embed/cos_sim': '0.6133', 'eval_embed/neg_cos_sim': '0.4241', 'eval_embed/triplet_margin': '0.1893', 'eval_embed/mrr': '0.9481', 'eval_embed/recall@1': '0.9062', 'eval_embed/recall@3': '0.9866', 'eval_embed/recall@10': '1', 'eval_runtime': '1.353', 'eval_samples_per_second': '177.4', 'eval_steps_per_second': '5.913', 'parallelism/dp_size': 1, 'epoch': '1'}
+
+ 33%|███▎      | 142/426 [00:59<01:55,  2.47it/s]
+
+100%|██████████| 7/7 [00:01<00:00,  6.00it/s][A
+
+                                             [A[INFO|tokenization_utils_base.py:3417] 2026-12-11 21:52:28,114 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-142/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-11 21:52:28,114 >> tokenizer config file saved in /tmp/rr-reproduce/checkpoints/checkpoint-142/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-11 21:52:28,487 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-142/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-11 21:52:28,489 >> processor saved in /tmp/rr-reproduce/checkpoints/checkpoint-142/processor_config.json
+[INFO|configuration_utils.py:786] 2026-12-11 21:52:30,653 >> Configuration saved in /tmp/rr-reproduce/checkpoints/checkpoint-142/config.json
+12/11/2026 21:52:31 - INFO - halo.checkpoint.parallel.completeness - Saved the resume adapter of merged checkpoint /tmp/rr-reproduce/checkpoints/checkpoint-142
+
+ 34%|███▎      | 143/426 [01:02<08:36,  1.82s/it]
+ 34%|███▍      | 144/426 [01:03<06:32,  1.39s/it]
+ 34%|███▍      | 145/426 [01:03<05:07,  1.09s/it]
+                                                 
+{'loss': '1.024', 'grad_norm': '6.969', 'learning_rate': '7.87e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.625', 'embed/neg_cos_sim': '0.4629', 'embed/triplet_margin': '0.1602', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.021'}
+
+ 34%|███▍      | 145/426 [01:03<05:07,  1.09s/it]
+ 34%|███▍      | 146/426 [01:04<04:05,  1.14it/s]
+ 35%|███▍      | 147/426 [01:04<03:23,  1.37it/s]
+ 35%|███▍      | 148/426 [01:04<02:53,  1.60it/s]
+ 35%|███▍      | 149/426 [01:05<02:34,  1.80it/s]
+ 35%|███▌      | 150/426 [01:05<02:20,  1.97it/s]
+                                                 
+{'loss': '1.033', 'grad_norm': '11.81', 'learning_rate': '7.709e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.418', 'embed/triplet_margin': '0.1787', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.056'}
+
+ 35%|███▌      | 150/426 [01:05<02:20,  1.97it/s]
+ 35%|███▌      | 151/426 [01:06<02:10,  2.10it/s]
+ 36%|███▌      | 152/426 [01:06<02:04,  2.21it/s]
+ 36%|███▌      | 153/426 [01:06<01:59,  2.28it/s]
+ 36%|███▌      | 154/426 [01:07<01:56,  2.34it/s]
+ 36%|███▋      | 155/426 [01:07<01:54,  2.36it/s]
+                                                 
+{'loss': '0.9966', 'grad_norm': '7.594', 'learning_rate': '7.545e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.5859', 'embed/neg_cos_sim': '0.3633', 'embed/triplet_margin': '0.2217', 'embed/mrr': '0.9531', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.092'}
+
+ 36%|███▋      | 155/426 [01:07<01:54,  2.36it/s]
+ 37%|███▋      | 156/426 [01:08<01:51,  2.42it/s]
+ 37%|███▋      | 157/426 [01:08<01:50,  2.44it/s]
+ 37%|███▋      | 158/426 [01:08<01:47,  2.50it/s]
+ 37%|███▋      | 159/426 [01:09<01:44,  2.54it/s]
+ 38%|███▊      | 160/426 [01:09<01:44,  2.55it/s]
+                                                 
+{'loss': '0.9797', 'grad_norm': '12.56', 'learning_rate': '7.376e-05', 'embed/norm': '1', 'embed/std': '0.03442', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.375', 'embed/triplet_margin': '0.2256', 'embed/mrr': '0.9479', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.127'}
+
+ 38%|███▊      | 160/426 [01:09<01:44,  2.55it/s]
+ 38%|███▊      | 161/426 [01:10<01:42,  2.58it/s]
+ 38%|███▊      | 162/426 [01:10<01:41,  2.60it/s]
+ 38%|███▊      | 163/426 [01:10<01:39,  2.63it/s]
+ 38%|███▊      | 164/426 [01:11<01:38,  2.66it/s]
+ 39%|███▊      | 165/426 [01:11<01:38,  2.64it/s]
+                                                 
+{'loss': '0.8411', 'grad_norm': '8.562', 'learning_rate': '7.204e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.3828', 'embed/triplet_margin': '0.1982', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.162'}
+
+ 39%|███▊      | 165/426 [01:11<01:38,  2.64it/s]
+ 39%|███▉      | 166/426 [01:11<01:38,  2.64it/s]
+ 39%|███▉      | 167/426 [01:12<01:37,  2.66it/s]
+ 39%|███▉      | 168/426 [01:12<01:36,  2.67it/s]
+ 40%|███▉      | 169/426 [01:13<01:37,  2.65it/s]
+ 40%|███▉      | 170/426 [01:13<01:37,  2.62it/s]
+                                                 
+{'loss': '0.9277', 'grad_norm': '8.875', 'learning_rate': '7.029e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.5781', 'embed/neg_cos_sim': '0.3691', 'embed/triplet_margin': '0.21', 'embed/mrr': '0.9635', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.197'}
+
+ 40%|███▉      | 170/426 [01:13<01:37,  2.62it/s]
+ 40%|████      | 171/426 [01:13<01:37,  2.61it/s]
+ 40%|████      | 172/426 [01:14<01:37,  2.62it/s]
+ 41%|████      | 173/426 [01:14<01:36,  2.63it/s]
+ 41%|████      | 174/426 [01:14<01:35,  2.63it/s]
+ 41%|████      | 175/426 [01:15<01:36,  2.61it/s]
+                                                 
+{'loss': '0.8922', 'grad_norm': '6.812', 'learning_rate': '6.851e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.4316', 'embed/triplet_margin': '0.1709', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.232'}
+
+ 41%|████      | 175/426 [01:15<01:36,  2.61it/s]
+ 41%|████▏     | 176/426 [01:15<01:35,  2.62it/s]
+ 42%|████▏     | 177/426 [01:16<01:34,  2.63it/s]
+ 42%|████▏     | 178/426 [01:16<01:34,  2.63it/s]
+ 42%|████▏     | 179/426 [01:16<01:33,  2.64it/s]
+ 42%|████▏     | 180/426 [01:17<01:34,  2.60it/s]
+                                                 
+{'loss': '0.7172', 'grad_norm': '9.875', 'learning_rate': '6.67e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.6133', 'embed/neg_cos_sim': '0.3848', 'embed/triplet_margin': '0.2305', 'embed/mrr': '0.9635', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.268'}
+
+ 42%|████▏     | 180/426 [01:17<01:34,  2.60it/s]
+ 42%|████▏     | 181/426 [01:17<01:33,  2.61it/s]
+ 43%|████▎     | 182/426 [01:18<01:32,  2.63it/s]
+ 43%|████▎     | 183/426 [01:18<01:31,  2.65it/s]
+ 43%|████▎     | 184/426 [01:18<01:31,  2.66it/s]
+ 43%|████▎     | 185/426 [01:19<01:32,  2.61it/s]
+                                                 
+{'loss': '0.7064', 'grad_norm': '7.219', 'learning_rate': '6.486e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3848', 'embed/triplet_margin': '0.2188', 'embed/mrr': '0.9323', 'embed/recall@1': '0.875', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.303'}
+
+ 43%|████▎     | 185/426 [01:19<01:32,  2.61it/s]
+ 44%|████▎     | 186/426 [01:19<01:31,  2.63it/s]
+ 44%|████▍     | 187/426 [01:19<01:29,  2.66it/s]
+ 44%|████▍     | 188/426 [01:20<01:28,  2.68it/s]
+ 44%|████▍     | 189/426 [01:20<01:27,  2.71it/s]
+ 45%|████▍     | 190/426 [01:21<01:28,  2.66it/s]
+                                                 
+{'loss': '0.7502', 'grad_norm': '5.844', 'learning_rate': '6.3e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.4238', 'embed/triplet_margin': '0.1807', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.338'}
+
+ 45%|████▍     | 190/426 [01:21<01:28,  2.66it/s]
+ 45%|████▍     | 191/426 [01:21<01:28,  2.65it/s]
+ 45%|████▌     | 192/426 [01:21<01:28,  2.66it/s]
+ 45%|████▌     | 193/426 [01:22<01:27,  2.67it/s]
+ 46%|████▌     | 194/426 [01:22<01:26,  2.69it/s]
+ 46%|████▌     | 195/426 [01:22<01:26,  2.66it/s]
+                                                 
+{'loss': '0.7954', 'grad_norm': '8.438', 'learning_rate': '6.113e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3926', 'embed/triplet_margin': '0.2061', 'embed/mrr': '0.9479', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.373'}
+
+ 46%|████▌     | 195/426 [01:22<01:26,  2.66it/s]
+ 46%|████▌     | 196/426 [01:23<01:25,  2.68it/s]
+ 46%|████▌     | 197/426 [01:23<01:25,  2.69it/s]
+ 46%|████▋     | 198/426 [01:23<01:24,  2.71it/s]
+ 47%|████▋     | 199/426 [01:24<01:23,  2.71it/s]
+ 47%|████▋     | 200/426 [01:24<01:24,  2.67it/s]
+                                                 
+{'loss': '0.7047', 'grad_norm': '8.438', 'learning_rate': '5.923e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3867', 'embed/triplet_margin': '0.2119', 'embed/mrr': '0.9531', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.408'}
+
+ 47%|████▋     | 200/426 [01:24<01:24,  2.67it/s]
+ 47%|████▋     | 201/426 [01:25<01:24,  2.65it/s]
+ 47%|████▋     | 202/426 [01:25<01:24,  2.65it/s]
+ 48%|████▊     | 203/426 [01:25<01:23,  2.66it/s]
+ 48%|████▊     | 204/426 [01:26<01:23,  2.65it/s]
+ 48%|████▊     | 205/426 [01:26<01:24,  2.60it/s]
+                                                 
+{'loss': '0.6758', 'grad_norm': '7.594', 'learning_rate': '5.732e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5859', 'embed/neg_cos_sim': '0.3984', 'embed/triplet_margin': '0.1855', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.444'}
+
+ 48%|████▊     | 205/426 [01:26<01:24,  2.60it/s]
+ 48%|████▊     | 206/426 [01:27<01:24,  2.60it/s]
+ 49%|████▊     | 207/426 [01:27<01:23,  2.62it/s]
+ 49%|████▉     | 208/426 [01:27<01:22,  2.65it/s]
+ 49%|████▉     | 209/426 [01:28<01:21,  2.67it/s]
+ 49%|████▉     | 210/426 [01:28<01:22,  2.63it/s]
+                                                 
+{'loss': '0.9383', 'grad_norm': '8.062', 'learning_rate': '5.541e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.3887', 'embed/triplet_margin': '0.2109', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.479'}
+
+ 49%|████▉     | 210/426 [01:28<01:22,  2.63it/s]
+ 50%|████▉     | 211/426 [01:28<01:21,  2.64it/s]
+ 50%|████▉     | 212/426 [01:29<01:20,  2.67it/s]
+ 50%|█████     | 213/426 [01:29<01:19,  2.68it/s]
+ 50%|█████     | 214/426 [01:30<01:19,  2.67it/s]
+ 50%|█████     | 215/426 [01:30<01:19,  2.66it/s]
+                                                 
+{'loss': '0.8426', 'grad_norm': '12.5', 'learning_rate': '5.348e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.5898', 'embed/neg_cos_sim': '0.3203', 'embed/triplet_margin': '0.2676', 'embed/mrr': '0.9609', 'embed/recall@1': '0.9375', 'embed/recall@3': '0.9688', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.514'}
+
+ 50%|█████     | 215/426 [01:30<01:19,  2.66it/s]
+ 51%|█████     | 216/426 [01:30<01:18,  2.68it/s]
+ 51%|█████     | 217/426 [01:31<01:17,  2.70it/s]
+ 51%|█████     | 218/426 [01:31<01:16,  2.71it/s]
+ 51%|█████▏    | 219/426 [01:31<01:16,  2.71it/s]
+ 52%|█████▏    | 220/426 [01:32<01:16,  2.70it/s]
+                                                 
+{'loss': '0.6753', 'grad_norm': '6.656', 'learning_rate': '5.155e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.3945', 'embed/triplet_margin': '0.207', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.549'}
+
+ 52%|█████▏    | 220/426 [01:32<01:16,  2.70it/s]
+ 52%|█████▏    | 221/426 [01:32<01:16,  2.69it/s]
+ 52%|█████▏    | 222/426 [01:33<01:16,  2.66it/s]
+ 52%|█████▏    | 223/426 [01:33<01:16,  2.65it/s]
+ 53%|█████▎    | 224/426 [01:33<01:16,  2.64it/s]
+ 53%|█████▎    | 225/426 [01:34<01:17,  2.60it/s]
+                                                 
+{'loss': '0.8735', 'grad_norm': '6.875', 'learning_rate': '4.961e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3848', 'embed/triplet_margin': '0.2139', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.585'}
+
+ 53%|█████▎    | 225/426 [01:34<01:17,  2.60it/s]
+ 53%|█████▎    | 226/426 [01:34<01:15,  2.64it/s]
+ 53%|█████▎    | 227/426 [01:34<01:15,  2.64it/s]
+ 54%|█████▎    | 228/426 [01:35<01:14,  2.66it/s]
+ 54%|█████▍    | 229/426 [01:35<01:14,  2.65it/s]
+ 54%|█████▍    | 230/426 [01:36<01:13,  2.66it/s]
+                                                 
+{'loss': '0.6836', 'grad_norm': '5.312', 'learning_rate': '4.768e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3477', 'embed/triplet_margin': '0.252', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.62'}
+
+ 54%|█████▍    | 230/426 [01:36<01:13,  2.66it/s]
+ 54%|█████▍    | 231/426 [01:36<01:13,  2.66it/s]
+ 54%|█████▍    | 232/426 [01:36<01:13,  2.64it/s]
+ 55%|█████▍    | 233/426 [01:37<01:13,  2.64it/s]
+ 55%|█████▍    | 234/426 [01:37<01:12,  2.64it/s]
+ 55%|█████▌    | 235/426 [01:37<01:13,  2.60it/s]
+                                                 
+{'loss': '0.6803', 'grad_norm': '8.125', 'learning_rate': '4.575e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6289', 'embed/neg_cos_sim': '0.3379', 'embed/triplet_margin': '0.293', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.655'}
+
+ 55%|█████▌    | 235/426 [01:37<01:13,  2.60it/s]
+ 55%|█████▌    | 236/426 [01:38<01:12,  2.63it/s]
+ 56%|█████▌    | 237/426 [01:38<01:10,  2.67it/s]
+ 56%|█████▌    | 238/426 [01:39<01:09,  2.69it/s]
+ 56%|█████▌    | 239/426 [01:39<01:08,  2.74it/s]
+ 56%|█████▋    | 240/426 [01:39<01:09,  2.69it/s]
+                                                 
+{'loss': '0.6703', 'grad_norm': '8.25', 'learning_rate': '4.383e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.4062', 'embed/triplet_margin': '0.1748', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.69'}
+
+ 56%|█████▋    | 240/426 [01:39<01:09,  2.69it/s]
+ 57%|█████▋    | 241/426 [01:40<01:08,  2.71it/s]
+ 57%|█████▋    | 242/426 [01:40<01:07,  2.74it/s]
+ 57%|█████▋    | 243/426 [01:40<01:06,  2.76it/s]
+ 57%|█████▋    | 244/426 [01:41<01:05,  2.78it/s]
+ 58%|█████▊    | 245/426 [01:41<01:05,  2.76it/s]
+                                                 
+{'loss': '0.7799', 'grad_norm': '4.219', 'learning_rate': '4.191e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.6133', 'embed/neg_cos_sim': '0.3672', 'embed/triplet_margin': '0.2451', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.725'}
+
+ 58%|█████▊    | 245/426 [01:41<01:05,  2.76it/s]
+ 58%|█████▊    | 246/426 [01:41<01:04,  2.77it/s]
+ 58%|█████▊    | 247/426 [01:42<01:04,  2.79it/s]
+ 58%|█████▊    | 248/426 [01:42<01:03,  2.81it/s]
+ 58%|█████▊    | 249/426 [01:43<01:04,  2.74it/s]
+ 59%|█████▊    | 250/426 [01:43<01:05,  2.70it/s]
+                                                 
+{'loss': '0.6406', 'grad_norm': '5.375', 'learning_rate': '4.001e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.625', 'embed/neg_cos_sim': '0.3848', 'embed/triplet_margin': '0.2402', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.761'}
+
+ 59%|█████▊    | 250/426 [01:43<01:05,  2.70it/s]
+ 59%|█████▉    | 251/426 [01:43<01:05,  2.66it/s]
+ 59%|█████▉    | 252/426 [01:44<01:05,  2.66it/s]
+ 59%|█████▉    | 253/426 [01:44<01:04,  2.67it/s]
+ 60%|█████▉    | 254/426 [01:44<01:04,  2.67it/s]
+ 60%|█████▉    | 255/426 [01:45<01:04,  2.64it/s]
+                                                 
+{'loss': '0.714', 'grad_norm': '9.062', 'learning_rate': '3.812e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.416', 'embed/triplet_margin': '0.1895', 'embed/mrr': '0.9531', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.796'}
+
+ 60%|█████▉    | 255/426 [01:45<01:04,  2.64it/s]
+ 60%|██████    | 256/426 [01:45<01:04,  2.64it/s]
+ 60%|██████    | 257/426 [01:46<01:04,  2.62it/s]
+ 61%|██████    | 258/426 [01:46<01:04,  2.61it/s]
+ 61%|██████    | 259/426 [01:46<01:04,  2.61it/s]
+ 61%|██████    | 260/426 [01:47<01:03,  2.60it/s]
+                                                 
+{'loss': '0.6863', 'grad_norm': '10.44', 'learning_rate': '3.625e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.4238', 'embed/triplet_margin': '0.209', 'embed/mrr': '0.9792', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.831'}
+
+ 61%|██████    | 260/426 [01:47<01:03,  2.60it/s]
+ 61%|██████▏   | 261/426 [01:47<01:04,  2.57it/s]
+ 62%|██████▏   | 262/426 [01:48<01:03,  2.60it/s]
+ 62%|██████▏   | 263/426 [01:48<01:01,  2.64it/s]
+ 62%|██████▏   | 264/426 [01:48<01:00,  2.68it/s]
+ 62%|██████▏   | 265/426 [01:49<01:00,  2.66it/s]
+                                                 
+{'loss': '0.7983', 'grad_norm': '6.5', 'learning_rate': '3.44e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5859', 'embed/neg_cos_sim': '0.3418', 'embed/triplet_margin': '0.2471', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.866'}
+
+ 62%|██████▏   | 265/426 [01:49<01:00,  2.66it/s]
+ 62%|██████▏   | 266/426 [01:50<01:24,  1.89it/s]
+ 63%|██████▎   | 267/426 [01:50<01:17,  2.05it/s]
+ 63%|██████▎   | 268/426 [01:50<01:11,  2.20it/s]
+ 63%|██████▎   | 269/426 [01:51<01:07,  2.32it/s]
+ 63%|██████▎   | 270/426 [01:51<01:04,  2.40it/s]
+                                                 
+{'loss': '0.6465', 'grad_norm': '6.688', 'learning_rate': '3.258e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.3887', 'embed/triplet_margin': '0.2129', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.901'}
+
+ 63%|██████▎   | 270/426 [01:51<01:04,  2.40it/s]
+ 64%|██████▎   | 271/426 [01:51<01:02,  2.49it/s]
+ 64%|██████▍   | 272/426 [01:52<00:59,  2.57it/s]
+ 64%|██████▍   | 273/426 [01:52<00:58,  2.61it/s]
+ 64%|██████▍   | 274/426 [01:52<00:57,  2.63it/s]
+ 65%|██████▍   | 275/426 [01:53<00:57,  2.62it/s]
+                                                 
+{'loss': '0.7462', 'grad_norm': '14.81', 'learning_rate': '3.078e-05', 'embed/norm': '1', 'embed/std': '0.03467', 'embed/cos_sim': '0.5781', 'embed/neg_cos_sim': '0.3867', 'embed/triplet_margin': '0.1934', 'embed/mrr': '0.9167', 'embed/recall@1': '0.8438', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.937'}
+
+ 65%|██████▍   | 275/426 [01:53<00:57,  2.62it/s]
+ 65%|██████▍   | 276/426 [01:53<00:56,  2.64it/s]
+ 65%|██████▌   | 277/426 [01:54<00:55,  2.67it/s]
+ 65%|██████▌   | 278/426 [01:54<00:55,  2.69it/s]
+ 65%|██████▌   | 279/426 [01:54<00:54,  2.69it/s]
+ 66%|██████▌   | 280/426 [01:55<00:54,  2.68it/s]
+                                                 
+{'loss': '0.7744', 'grad_norm': '6.75', 'learning_rate': '2.901e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.4004', 'embed/triplet_margin': '0.1924', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '1.972'}
+
+ 66%|██████▌   | 280/426 [01:55<00:54,  2.68it/s]
+ 66%|██████▌   | 281/426 [01:55<00:53,  2.69it/s]
+ 66%|██████▌   | 282/426 [01:55<00:54,  2.66it/s]
+ 66%|██████▋   | 283/426 [01:56<00:53,  2.65it/s]
+ 67%|██████▋   | 284/426 [01:56<00:52,  2.70it/s][INFO|trainer.py:2957] 2026-12-11 21:53:25,467 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-11 21:53:25,467 >>   Num examples = 240
+[INFO|trainer.py:2962] 2026-12-11 21:53:25,467 >>   Batch size = 32
+
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 13.65it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  8.58it/s][A
+
+ 71%|███████▏  | 5/7 [00:00<00:00,  8.01it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  7.52it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  7.85it/s][A
+                                                 
+
+                                             
+[A{'eval_loss': '0.7837', 'eval_model_preparation_time': '0.0255', 'eval_embed/norm': '1', 'eval_embed/std': '0.03491', 'eval_embed/cos_sim': '0.5938', 'eval_embed/neg_cos_sim': '0.3758', 'eval_embed/triplet_margin': '0.2174', 'eval_embed/mrr': '0.9758', 'eval_embed/recall@1': '0.9554', 'eval_embed/recall@3': '0.9955', 'eval_embed/recall@10': '1', 'eval_runtime': '1.016', 'eval_samples_per_second': '236.2', 'eval_steps_per_second': '7.872', 'parallelism/dp_size': 1, 'epoch': '2'}
+
+ 67%|██████▋   | 284/426 [01:57<00:52,  2.70it/s]
+
+100%|██████████| 7/7 [00:00<00:00,  7.85it/s][A
+
+                                             [A[INFO|tokenization_utils_base.py:3417] 2026-12-11 21:53:26,616 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-11 21:53:26,617 >> tokenizer config file saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-11 21:53:26,962 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-11 21:53:26,964 >> processor saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/processor_config.json
+[INFO|configuration_utils.py:786] 2026-12-11 21:53:28,881 >> Configuration saved in /tmp/rr-reproduce/checkpoints/checkpoint-284/config.json
+12/11/2026 21:53:29 - INFO - halo.checkpoint.parallel.completeness - Saved the resume adapter of merged checkpoint /tmp/rr-reproduce/checkpoints/checkpoint-284
+
+ 67%|██████▋   | 285/426 [02:01<03:43,  1.58s/it]
+                                                 
+{'loss': '0.7008', 'grad_norm': '9.25', 'learning_rate': '2.727e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6328', 'embed/neg_cos_sim': '0.416', 'embed/triplet_margin': '0.2148', 'embed/mrr': '0.9531', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.007'}
+
+ 67%|██████▋   | 285/426 [02:01<03:43,  1.58s/it]
+ 67%|██████▋   | 286/426 [02:01<02:50,  1.22s/it]
+ 67%|██████▋   | 287/426 [02:01<02:13,  1.04it/s]
+ 68%|██████▊   | 288/426 [02:02<01:47,  1.28it/s]
+ 68%|██████▊   | 289/426 [02:02<01:28,  1.55it/s]
+ 68%|██████▊   | 290/426 [02:02<01:15,  1.80it/s]
+                                                 
+{'loss': '0.4224', 'grad_norm': '9.375', 'learning_rate': '2.556e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.3516', 'embed/triplet_margin': '0.249', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.042'}
+
+ 68%|██████▊   | 290/426 [02:02<01:15,  1.80it/s]
+ 68%|██████▊   | 291/426 [02:03<01:06,  2.03it/s]
+ 69%|██████▊   | 292/426 [02:03<01:00,  2.22it/s]
+ 69%|██████▉   | 293/426 [02:03<00:55,  2.39it/s]
+ 69%|██████▉   | 294/426 [02:04<00:52,  2.52it/s]
+ 69%|██████▉   | 295/426 [02:04<00:50,  2.59it/s]
+                                                 
+{'loss': '0.5515', 'grad_norm': '9.125', 'learning_rate': '2.389e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.6172', 'embed/neg_cos_sim': '0.4355', 'embed/triplet_margin': '0.1807', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.077'}
+
+ 69%|██████▉   | 295/426 [02:04<00:50,  2.59it/s]
+ 69%|██████▉   | 296/426 [02:05<00:48,  2.65it/s]
+ 70%|██████▉   | 297/426 [02:05<00:47,  2.72it/s]
+ 70%|██████▉   | 298/426 [02:05<00:46,  2.74it/s]
+ 70%|███████   | 299/426 [02:06<00:46,  2.74it/s]
+ 70%|███████   | 300/426 [02:06<00:46,  2.68it/s]
+                                                 
+{'loss': '0.5423', 'grad_norm': '6.094', 'learning_rate': '2.226e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3652', 'embed/triplet_margin': '0.2383', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.113'}
+
+ 70%|███████   | 300/426 [02:06<00:46,  2.68it/s]
+ 71%|███████   | 301/426 [02:06<00:46,  2.68it/s]
+ 71%|███████   | 302/426 [02:07<00:45,  2.70it/s]
+ 71%|███████   | 303/426 [02:07<00:45,  2.70it/s]
+ 71%|███████▏  | 304/426 [02:07<00:45,  2.67it/s]
+ 72%|███████▏  | 305/426 [02:08<00:44,  2.70it/s]
+                                                 
+{'loss': '0.5165', 'grad_norm': '7.094', 'learning_rate': '2.067e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3301', 'embed/triplet_margin': '0.2695', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.148'}
+
+ 72%|███████▏  | 305/426 [02:08<00:44,  2.70it/s]
+ 72%|███████▏  | 306/426 [02:08<00:44,  2.73it/s]
+ 72%|███████▏  | 307/426 [02:09<00:43,  2.72it/s]
+ 72%|███████▏  | 308/426 [02:09<00:43,  2.70it/s]
+ 73%|███████▎  | 309/426 [02:09<00:43,  2.69it/s]
+ 73%|███████▎  | 310/426 [02:10<00:43,  2.65it/s]
+                                                 
+{'loss': '0.4639', 'grad_norm': '7.438', 'learning_rate': '1.913e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3926', 'embed/triplet_margin': '0.2119', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.183'}
+
+ 73%|███████▎  | 310/426 [02:10<00:43,  2.65it/s]
+ 73%|███████▎  | 311/426 [02:10<00:43,  2.65it/s]
+ 73%|███████▎  | 312/426 [02:10<00:43,  2.64it/s]
+ 73%|███████▎  | 313/426 [02:11<00:42,  2.64it/s]
+ 74%|███████▎  | 314/426 [02:11<00:42,  2.63it/s]
+ 74%|███████▍  | 315/426 [02:12<00:42,  2.60it/s]
+                                                 
+{'loss': '0.4573', 'grad_norm': '12.31', 'learning_rate': '1.763e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3535', 'embed/triplet_margin': '0.2402', 'embed/mrr': '0.9531', 'embed/recall@1': '0.9062', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.218'}
+
+ 74%|███████▍  | 315/426 [02:12<00:42,  2.60it/s]
+ 74%|███████▍  | 316/426 [02:12<00:42,  2.61it/s]
+ 74%|███████▍  | 317/426 [02:12<00:41,  2.62it/s]
+ 75%|███████▍  | 318/426 [02:13<00:41,  2.62it/s]
+ 75%|███████▍  | 319/426 [02:13<00:40,  2.64it/s]
+ 75%|███████▌  | 320/426 [02:13<00:39,  2.66it/s]
+                                                 
+{'loss': '0.5139', 'grad_norm': '4.938', 'learning_rate': '1.618e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3594', 'embed/triplet_margin': '0.2373', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.254'}
+
+ 75%|███████▌  | 320/426 [02:13<00:39,  2.66it/s]
+ 75%|███████▌  | 321/426 [02:14<00:38,  2.70it/s]
+ 76%|███████▌  | 322/426 [02:14<00:37,  2.75it/s]
+ 76%|███████▌  | 323/426 [02:15<00:37,  2.78it/s]
+ 76%|███████▌  | 324/426 [02:15<00:36,  2.79it/s]
+ 76%|███████▋  | 325/426 [02:15<00:36,  2.76it/s]
+                                                 
+{'loss': '0.3943', 'grad_norm': '6.156', 'learning_rate': '1.478e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5742', 'embed/neg_cos_sim': '0.3418', 'embed/triplet_margin': '0.2314', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.289'}
+
+ 76%|███████▋  | 325/426 [02:15<00:36,  2.76it/s]
+ 77%|███████▋  | 326/426 [02:16<00:35,  2.79it/s]
+ 77%|███████▋  | 327/426 [02:16<00:35,  2.82it/s]
+ 77%|███████▋  | 328/426 [02:16<00:34,  2.85it/s]
+ 77%|███████▋  | 329/426 [02:17<00:34,  2.84it/s]
+ 77%|███████▋  | 330/426 [02:17<00:34,  2.81it/s]
+                                                 
+{'loss': '0.6049', 'grad_norm': '10.06', 'learning_rate': '1.344e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3691', 'embed/triplet_margin': '0.2256', 'embed/mrr': '0.9635', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.324'}
+
+ 77%|███████▋  | 330/426 [02:17<00:34,  2.81it/s]
+ 78%|███████▊  | 331/426 [02:17<00:33,  2.83it/s]
+ 78%|███████▊  | 332/426 [02:18<00:33,  2.84it/s]
+ 78%|███████▊  | 333/426 [02:18<00:32,  2.85it/s]
+ 78%|███████▊  | 334/426 [02:18<00:32,  2.86it/s]
+ 79%|███████▊  | 335/426 [02:19<00:32,  2.84it/s]
+                                                 
+{'loss': '0.4269', 'grad_norm': '4', 'learning_rate': '1.214e-05', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.6055', 'embed/neg_cos_sim': '0.3789', 'embed/triplet_margin': '0.2266', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.359'}
+
+ 79%|███████▊  | 335/426 [02:19<00:32,  2.84it/s]
+ 79%|███████▉  | 336/426 [02:19<00:31,  2.84it/s]
+ 79%|███████▉  | 337/426 [02:19<00:31,  2.84it/s]
+ 79%|███████▉  | 338/426 [02:20<00:30,  2.84it/s]
+ 80%|███████▉  | 339/426 [02:20<00:30,  2.84it/s]
+ 80%|███████▉  | 340/426 [02:21<00:30,  2.79it/s]
+                                                 
+{'loss': '0.4902', 'grad_norm': '3.281', 'learning_rate': '1.091e-05', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5781', 'embed/neg_cos_sim': '0.3184', 'embed/triplet_margin': '0.2578', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.394'}
+
+ 80%|███████▉  | 340/426 [02:21<00:30,  2.79it/s]
+ 80%|████████  | 341/426 [02:21<00:30,  2.77it/s]
+ 80%|████████  | 342/426 [02:21<00:30,  2.77it/s]
+ 81%|████████  | 343/426 [02:22<00:29,  2.80it/s]
+ 81%|████████  | 344/426 [02:22<00:28,  2.85it/s]
+ 81%|████████  | 345/426 [02:22<00:28,  2.80it/s]
+                                                 
+{'loss': '0.4644', 'grad_norm': '9.438', 'learning_rate': '9.732e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3418', 'embed/triplet_margin': '0.252', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.43'}
+
+ 81%|████████  | 345/426 [02:22<00:28,  2.80it/s]
+ 81%|████████  | 346/426 [02:23<00:28,  2.80it/s]
+ 81%|████████▏ | 347/426 [02:23<00:28,  2.80it/s]
+ 82%|████████▏ | 348/426 [02:23<00:27,  2.80it/s]
+ 82%|████████▏ | 349/426 [02:24<00:27,  2.79it/s]
+ 82%|████████▏ | 350/426 [02:24<00:27,  2.75it/s]
+                                                 
+{'loss': '0.3919', 'grad_norm': '6.656', 'learning_rate': '8.616e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5898', 'embed/neg_cos_sim': '0.3574', 'embed/triplet_margin': '0.2334', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.465'}
+
+ 82%|████████▏ | 350/426 [02:24<00:27,  2.75it/s]
+ 82%|████████▏ | 351/426 [02:24<00:27,  2.78it/s]
+ 83%|████████▎ | 352/426 [02:25<00:26,  2.76it/s]
+ 83%|████████▎ | 353/426 [02:25<00:26,  2.76it/s]
+ 83%|████████▎ | 354/426 [02:26<00:25,  2.79it/s]
+ 83%|████████▎ | 355/426 [02:26<00:25,  2.81it/s]
+                                                 
+{'loss': '0.4608', 'grad_norm': '5.688', 'learning_rate': '7.561e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5898', 'embed/neg_cos_sim': '0.3574', 'embed/triplet_margin': '0.2344', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.5'}
+
+ 83%|████████▎ | 355/426 [02:26<00:25,  2.81it/s]
+ 84%|████████▎ | 356/426 [02:26<00:24,  2.84it/s]
+ 84%|████████▍ | 357/426 [02:27<00:24,  2.87it/s]
+ 84%|████████▍ | 358/426 [02:27<00:23,  2.90it/s]
+ 84%|████████▍ | 359/426 [02:27<00:22,  2.94it/s]
+ 85%|████████▍ | 360/426 [02:28<00:22,  2.91it/s]
+                                                 
+{'loss': '0.4761', 'grad_norm': '7.906', 'learning_rate': '6.57e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3535', 'embed/triplet_margin': '0.2393', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.535'}
+
+ 85%|████████▍ | 360/426 [02:28<00:22,  2.91it/s]
+ 85%|████████▍ | 361/426 [02:28<00:22,  2.93it/s]
+ 85%|████████▍ | 362/426 [02:28<00:21,  2.92it/s]
+ 85%|████████▌ | 363/426 [02:29<00:21,  2.93it/s]
+ 85%|████████▌ | 364/426 [02:29<00:21,  2.92it/s]
+ 86%|████████▌ | 365/426 [02:29<00:21,  2.88it/s]
+                                                 
+{'loss': '0.4892', 'grad_norm': '6.062', 'learning_rate': '5.644e-06', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5977', 'embed/neg_cos_sim': '0.3633', 'embed/triplet_margin': '0.2334', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.57'}
+
+ 86%|████████▌ | 365/426 [02:29<00:21,  2.88it/s]
+ 86%|████████▌ | 366/426 [02:30<00:20,  2.86it/s]
+ 86%|████████▌ | 367/426 [02:30<00:20,  2.87it/s]
+ 86%|████████▋ | 368/426 [02:30<00:20,  2.86it/s]
+ 87%|████████▋ | 369/426 [02:31<00:20,  2.85it/s]
+ 87%|████████▋ | 370/426 [02:31<00:19,  2.81it/s]
+                                                 
+{'loss': '0.4614', 'grad_norm': '3.469', 'learning_rate': '4.785e-06', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5781', 'embed/neg_cos_sim': '0.3652', 'embed/triplet_margin': '0.2129', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.606'}
+
+ 87%|████████▋ | 370/426 [02:31<00:19,  2.81it/s]
+ 87%|████████▋ | 371/426 [02:31<00:19,  2.84it/s]
+ 87%|████████▋ | 372/426 [02:32<00:19,  2.83it/s]
+ 88%|████████▊ | 373/426 [02:32<00:18,  2.83it/s]
+ 88%|████████▊ | 374/426 [02:33<00:18,  2.83it/s]
+ 88%|████████▊ | 375/426 [02:33<00:18,  2.82it/s]
+                                                 
+{'loss': '0.515', 'grad_norm': '11.12', 'learning_rate': '3.993e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3457', 'embed/triplet_margin': '0.25', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.641'}
+
+ 88%|████████▊ | 375/426 [02:33<00:18,  2.82it/s]
+ 88%|████████▊ | 376/426 [02:33<00:17,  2.81it/s]
+ 88%|████████▊ | 377/426 [02:34<00:17,  2.81it/s]
+ 89%|████████▊ | 378/426 [02:34<00:16,  2.84it/s]
+ 89%|████████▉ | 379/426 [02:34<00:16,  2.84it/s]
+ 89%|████████▉ | 380/426 [02:35<00:16,  2.79it/s]
+                                                 
+{'loss': '0.3778', 'grad_norm': '3.625', 'learning_rate': '3.27e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5859', 'embed/neg_cos_sim': '0.3496', 'embed/triplet_margin': '0.2363', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.676'}
+
+ 89%|████████▉ | 380/426 [02:35<00:16,  2.79it/s]
+ 89%|████████▉ | 381/426 [02:35<00:16,  2.78it/s]
+ 90%|████████▉ | 382/426 [02:35<00:15,  2.78it/s]
+ 90%|████████▉ | 383/426 [02:36<00:15,  2.78it/s]
+ 90%|█████████ | 384/426 [02:36<00:15,  2.79it/s]
+ 90%|█████████ | 385/426 [02:36<00:14,  2.76it/s]
+                                                 
+{'loss': '0.3935', 'grad_norm': '5.281', 'learning_rate': '2.617e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6172', 'embed/neg_cos_sim': '0.3848', 'embed/triplet_margin': '0.2344', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.711'}
+
+ 90%|█████████ | 385/426 [02:36<00:14,  2.76it/s]
+ 91%|█████████ | 386/426 [02:37<00:14,  2.76it/s]
+ 91%|█████████ | 387/426 [02:37<00:13,  2.79it/s]
+ 91%|█████████ | 388/426 [02:38<00:13,  2.74it/s]
+ 91%|█████████▏| 389/426 [02:38<00:13,  2.72it/s]
+ 92%|█████████▏| 390/426 [02:38<00:13,  2.68it/s]
+                                                 
+{'loss': '0.3584', 'grad_norm': '7.625', 'learning_rate': '2.035e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.625', 'embed/neg_cos_sim': '0.3906', 'embed/triplet_margin': '0.2324', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.746'}
+
+ 92%|█████████▏| 390/426 [02:38<00:13,  2.68it/s]
+ 92%|█████████▏| 391/426 [02:39<00:12,  2.70it/s]
+ 92%|█████████▏| 392/426 [02:39<00:12,  2.70it/s]
+ 92%|█████████▏| 393/426 [02:39<00:12,  2.70it/s]
+ 92%|█████████▏| 394/426 [02:40<00:11,  2.68it/s]
+ 93%|█████████▎| 395/426 [02:40<00:11,  2.63it/s]
+                                                 
+{'loss': '0.4984', 'grad_norm': '11.06', 'learning_rate': '1.525e-06', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6211', 'embed/neg_cos_sim': '0.416', 'embed/triplet_margin': '0.2051', 'embed/mrr': '0.9792', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.782'}
+
+ 93%|█████████▎| 395/426 [02:40<00:11,  2.63it/s]
+ 93%|█████████▎| 396/426 [02:41<00:11,  2.62it/s]
+ 93%|█████████▎| 397/426 [02:41<00:11,  2.63it/s]
+ 93%|█████████▎| 398/426 [02:41<00:10,  2.67it/s]
+ 94%|█████████▎| 399/426 [02:42<00:10,  2.66it/s]
+ 94%|█████████▍| 400/426 [02:42<00:09,  2.67it/s]
+                                                 
+{'loss': '0.5549', 'grad_norm': '6.438', 'learning_rate': '1.087e-06', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.582', 'embed/neg_cos_sim': '0.3516', 'embed/triplet_margin': '0.2305', 'embed/mrr': '0.9844', 'embed/recall@1': '0.9688', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.817'}
+
+ 94%|█████████▍| 400/426 [02:42<00:09,  2.67it/s]
+ 94%|█████████▍| 401/426 [02:42<00:09,  2.72it/s]
+ 94%|█████████▍| 402/426 [02:43<00:08,  2.73it/s]
+ 95%|█████████▍| 403/426 [02:43<00:08,  2.71it/s]
+ 95%|█████████▍| 404/426 [02:44<00:08,  2.69it/s]
+ 95%|█████████▌| 405/426 [02:44<00:07,  2.71it/s]
+                                                 
+{'loss': '0.4621', 'grad_norm': '8.125', 'learning_rate': '7.227e-07', 'embed/norm': '1', 'embed/std': '0.03516', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3027', 'embed/triplet_margin': '0.291', 'embed/mrr': '0.9688', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.852'}
+
+ 95%|█████████▌| 405/426 [02:44<00:07,  2.71it/s]
+ 95%|█████████▌| 406/426 [02:44<00:07,  2.72it/s]
+ 96%|█████████▌| 407/426 [02:45<00:07,  2.71it/s]
+ 96%|█████████▌| 408/426 [02:45<00:06,  2.74it/s]
+ 96%|█████████▌| 409/426 [02:45<00:06,  2.76it/s]
+ 96%|█████████▌| 410/426 [02:46<00:05,  2.72it/s]
+                                                 
+{'loss': '0.6112', 'grad_norm': '4.75', 'learning_rate': '4.32e-07', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5938', 'embed/neg_cos_sim': '0.3848', 'embed/triplet_margin': '0.209', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.887'}
+
+ 96%|█████████▌| 410/426 [02:46<00:05,  2.72it/s]
+ 96%|█████████▋| 411/426 [02:46<00:05,  2.75it/s]
+ 97%|█████████▋| 412/426 [02:46<00:05,  2.76it/s]
+ 97%|█████████▋| 413/426 [02:47<00:04,  2.77it/s]
+ 97%|█████████▋| 414/426 [02:47<00:04,  2.72it/s]
+ 97%|█████████▋| 415/426 [02:48<00:04,  2.68it/s]
+                                                 
+{'loss': '0.5118', 'grad_norm': '7.75', 'learning_rate': '2.154e-07', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.3379', 'embed/triplet_margin': '0.2637', 'embed/mrr': '0.9583', 'embed/recall@1': '0.9375', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.923'}
+
+ 97%|█████████▋| 415/426 [02:48<00:04,  2.68it/s]
+ 98%|█████████▊| 416/426 [02:48<00:03,  2.68it/s]
+ 98%|█████████▊| 417/426 [02:48<00:03,  2.70it/s]
+ 98%|█████████▊| 418/426 [02:49<00:02,  2.74it/s]
+ 98%|█████████▊| 419/426 [02:49<00:02,  2.76it/s]
+ 99%|█████████▊| 420/426 [02:49<00:02,  2.77it/s]
+                                                 
+{'loss': '0.512', 'grad_norm': '6.5', 'learning_rate': '7.333e-08', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.5742', 'embed/neg_cos_sim': '0.3145', 'embed/triplet_margin': '0.2598', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.958'}
+
+ 99%|█████████▊| 420/426 [02:49<00:02,  2.77it/s]
+ 99%|█████████▉| 421/426 [02:50<00:01,  2.80it/s]
+ 99%|█████████▉| 422/426 [02:50<00:01,  2.83it/s]
+ 99%|█████████▉| 423/426 [02:50<00:01,  2.86it/s]
+100%|█████████▉| 424/426 [02:51<00:00,  2.81it/s]
+100%|█████████▉| 425/426 [02:51<00:00,  2.77it/s]
+                                                 
+{'loss': '0.5539', 'grad_norm': '4.844', 'learning_rate': '5.987e-09', 'embed/norm': '1', 'embed/std': '0.03491', 'embed/cos_sim': '0.6016', 'embed/neg_cos_sim': '0.3672', 'embed/triplet_margin': '0.2324', 'embed/mrr': '1', 'embed/recall@1': '1', 'embed/recall@3': '1', 'embed/recall@10': '1', 'parallelism/dp_size': 1, 'epoch': '2.993'}
+
+100%|█████████▉| 425/426 [02:51<00:00,  2.77it/s]
+100%|██████████| 426/426 [02:51<00:00,  2.87it/s][INFO|trainer.py:2957] 2026-12-11 21:54:20,731 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2959] 2026-12-11 21:54:20,731 >>   Num examples = 240
+[INFO|trainer.py:2962] 2026-12-11 21:54:20,731 >>   Batch size = 32
+
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 15.22it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  9.83it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  8.93it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  8.95it/s][A
+                                                 
+
+                                             
+[A{'eval_loss': '0.7268', 'eval_model_preparation_time': '0.0255', 'eval_embed/norm': '1', 'eval_embed/std': '0.03498', 'eval_embed/cos_sim': '0.5904', 'eval_embed/neg_cos_sim': '0.3666', 'eval_embed/triplet_margin': '0.2232', 'eval_embed/mrr': '0.9784', 'eval_embed/recall@1': '0.9598', 'eval_embed/recall@3': '1', 'eval_embed/recall@10': '1', 'eval_runtime': '0.8936', 'eval_samples_per_second': '268.6', 'eval_steps_per_second': '8.952', 'parallelism/dp_size': 1, 'epoch': '3'}
+
+100%|██████████| 426/426 [02:52<00:00,  2.87it/s]
+
+100%|██████████| 7/7 [00:00<00:00,  8.95it/s][A
+
+                                             [A[INFO|tokenization_utils_base.py:3417] 2026-12-11 21:54:21,747 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-11 21:54:21,747 >> tokenizer config file saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-11 21:54:22,070 >> chat template saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-11 21:54:22,072 >> processor saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/processor_config.json
+[INFO|configuration_utils.py:786] 2026-12-11 21:54:24,061 >> Configuration saved in /tmp/rr-reproduce/checkpoints/checkpoint-426/config.json
+12/11/2026 21:54:24 - INFO - halo.checkpoint.parallel.completeness - Saved the resume adapter of merged checkpoint /tmp/rr-reproduce/checkpoints/checkpoint-426
+[INFO|trainer.py:2003] 2026-12-11 21:54:24,713 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                                 
+{'train_runtime': '176', 'train_samples_per_second': '77.72', 'train_steps_per_second': '2.42', 'train_loss': '1.264', 'parallelism/dp_size': 1, 'epoch': '3'}
+
+100%|██████████| 426/426 [02:55<00:00,  2.87it/s]
+100%|██████████| 426/426 [02:55<00:00,  2.42it/s]
+12/11/2026 21:54:24 - INFO - halo.entrypoints.script - Embedding training completed successfully!

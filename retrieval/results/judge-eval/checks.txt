@@ -1,0 +1,29 @@
+$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+[rc 0, 0.00 min]
+NVIDIA H100 80GB HBM3, 81559 MiB
+$ python retrieval/scripts/interpolate.py --trained <epoch-1 export of the submitted run> --out /tmp/wise-a0.5 --alpha 0.5
+[rc 0, 0.53 min]
+
+[rebuilt weights sha256 779966117eae15f2efb0956cf49c6ae8f77134d3ed25003f7bb4b3217bc289cf MATCH]
+[stored weights sha256 779966117eae15f2efb0956cf49c6ae8f77134d3ed25003f7bb4b3217bc289cf MATCH]
+$ python retrieval/scripts/judge_eval.py --model <submitted model files> --seed 0 --out /tmp/judge-seed0
+[rc 0, 0.75 min]
+base  nDCG@10 0.6445 R@10 0.3936 MRR@10 0.7623 HN-rejection 0.9277 target-rejection 0.5660 pairwise 0.7727 | nDCG@10 at 512d 0.6395 256d 0.6187 128d 0.5539
+model nDCG@10 0.7631 R@10 0.4807 MRR@10 0.8537 HN-rejection 0.9432 target-rejection 0.7361 pairwise 0.8198 | nDCG@10 at 512d 0.7587 256d 0.7461 128d 0.7129
+model - base nDCG@10 +0.1186 (95% CI +0.1026 .. +0.1350; paired bootstrap, 10,000 resamples over 581 queries)
+
+
+$ python retrieval/scripts/judge_eval.py --model <submitted model files> --seed 1 --out /tmp/judge-seed1
+[rc 0, 0.67 min]
+base  nDCG@10 0.6445 R@10 0.3936 MRR@10 0.7623 HN-rejection 0.9277 target-rejection 0.5660 pairwise 0.7727 | nDCG@10 at 512d 0.6395 256d 0.6187 128d 0.5539
+model nDCG@10 0.7631 R@10 0.4807 MRR@10 0.8537 HN-rejection 0.9432 target-rejection 0.7361 pairwise 0.8198 | nDCG@10 at 512d 0.7587 256d 0.7461 128d 0.7129
+model - base nDCG@10 +0.1186 (95% CI +0.1026 .. +0.1350; paired bootstrap, 10,000 resamples over 581 queries)
+
+
+$ python retrieval/scripts/judge_eval.py --model <submitted model files> --seed 2 --out /tmp/judge-seed2
+[rc 0, 0.65 min]
+base  nDCG@10 0.6445 R@10 0.3936 MRR@10 0.7623 HN-rejection 0.9277 target-rejection 0.5660 pairwise 0.7727 | nDCG@10 at 512d 0.6395 256d 0.6187 128d 0.5539
+model nDCG@10 0.7631 R@10 0.4807 MRR@10 0.8537 HN-rejection 0.9432 target-rejection 0.7361 pairwise 0.8198 | nDCG@10 at 512d 0.7587 256d 0.7461 128d 0.7129
+model - base nDCG@10 +0.1186 (95% CI +0.1026 .. +0.1350; paired bootstrap, 10,000 resamples over 581 queries)
+
+
