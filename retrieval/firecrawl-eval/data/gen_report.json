@@ -1,0 +1,43 @@
+{
+ "phones": {
+  "queries": 40,
+  "targets_tried": 78,
+  "rejected": {
+   "no constraint fits": 0,
+   "vacuous constraint": 28,
+   "too many relevant": 9,
+   "no near miss": 0,
+   "duplicate text": 1
+  }
+ },
+ "ski": {
+  "queries": 40,
+  "targets_tried": 50,
+  "rejected": {
+   "no constraint fits": 0,
+   "vacuous constraint": 7,
+   "too many relevant": 3,
+   "no near miss": 0,
+   "duplicate text": 0
+  }
+ },
+ "qtype": {
+  "temporal": 9,
+  "multi": 42,
+  "feature": 3,
+  "spec": 24,
+  "weekday": 1,
+  "level": 1
+ },
+ "kinds_any": {
+  "temporal": 21,
+  "spec": 85,
+  "weekday": 6,
+  "feature": 11,
+  "level": 6
+ },
+ "n_relevant_mean": 4.45,
+ "near_miss_mean": 62.275,
+ "condensed_out_mean": 2.5875,
+ "queries_with_3_designated_hn": 79
+}

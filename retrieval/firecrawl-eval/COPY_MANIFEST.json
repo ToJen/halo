@@ -1,0 +1,225 @@
+{
+ "about": "Shared copy of the real-web check. FREEZE.json is the original freeze record (unchanged); this file lists the sha256 of every file in this copy and how it relates to FREEZE.json. Path edits only replace absolute local paths and local file names; no data, label, metric or result was changed.",
+ "frozen_utc": "2026-12-12T21:41:36Z",
+ "files": {
+  "DATA_RIGHTS.md": {
+   "sha256": "69fb4fa944d8cee1079deecbbd6a0a858fd948fd8f7a071d8a63ab5c8481f55f",
+   "bytes": 3557,
+   "frozen_sha256": "69fb4fa944d8cee1079deecbbd6a0a858fd948fd8f7a071d8a63ab5c8481f55f",
+   "status": "identical to the frozen file"
+  },
+  "FAILURES.md": {
+   "sha256": "a4a328649bbab0ae7c9a3c0b6e22ad4fd071068013680a8d47d5c872fdb51378",
+   "bytes": 7195,
+   "status": "edited copy (not in FREEZE.json)",
+   "original_sha256": "041c1dce63d9cd5a33b04b58d276b7afa28ba4753d6dd183e2d3df65909fd9cc",
+   "edit": "a local shell file name removed (\"the Firecrawl key was not yet available\")"
+  },
+  "FIRECRAWL_USAGE.md": {
+   "sha256": "65798c6943ede4d42ea5465156ee09e58f8102cd12cc17e12b4008fb14d9896b",
+   "bytes": 3401,
+   "status": "edited copy (not in FREEZE.json)",
+   "original_sha256": "6bcd9aad549bc1b39c74aab3d4b57fc7b73d1424cd109aa4edfde7a298659590",
+   "edit": "a local shell file name replaced by \"the local shell environment\""
+  },
+  "FREEZE.json": {
+   "sha256": "205eff0800b5fe00ab37585f2e0841486631a9cb9a501773c3a01c8002e32157",
+   "bytes": 3548,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "PROTOCOL.md": {
+   "sha256": "bae468683540c16dfd6c14fc73b01260d93cdbbfd65b5dcea5fd7c0b80c8d4db",
+   "bytes": 11648,
+   "frozen_sha256": "bae468683540c16dfd6c14fc73b01260d93cdbbfd65b5dcea5fd7c0b80c8d4db",
+   "status": "identical to the frozen file"
+  },
+  "README.md": {
+   "sha256": "f9fef9b36514edd91d08b5d6a3b1f0dfff96833c7fcfb20d66cca0b8b830dc84",
+   "bytes": 3952,
+   "status": "added for the shared copy"
+  },
+  "RESULTS.md": {
+   "sha256": "5f7c663e0b3f785536ed90e37b7a948c85eb40de6cc65928554c9c187a6c5930",
+   "bytes": 10353,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "config/collect_config.json": {
+   "sha256": "11e036568ec9dca615f5501c692ab13a4e9db76bd21710a62e52ca5a9089b6a1",
+   "bytes": 4828,
+   "frozen_sha256": "11e036568ec9dca615f5501c692ab13a4e9db76bd21710a62e52ca5a9089b6a1",
+   "status": "identical to the frozen file"
+  },
+  "data/LICENSE.md": {
+   "sha256": "3361a4eb8cc610b7426b46560d1e59a0b59a0cd1b725ed4577dcc3606f2946f5",
+   "bytes": 1300,
+   "status": "added for the shared copy"
+  },
+  "data/build_report.json": {
+   "sha256": "14a1331b7e2a1dd257a5fdb20826a08ac08cf72fc968cf6fc5ad31d5180deeaa",
+   "bytes": 3855,
+   "frozen_sha256": "14a1331b7e2a1dd257a5fdb20826a08ac08cf72fc968cf6fc5ad31d5180deeaa",
+   "status": "identical to the frozen file"
+  },
+  "data/corpus.jsonl": {
+   "sha256": "fff4a01ccf01ad68df697695dfcbf8579334da6e52e68975414bf8242e910ddb",
+   "bytes": 659961,
+   "frozen_sha256": "fff4a01ccf01ad68df697695dfcbf8579334da6e52e68975414bf8242e910ddb",
+   "status": "identical to the frozen file"
+  },
+  "data/fields.jsonl": {
+   "sha256": "7e46cbd5ca549884e80a692347fd40b631e3fc16e667b23edaf91703fad91d4b",
+   "bytes": 135022,
+   "frozen_sha256": "7e46cbd5ca549884e80a692347fd40b631e3fc16e667b23edaf91703fad91d4b",
+   "status": "identical to the frozen file"
+  },
+  "data/gen_report.json": {
+   "sha256": "8b5949222216aa3fac7966f146ce44e0bafd3032444d0a1875d4aa46acf126ed",
+   "bytes": 736,
+   "frozen_sha256": "8b5949222216aa3fac7966f146ce44e0bafd3032444d0a1875d4aa46acf126ed",
+   "status": "identical to the frozen file"
+  },
+  "data/overlap_report.json": {
+   "sha256": "063119699a088994086a8244b00e9dd0981b5ef376ccff21c89776fc01c7135d",
+   "bytes": 2358,
+   "frozen_sha256": "063119699a088994086a8244b00e9dd0981b5ef376ccff21c89776fc01c7135d",
+   "status": "identical to the frozen file"
+  },
+  "data/qrels.tsv": {
+   "sha256": "bd33f9e2ddb29538ac65ca09d7cee64bc29d337fdb82904015038c187f8389de",
+   "bytes": 7857,
+   "frozen_sha256": "bd33f9e2ddb29538ac65ca09d7cee64bc29d337fdb82904015038c187f8389de",
+   "status": "identical to the frozen file"
+  },
+  "data/queries.jsonl": {
+   "sha256": "48267a97ce0487b0ced27daf2a6349a69aaff595a35ae379bd8a5ab294d9b341",
+   "bytes": 178957,
+   "frozen_sha256": "48267a97ce0487b0ced27daf2a6349a69aaff595a35ae379bd8a5ab294d9b341",
+   "status": "identical to the frozen file"
+  },
+  "data/sources.jsonl": {
+   "sha256": "9af418108a62a2eb449ed56f31635a05acc9a80b281934077d5927f34777c68f",
+   "bytes": 378851,
+   "frozen_sha256": "9af418108a62a2eb449ed56f31635a05acc9a80b281934077d5927f34777c68f",
+   "status": "identical to the frozen file"
+  },
+  "raw/SNAPSHOT_MANIFEST.sha256": {
+   "sha256": "9151f51eec9ab75853bbd23b37f9db89eca992b0abf4918957771fdbdade64ba",
+   "bytes": 67714,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "runs/emb/eg2-ft.meta.json": {
+   "sha256": "a2070a223df4658de77cf39415cce172600675ca865db0e37a85311906145fa3",
+   "bytes": 701,
+   "status": "edited copy (not in FREEZE.json)",
+   "original_sha256": "7668faa69a5946a4eaf80dd6d94e1cbec1bc240c92dab0d659b10721d70e6140",
+   "edit": "repo_or_path: absolute local path replaced by the export name"
+  },
+  "runs/emb/eg2-wise.meta.json": {
+   "sha256": "70063ff2a089ad7686e8425b447cf9d17c243af6dda2100bdb25d051a7f545ab",
+   "bytes": 708,
+   "status": "edited copy (not in FREEZE.json)",
+   "original_sha256": "4497589a745e4dae00bf765284c9c308f2607389f4d56b6c81adf70ff51313dc",
+   "edit": "repo_or_path: absolute local path replaced by the export name"
+  },
+  "runs/emb/eg2.meta.json": {
+   "sha256": "08426ea7845105d3192674727d95fd9c3dda292762a483692236e85314265253",
+   "bytes": 638,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "runs/per_query/bm25.jsonl": {
+   "sha256": "4318a94aada163278d243d04b897f1f392a05f5be7610e71ff086ff9645104f7",
+   "bytes": 16291,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "runs/per_query/eg2-ft.jsonl": {
+   "sha256": "1c7907dae08310cd7406565aa5d454a8ebefc14d07e4a36a959936bb8ace8adc",
+   "bytes": 16405,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "runs/per_query/eg2-wise.jsonl": {
+   "sha256": "bfbea086b9e4966e32162c287b05e5c31548322086be91eeb4737b6561a3358a",
+   "bytes": 16306,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "runs/per_query/eg2.jsonl": {
+   "sha256": "904c2f82dc48e9557b511e4ade2c34f27023622f36e104958354dd6db5740379",
+   "bytes": 16184,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "runs/scores.json": {
+   "sha256": "d8e60487022b39f680a7fd445c6b32b6e0f70266d8e9338d0020d38f021e6056",
+   "bytes": 113512,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "runs/tables.md": {
+   "sha256": "7787466dd1c0839f45098fbbd616c70ea1974ac01e228fcb1f203512e013cbf2",
+   "bytes": 3754,
+   "status": "copied unchanged (not in FREEZE.json)"
+  },
+  "scripts/build.py": {
+   "sha256": "65c56a2905a677168046c1fa93f4259ce67f1f41dff00a301ef61178c7e876be",
+   "bytes": 28054,
+   "frozen_sha256": "988a1e5ad6a97bc033835a53f78d7e8f9efbbf50248531798ba3ed87dd32e1fd",
+   "status": "path-edited copy of a frozen file",
+   "edit": "absolute tokenizer path replaced by EG2_TOKENIZER (default the Hub id google/embeddinggemma-2 at revision f9972ac2); import os added"
+  },
+  "scripts/collect.py": {
+   "sha256": "d8099bd4aa8e2f67b0f37ef0c778cfb9bbe97c95bee990e60cfc7721b736c27d",
+   "bytes": 12771,
+   "frozen_sha256": "d8099bd4aa8e2f67b0f37ef0c778cfb9bbe97c95bee990e60cfc7721b736c27d",
+   "status": "identical to the frozen file"
+  },
+  "scripts/embed.py": {
+   "sha256": "ca8477f5f5a3c3919a220a82f55aeb3581fafefad414b626156f8f6030ed4f49",
+   "bytes": 3715,
+   "frozen_sha256": "cd405d347ffb990139a06bc1edcde385d3df218dfebcf069788afb8f37dbb760",
+   "status": "path-edited copy of a frozen file",
+   "edit": "absolute bake-off scripts path replaced by the BAKEOFF_SCRIPTS environment variable"
+  },
+  "scripts/freeze.py": {
+   "sha256": "21eb8608b4f3b0a72390bf5af760d5cce195f6f9c0b83700a9dfeb84ebb99286",
+   "bytes": 2858,
+   "frozen_sha256": "21eb8608b4f3b0a72390bf5af760d5cce195f6f9c0b83700a9dfeb84ebb99286",
+   "status": "identical to the frozen file"
+  },
+  "scripts/gen_queries.py": {
+   "sha256": "86c304da6bb9d681c89687d50ea2ef78f8824c7c05e959d7f725681c28938a75",
+   "bytes": 16844,
+   "frozen_sha256": "86c304da6bb9d681c89687d50ea2ef78f8824c7c05e959d7f725681c28938a75",
+   "status": "identical to the frozen file"
+  },
+  "scripts/handcheck_sample.py": {
+   "sha256": "dfc3daa72b790f25815ed6dbff5ad35487d43bec4b61db8ebce889dd07991d3e",
+   "bytes": 2079,
+   "frozen_sha256": "dfc3daa72b790f25815ed6dbff5ad35487d43bec4b61db8ebce889dd07991d3e",
+   "status": "identical to the frozen file"
+  },
+  "scripts/overlap.py": {
+   "sha256": "5809913b863e42c4246c0d02f89f076eeff0cd5c35b6f84691efe896e0ac05a6",
+   "bytes": 3916,
+   "frozen_sha256": "da937581fa5b013bd886d2022f10423d56c6b1048f6aebc50844f569ca5aa164",
+   "status": "path-edited copy of a frozen file",
+   "edit": "absolute retrieval data path replaced by RR_DATA (default this repository's retrieval/data); import os added"
+  },
+  "scripts/score.py": {
+   "sha256": "afea21fde8be6b16cffd582d619751c5a7edceeceb4e308d00ce568df18b07bb",
+   "bytes": 8771,
+   "frozen_sha256": "afea21fde8be6b16cffd582d619751c5a7edceeceb4e308d00ce568df18b07bb",
+   "status": "identical to the frozen file"
+  },
+  "scripts/usage.py": {
+   "sha256": "d657757cbcc7d472d6511a3372d2b31ca3c4e0a5921d28d214b7b3a50579d18d",
+   "bytes": 1566,
+   "status": "copied unchanged (not in FREEZE.json)"
+  }
+ },
+ "frozen_files_not_copied": [
+  "logs/handcheck_sample.txt",
+  "logs/handcheck_sample2.txt",
+  "logs/handcheck_sample3.txt",
+  "raw/candidates.json",
+  "raw/robots_en.wikipedia.org.txt",
+  "raw/ski_category_state.json"
+ ],
+ "raw_snapshot": "raw Firecrawl responses not included (local only); their manifest raw/SNAPSHOT_MANIFEST.sha256 is included and matches FREEZE.json raw_snapshot.manifest_sha256"
+}

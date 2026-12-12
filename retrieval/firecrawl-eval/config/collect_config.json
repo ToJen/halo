@@ -1,0 +1,119 @@
+{
+ "about": "Collection config for the Firecrawl real-web retrieval check. Fixed before collection; frozen with the collection script.",
+ "api_base": "https://api.firecrawl.dev/v2",
+ "seed": 20261212,
+ "polite": {
+  "workers": 1,
+  "min_seconds_between_requests_per_worker": 6.5,
+  "timeout_ms": 60000,
+  "retries": 2,
+  "note": "Firecrawl plan limit ~10 scrapes/min: 1 worker, >= 6.5 s between request starts; on HTTP 429 wait the advertised retry-after (+2 s) and retry, up to 8 times. (First run used 2 workers and 1 s gaps and hit the limit; the 6 failed responses were discarded and re-scraped.)"
+ },
+ "credit_cap": 2000,
+ "category_scrape": {
+  "formats": [
+   "rawHtml",
+   "links"
+  ],
+  "onlyMainContent": false
+ },
+ "article_scrape": {
+  "formats": [
+   "markdown",
+   "rawHtml"
+  ],
+  "onlyMainContent": true
+ },
+ "sources": {
+  "phones": {
+   "label": "English Wikipedia articles on Android phones released 2016-2023 (from 'List of Android smartphones')",
+   "licence": "CC BY-SA 4.0 (text); Wikimedia Terms of Use",
+   "categories": [
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2016",
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2017",
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2018",
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2019",
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2020",
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2021",
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2022",
+    "https://en.wikipedia.org/wiki/Category:Mobile_phones_introduced_in_2023"
+   ],
+   "max_articles": 300,
+   "list_page": "https://en.wikipedia.org/wiki/List_of_Android_smartphones",
+   "list_rule": "table rows whose first cell links to an article and whose release-date cell has a year in [2016, 2023]",
+   "years": [
+    2016,
+    2023
+   ]
+  },
+  "ski": {
+   "label": "English Wikipedia articles on US ski areas in 20 states (from 'List of ski areas and resorts in the United States')",
+   "licence": "CC BY-SA 4.0 (text); Wikimedia Terms of Use",
+   "categories": [
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Colorado",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Utah",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Vermont",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_California",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Montana",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Idaho",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_New_Hampshire",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Michigan",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Washington_(state)",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Wyoming",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_New_York_(state)",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Maine",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Oregon",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Wisconsin",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Minnesota",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Pennsylvania",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_New_Mexico",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Alaska",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Massachusetts",
+    "https://en.wikipedia.org/wiki/Category:Ski_areas_and_resorts_in_Nevada"
+   ],
+   "max_articles": 300,
+   "list_page": "https://en.wikipedia.org/wiki/List_of_ski_areas_and_resorts_in_the_United_States",
+   "list_rule": "first link of each list item under the section heading of one of the 20 states below",
+   "states": [
+    "Colorado",
+    "Utah",
+    "Vermont",
+    "California",
+    "Montana",
+    "Idaho",
+    "New Hampshire",
+    "Michigan",
+    "Washington",
+    "Wyoming",
+    "New York",
+    "Maine",
+    "Oregon",
+    "Wisconsin",
+    "Minnesota",
+    "Pennsylvania",
+    "New Mexico",
+    "Alaska",
+    "Massachusetts",
+    "Nevada"
+   ]
+  }
+ },
+ "title_exclude_prefixes": [
+  "List of",
+  "Lists of",
+  "Comparison of",
+  "Timeline of",
+  "History of"
+ ],
+ "title_exclude_contains": [
+  "(disambiguation)",
+  ":"
+ ],
+ "discovery_note": "Category pages were tried first (28 scrapes): Firecrawl returns their page content without the generated member list, so discovery uses list articles instead (see FAILURES.md).",
+ "list_scrape": {
+  "formats": [
+   "markdown"
+  ],
+  "onlyMainContent": true
+ }
+}

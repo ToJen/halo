@@ -46,8 +46,28 @@ scoring is deterministic; training seed 42.
 
 ## Independent real-web check (built with Firecrawl)
 
-<!-- PLACEHOLDER for the coordinator: fill from the frozen evaluation or remove this section. -->
-Pending; will be filled from the frozen evaluation or removed.
+Mac-only, evaluation only. After the submitted model was fixed, we built a small real-web test of whether the gain
+carries over to pages written by people. With the Firecrawl API we collected 600 English Wikipedia articles (Android
+phones released 2016-2023, US ski areas in 20 states), each pinned to its revision; 541 with a usable infobox became
+documents (infobox rows plus the lead, at most 500 tokens, so no model truncates them). Code extracted the fields and
+labelled relevance over the whole corpus, and a seeded generator wrote 80 constraint queries from fixed templates.
+Protocol, collection code, snapshot manifest, labels and metric script were frozen (sha256) at 21:41:36 UTC on
+2026-12-12, before any model was scored; scoring ran 14:42-14:45 MST on a MacBook (MPS, float32). No model, weight or
+threshold was chosen from these results.
+
+nDCG@10 on the 80 queries (95% CIs bootstrapped over queries, 2,000 resamples; differences paired):
+
+- submitted (interpolated, alpha 0.5): 0.648 [0.585, 0.708]
+- original EmbeddingGemma-2: 0.633 [0.570, 0.695]; submitted minus original +0.014 [-0.017, +0.044], a tie
+- plain fine-tune: 0.593 [0.531, 0.653]; submitted minus it +0.054 [+0.021, +0.089]
+- BM25: 0.458 [0.390, 0.526]; submitted minus it +0.190 [+0.124, +0.256]
+
+The large in-domain gain (+0.1186 on our synthetic test) does not show up at a size 80 queries can detect on real
+pages. The interpolation avoided the plain fine-tune's loss there: the plain fine-tune is below both the submitted
+model and the base. Limits of this check: 80 queries (a true difference of about 0.02-0.03 could go undetected),
+spec-sheet pages rather than listings, template queries, Android phones and US ski areas only, no prices or corrected
+values, and Wikipedia is likely in the base model's pre-training data. Data (CC BY-SA 4.0, with attribution and a
+permalink per document), code, protocol, freeze record and results: `retrieval/firecrawl-eval/`.
 
 ## How to reproduce
 
@@ -68,10 +88,20 @@ To score the published model only (finetune.eval_command):
 Halo 1.3.0 (the training stack) and google/embeddinggemma-2 (the base). The interpolation is WiSE-FT (Wortsman et
 al., "Robust fine-tuning of zero-shot models", CVPR 2022, https://arxiv.org/abs/2109.01903).
 
+## Platforms used
+
+- Modal: every GPU and CPU job of this entry, from competition credits (USD 0 billed, about USD 8.5); details in
+  `partner.used` of submission.yaml and in the writeup.
+- Firecrawl: evaluation-only collection of the Wikipedia pages for the real-web check above, 632 credits of sponsor
+  credit, USD 0 cash; no part in training or model selection.
+- Neither is entered as a best-use track by this submission.
+
 ## Limits
 
-The benchmark is synthetic (listings written from fact sheets, one invented city and currency, English) and no
-real-world corpus was evaluated; query wording is an LLM's, guarded by three filters and a small manual spot check.
+The benchmark is synthetic (listings written from fact sheets, one invented city and currency, English); no
+real-world corpus was used in training or in the pre-registered evaluation, and the later real-web check above found
+no detectable transfer of the in-domain gain. Query wording is an LLM's, guarded by three filters and a small manual
+spot check.
 The interpolation gives up about a third of the plain fine-tune's in-domain gain to meet our 0.01 tolerance on the
 public check, which covered two scientific/medical sets only. Most test queries have several relevant documents
 (median 17), so Recall@k is capped. Only text was trained and evaluated; the vision and audio towers are unchanged.

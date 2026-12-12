@@ -1,0 +1,28 @@
+{
+ "key": "eg2",
+ "label": "EmbeddingGemma-2 (original)",
+ "repo_or_path": "google/embeddinggemma-2",
+ "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+ "query_prompt": "task: search result | query: ",
+ "doc_prompt": "title: none | text: ",
+ "max_seq_length": 512,
+ "device": "mps:0",
+ "dtype": "float32",
+ "torch": "2.15.0",
+ "sentence_transformers": "6.3.0",
+ "transformers": "5.27.1",
+ "n_docs": 541,
+ "n_queries": 80,
+ "dim": 768,
+ "load_s": 6.9,
+ "docs_s": 50.2,
+ "queries_s": 0.64,
+ "doc_tokens_with_prompt": {
+  "max": 500,
+  "p50": 317,
+  "n_over_max_seq": 0
+ },
+ "nan_rows": 0,
+ "oom_retries": [],
+ "peak_rss_mb": 1457.0
+}

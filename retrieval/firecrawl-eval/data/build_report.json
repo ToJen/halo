@@ -1,0 +1,100 @@
+{
+ "accepted": {
+  "phones": 276,
+  "ski": 265
+ },
+ "rejected_counts": {
+  "phones": {
+   "no infobox (<3 rows)": 9,
+   "too few fields / wrong infobox": 10,
+   "duplicate page (redirect)": 5
+  },
+  "ski": {
+   "too few fields / wrong infobox": 16,
+   "no infobox (<3 rows)": 19
+  }
+ },
+ "rejected": {
+  "phones": {
+   "no infobox (<3 rows)": [
+    "https://en.wikipedia.org/wiki/Moto_G10",
+    "https://en.wikipedia.org/wiki/Xiaomi_12_Lite",
+    "https://en.wikipedia.org/wiki/Moto_G9",
+    "https://en.wikipedia.org/wiki/BlackBerry_Aurora",
+    "https://en.wikipedia.org/wiki/Poco_C40",
+    "https://en.wikipedia.org/wiki/Moto_E7",
+    "https://en.wikipedia.org/wiki/LG_K10_(2018)",
+    "https://en.wikipedia.org/wiki/Moto_E6",
+    "https://en.wikipedia.org/wiki/Moto_G_5G_Plus"
+   ],
+   "too few fields / wrong infobox": [
+    "https://en.wikipedia.org/wiki/Moto_G_(2020)",
+    "https://en.wikipedia.org/wiki/Arirang_(smartphone)",
+    "https://en.wikipedia.org/wiki/Motorola_Edge_(2021)",
+    "https://en.wikipedia.org/wiki/Asus_ZenFone_3",
+    "https://en.wikipedia.org/wiki/LG_V35_ThinQ",
+    "https://en.wikipedia.org/wiki/Legion_Duel",
+    "https://en.wikipedia.org/wiki/Cherry_Mobile_Flare_S8",
+    "https://en.wikipedia.org/wiki/Moto_G8",
+    "https://en.wikipedia.org/wiki/Asus_ZenFone",
+    "https://en.wikipedia.org/wiki/Moto_G_(2021)"
+   ],
+   "duplicate page (redirect)": [
+    "https://en.wikipedia.org/wiki/Pixel_4a",
+    "https://en.wikipedia.org/wiki/Cherry_Mobile_Flare_S7_Lite",
+    "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+    "https://en.wikipedia.org/wiki/BlackBerry_DTEK60",
+    "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21_Ultra"
+   ]
+  },
+  "ski": {
+   "too few fields / wrong infobox": [
+    "https://en.wikipedia.org/wiki/Big_Moose_Mountain",
+    "https://en.wikipedia.org/wiki/Treetops_Resort",
+    "https://en.wikipedia.org/wiki/The_Balsams_Grand_Resort_Hotel",
+    "https://en.wikipedia.org/wiki/Boyce_Park",
+    "https://en.wikipedia.org/wiki/Granlibakken",
+    "https://en.wikipedia.org/wiki/Powers_Bluff",
+    "https://en.wikipedia.org/wiki/Skeetawk",
+    "https://en.wikipedia.org/wiki/Nordic_Valley,_Utah",
+    "https://en.wikipedia.org/wiki/Easton_Ski_Area",
+    "https://en.wikipedia.org/wiki/McCauley_Mountain_(New_York)",
+    "https://en.wikipedia.org/wiki/Eagle_Point_Ski_Resort",
+    "https://en.wikipedia.org/wiki/Leavenworth_Ski_Hill",
+    "https://en.wikipedia.org/wiki/Whiteface_Mountain",
+    "https://en.wikipedia.org/wiki/Burke_Mountain_(Vermont)",
+    "https://en.wikipedia.org/wiki/Crotched_Mountain",
+    "https://en.wikipedia.org/wiki/Pine_Knob"
+   ],
+   "no infobox (<3 rows)": [
+    "https://en.wikipedia.org/wiki/Plymouth_Notch",
+    "https://en.wikipedia.org/wiki/Mulligan's_Hollow_Ski_Bowl",
+    "https://en.wikipedia.org/wiki/Timber_Ridge_Ski_Area",
+    "https://en.wikipedia.org/wiki/Skiing_Cochrans",
+    "https://en.wikipedia.org/wiki/Alpental",
+    "https://en.wikipedia.org/wiki/Kendall_Mountain_Ski_Area",
+    "https://en.wikipedia.org/wiki/Whitecap_Mountains",
+    "https://en.wikipedia.org/wiki/Book_Across_the_Bay",
+    "https://en.wikipedia.org/wiki/Yellowstone_Club",
+    "https://en.wikipedia.org/wiki/Quechee_Lakes_Ski_Area",
+    "https://en.wikipedia.org/wiki/Buena_Vista_Ski_Area",
+    "https://en.wikipedia.org/wiki/Ski_Brule",
+    "https://en.wikipedia.org/wiki/Aspen/Snowmass",
+    "https://en.wikipedia.org/wiki/Moose_Mountain_(Alaska)",
+    "https://en.wikipedia.org/wiki/Lonesome_Pine_Trails",
+    "https://en.wikipedia.org/wiki/Mt._Brighton",
+    "https://en.wikipedia.org/wiki/Summit_Pass_(Oregon)",
+    "https://en.wikipedia.org/wiki/Telemark_Lodge",
+    "https://en.wikipedia.org/wiki/Ski_Big_Bear"
+   ]
+  }
+ },
+ "max_chars": 1600,
+ "value_chars": 160,
+ "tok_cap": 500,
+ "doc_chars": {
+  "max": 1599,
+  "min": 326
+ },
+ "doc_tokens_with_prompt_max": 500
+}

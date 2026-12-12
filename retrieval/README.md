@@ -129,6 +129,41 @@ specialization trade-off is sensitive to evaluation conditions. The submitted ch
 decision are unchanged, and no model selection was performed using these additional results. SciFact reproduces the
 check above exactly for the submitted model (0.8587); NFCorpus is 0.3495 here against 0.3522 without the cap.
 
+### Independent real-web check (built with Firecrawl)
+
+**Mac-only, evaluation only.** After the submitted model was fixed, we built a small real-web test of whether the
+gain carries over to pages written by people (everything in `firecrawl-eval/`). With the Firecrawl API we collected
+600 English Wikipedia articles (Android phones released 2016-2023, US ski areas in 20 states), each pinned to its
+revision; 541 with a usable infobox became documents (infobox rows plus the lead, at most 500 tokens, so no model
+truncates them). Code extracted the fields (release date and weekday, RAM, battery, screen, weight, microSD, water
+rating; elevation, vertical drop, lifts, runs, acres, terrain level, night skiing, snowmaking) and labelled relevance
+over the whole corpus; pages missing exactly one constraint are the hard negatives, and pages whose relevance the
+text cannot decide are left out of that query's ranking. A seeded generator wrote 80 constraint queries from fixed
+templates. Field extraction was hand-checked on random samples (the last fresh check: no wrong value in 28 pages).
+Protocol, collection code, snapshot manifest, labels and metric script were frozen (sha256,
+`firecrawl-eval/FREEZE.json`) at 21:41:36 UTC on 2026-12-12, before any model was scored; scoring ran 14:42-14:45
+MST on a MacBook (MPS, float32, the same encoder settings as the exploratory evaluation above). Overlap with our
+train/dev/test data: no duplicates, only generic template phrases. No model, weight or threshold was chosen from
+these results.
+
+| system (80 queries, 541 pages) | nDCG@10 [95% CI] | minus submitted [95% CI] | target rejection |
+|---|---|---|---|
+| **submitted (interpolated, alpha 0.5)** | **0.648** [0.585, 0.708] | - | 0.625 |
+| original EmbeddingGemma-2 | 0.633 [0.570, 0.695] | -0.014 [-0.044, +0.017] | 0.562 |
+| plain fine-tune (epoch 1) | 0.593 [0.531, 0.653] | **-0.054 [-0.089, -0.021]** | 0.625 |
+| BM25 | 0.458 [0.390, 0.526] | **-0.190 [-0.256, -0.124]** | 0.512 |
+
+CIs: bootstrap over queries, 2,000 resamples, differences paired. By the reading rule fixed before scoring, the
+submitted model **ties** its base (per query: better on 31, worse on 32, equal on 17) and beats the plain fine-tune
+and BM25. The large in-domain gain (+0.119 nDCG@10 on our synthetic test) does not show up at a size 80 queries can
+detect on real pages; the interpolation avoided the plain fine-tune's loss there, which is consistent with the
+decision to submit the interpolation. Limits: 80 queries (a true difference of about 0.02-0.03 could go undetected),
+spec-sheet pages rather than listings, template queries, Android phones and US ski areas only, no prices or corrected
+values, and Wikipedia is likely in the base model's pre-training data. Data (CC BY-SA 4.0, attribution in
+`firecrawl-eval/data/LICENSE.md`, a permalink per document in `firecrawl-eval/data/sources.jsonl`), code, protocol,
+failures and Firecrawl usage (632 credits) are in `firecrawl-eval/`; its `README.md` lists which copied files had
+local paths replaced.
+
 ## Reproduce
 
 ```bash
@@ -158,7 +193,8 @@ print(m.similarity(q, d))
 ## Limits
 
 - Synthetic listings written from fact sheets: cleaner and more uniform than real text; one invented city, one
-  currency, dates in 2027, English only. No real-world corpus was evaluated.
+  currency, dates in 2027, English only. No real-world corpus was used in training or in the pre-registered
+  evaluation; the later real-web check (Wikipedia spec pages, 80 template queries) found a tie with the base.
 - Query wording is an LLM's; three filters guard that it states exactly the planned constraints, but only a small
   spot check was done by hand.
 - Many queries have many positives (median 17 on test), so Recall@k is capped and hard-negative rejection is lenient;
@@ -172,7 +208,9 @@ print(m.similarity(q, d))
 
 ## Licences
 
-- Code and data in this folder: Apache-2.0. The documents and queries were generated with Apache-2.0 models.
+- Code and data in this folder: Apache-2.0, except `firecrawl-eval/data/`, which is CC BY-SA 4.0 (excerpts of English
+  Wikipedia; attribution in `firecrawl-eval/data/LICENSE.md`). The documents and queries of the RR benchmark were
+  generated with Apache-2.0 models.
 - Base model `google/embeddinggemma-2` @ `f9972ac2`: Apache-2.0. Halo 1.3.0: Halo License (Apache-2.0 with White
   Circle's supplemental terms).
 - Data generators: `google/gemma-4-26B-A4B-it` @ `4d7ae498`, `Qwen/Qwen3-30B-A3B-Instruct-2507` @ `0d7cf239`,

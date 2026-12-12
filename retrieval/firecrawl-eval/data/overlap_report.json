@@ -1,0 +1,141 @@
+{
+ "reference": {
+  "docs": 10881,
+  "queries": 3113,
+  "training_pair_texts": 18854,
+  "distinct_8grams": 427802,
+  "distinct_5grams": 253436
+ },
+ "documents": {
+  "n": 541,
+  "exact_duplicates": 0,
+  "8gram": {
+   "items_with_any_shared": 1,
+   "items_containment_ge_0.5": 0,
+   "max_containment": 0.0124,
+   "mean_containment": 2e-05
+  },
+  "examples": [
+   {
+    "n": 8,
+    "i": 222,
+    "containment": 0.0124,
+    "shared": [
+     "4 gb of ram and 128 gb of",
+     "gb of ram and 128 gb of storage",
+     "has 4 gb of ram and 128 gb"
+    ]
+   }
+  ]
+ },
+ "queries": {
+  "n": 80,
+  "exact_duplicates": 0,
+  "8gram": {
+   "items_with_any_shared": 1,
+   "items_containment_ge_0.5": 1,
+   "max_containment": 0.5,
+   "mean_containment": 0.00625
+  },
+  "5gram": {
+   "items_with_any_shared": 12,
+   "items_containment_ge_0.5": 2,
+   "max_containment": 0.8,
+   "mean_containment": 0.03531
+  },
+  "examples": [
+   {
+    "n": 5,
+    "i": 25,
+    "containment": 0.8,
+    "shared": [
+     "at least 6 gb of",
+     "least 6 gb of ram",
+     "phone with at least 6",
+     "with at least 6 gb"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 13,
+    "containment": 0.6,
+    "shared": [
+     "at least 12 gb of",
+     "least 12 gb of ram",
+     "with at least 12 gb"
+    ]
+   },
+   {
+    "n": 8,
+    "i": 25,
+    "containment": 0.5,
+    "shared": [
+     "phone with at least 6 gb of ram"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 30,
+    "containment": 0.3333,
+    "shared": [
+     "at least 6 5 inches",
+     "at least 6 gb of",
+     "least 6 gb of ram",
+     "of at least 6 5",
+     "with at least 6 gb"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 6,
+    "containment": 0.2857,
+    "shared": [
+     "at least 6 5 inches",
+     "of at least 6 5"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 11,
+    "containment": 0.1538,
+    "shared": [
+     "at least 6 5 inches",
+     "of at least 6 5"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 38,
+    "containment": 0.1333,
+    "shared": [
+     "at least 6 5 inches",
+     "of at least 6 5"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 15,
+    "containment": 0.1111,
+    "shared": [
+     "with a screen smaller than"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 4,
+    "containment": 0.1,
+    "shared": [
+     "with a screen smaller than"
+    ]
+   },
+   {
+    "n": 5,
+    "i": 29,
+    "containment": 0.1,
+    "shared": [
+     "with a screen smaller than"
+    ]
+   }
+  ]
+ }
+}
