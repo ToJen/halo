@@ -3,8 +3,9 @@
 An entry for track ft-gemma. We post-trained `google/embeddinggemma-2` with Halo 1.3.0's embedding trainer (LoRA,
 MNRL with hard negatives, Matryoshka) to retrieve short listings that satisfy hard constraints: prices, dates,
 weekdays, times, specs, levels, yes/no features and corrected values ("moved to Sunday", "price now CA$40"). The plain
-fine-tune lost general retrieval quality, so the submitted model is a pre-registered weight interpolation of the
-fine-tune with its base (alpha 0.5). Halo itself is unchanged; everything is in this folder.
+fine-tune lost more than our pre-set tolerance on two public retrieval benchmarks, so the submitted model is a
+pre-registered weight interpolation of the fine-tune with its base (alpha 0.5). Halo itself is unchanged; everything
+is in this folder.
 
 ## Task and data
 
@@ -80,8 +81,9 @@ above all of its own near-duplicates, the sharp test).
 - Submitted minus untuned nDCG@10: **+0.119**, paired bootstrap 95% CI **[+0.103, +0.135]** (10,000 resamples over
   the 581 queries); 62.8% of queries improved, 18.8% got worse. Every query type improves with a CI above zero:
   semantic +0.051, numeric +0.092, temporal +0.184, categorical +0.120, contradiction +0.147, multi-constraint +0.127.
-- Public check (test splits, same code for both models): SciFact -0.0057 (CI -0.014..+0.003), NFCorpus -0.0065
-  (CI -0.015..+0.002), both within 0.01.
+- Public check (test splits, same code for both models, no document length cap): SciFact -0.0057 (CI -0.014..+0.003),
+  NFCorpus -0.0065 (CI -0.015..+0.002). Both point estimates are within the 0.01 tolerance, which is what the
+  pre-registered rule tested; the CIs reach past -0.01, so this is not a statistical non-inferiority result.
 - Matryoshka (nDCG@10 / target rejection): 768 0.763 / 0.736, 512 0.759 / 0.741, 256 0.746 / 0.740, 128 0.713 / 0.722;
   untuned 0.644 / 0.566 at 768 and 0.554 / 0.566 at 128.
 - The rows above were scored with `eval.py` on a Mac (MPS, float32); the public tasks on a Modal GPU with
@@ -103,6 +105,29 @@ above all of its own near-duplicates, the sharp test).
 
   Training reproduced bit for bit on the same GPU type, not across types. Outputs: `results/reproduce/` (H100) and
   `results/reproduce-h200/`.
+
+### Later exploratory evaluation (512-token document cap; not used for any decision)
+
+After the submission was packaged, the same weights (sha256 `779966117eae...`) were re-scored in a broader comparison
+with off-the-shelf embedders on a MacBook (M1 Pro, MPS, float32, sentence-transformers 6.3.0), with a uniform
+512-token document cap for every model (the check above had none), each model's own prompts and paired bootstrap
+CIs (10,000 resamples). Its code and per-query scores are not part of this branch.
+
+| set (queries) | original EmbeddingGemma-2 | submitted (alpha 0.5) | submitted minus original [95% CI] | off-the-shelf models above the submitted one (difference [95% CI]) |
+|---|---|---|---|---|
+| RR test (581; exploratory, the split was already scored) | 0.6445 | 0.7631 | +0.1186 [+0.1026, +0.1350] | none; best off-the-shelf system 0.7134 (Qwen3-Reranker-0.6B on the original's top 20) |
+| SciFact (300) | 0.8627 | 0.8587 | -0.0041 [-0.0135, +0.0053] | none |
+| NFCorpus (323) | 0.3609 | 0.3495 | **-0.0114 [-0.0201, -0.0032]** | BAAI/bge-base-en-v1.5 0.3744 (+0.0249 [+0.0086, +0.0417]); granite-embedding-small-english-r2 0.3713 (+0.0219 [+0.0037, +0.0402]); 0.7 dense + 0.3 BM25 hybrids of bge-base or the original, 0.3757 and 0.3753 |
+| ArguAna (1,406; not in the check above) | 0.6426 | 0.6301 | **-0.0125 [-0.0198, -0.0054]** | Qwen/Qwen3-Embedding-0.6B 0.6767 (+0.0467 [+0.0323, +0.0611]); its 0.7 dense + 0.3 BM25 hybrid 0.6555 |
+
+The interpolated checkpoint satisfied our original regression tolerance on SciFact and NFCorpus under the predefined
+evaluation configuration. This later exploratory evaluation, under a uniform 512-token limit, found small additional
+regressions relative to the original checkpoint: -0.0114 nDCG@10 on NFCorpus and -0.0125 on ArguAna, both with CIs
+excluding 0 (SciFact -0.0041, CI including 0). The submitted model is still clearly the best retriever measured on
+our in-domain test, but off-the-shelf models beat it on NFCorpus and ArguAna. These findings indicate that the
+specialization trade-off is sensitive to evaluation conditions. The submitted checkpoint and the original acceptance
+decision are unchanged, and no model selection was performed using these additional results. SciFact reproduces the
+check above exactly for the submitted model (0.8587); NFCorpus is 0.3495 here against 0.3522 without the cap.
 
 ## Reproduce
 
@@ -138,8 +163,10 @@ print(m.similarity(q, d))
   spot check was done by hand.
 - Many queries have many positives (median 17 on test), so Recall@k is capped and hard-negative rejection is lenient;
   read nDCG@10 and target rejection.
-- The interpolation gives up about a third of the plain fine-tune's in-domain gain (0.825 to 0.763) to stay within
-  0.01 on the public tasks; the public check covers two scientific/medical sets only.
+- The interpolation gives up about a third of the plain fine-tune's in-domain gain (0.825 to 0.763) to meet our 0.01
+  tolerance on the public check, which covers two scientific/medical sets only. A later exploratory evaluation with a
+  512-token document cap found larger drops against the base (NFCorpus -0.011, ArguAna -0.013, CIs excluding 0) and
+  off-the-shelf models ahead on those two sets; general-purpose retrieval is not shown to be preserved.
 - The model is the full 744M multimodal checkpoint (vision and audio towers unchanged); only text was trained and
   evaluated.
 
@@ -152,5 +179,9 @@ print(m.similarity(q, d))
   `openai/gpt-oss-20b` @ `6cee5e81`, all Apache-2.0; vLLM 0.35.0 (Apache-2.0).
 - Baselines: `sentence-transformers/all-MiniLM-L6-v2` @ `1110a243` and `Qwen/Qwen3-Embedding-0.6B` @ `97b0c614`
   (Apache-2.0); rank_bm25 0.2.2 (Apache-2.0).
-- Evaluation only, not redistributed: `mteb/scifact` @ `cf10ab68` (claims CC BY 4.0, abstracts ODC-By 1.0) and
-  `mteb/nfcorpus` @ `52ac3f19` (free for academic use per its upstream page).
+- Later exploratory comparison only: `BAAI/bge-base-en-v1.5` @ `a5beb1e3` (MIT),
+  `ibm-granite/granite-embedding-small-english-r2` @ `2ab6fa8e` (Apache-2.0), `Qwen/Qwen3-Reranker-0.6B` @ `e61197ed`
+  (Apache-2.0).
+- Evaluation only, not redistributed: `mteb/scifact` @ `cf10ab68` (claims CC BY 4.0, abstracts ODC-By 1.0),
+  `mteb/nfcorpus` @ `52ac3f19` (free for academic use per its upstream page) and, in the later exploratory comparison
+  only, `mteb/arguana` @ `6c1bcf74` (CC BY-SA 4.0 per its card).
