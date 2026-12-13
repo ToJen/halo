@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/embeddinggemma-2
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: none
+- Best-use track: firecrawl (Firecrawl built the independent real-web test set; see Platforms used)
 - Team lead: @ToJen
 - Branch of the public fork that holds the final code: ft-gemma
 
@@ -92,9 +92,10 @@ al., "Robust fine-tuning of zero-shot models", CVPR 2022, https://arxiv.org/abs/
 
 - Modal: every GPU and CPU job of this entry, from competition credits (USD 0 billed, about USD 8.5); details in
   `partner.used` of submission.yaml and in the writeup.
-- Firecrawl: evaluation-only collection of the Wikipedia pages for the real-web check above, 632 credits of sponsor
-  credit, USD 0 cash; no part in training or model selection.
-- Neither is entered as a best-use track by this submission.
+- Firecrawl: built the independent real-web test set above (600 revision-pinned Wikipedia pages via v2 scrape, 541
+  documents, 80 code-labelled queries), 632 credits of sponsor credit, USD 0 cash; evaluation only, no part in training
+  or model selection.
+- Firecrawl is this submission's best-use track. Modal's best-use track is entered by the other submission (ft-hf), since only one submission per track is judged.
 
 ## Limits
 
