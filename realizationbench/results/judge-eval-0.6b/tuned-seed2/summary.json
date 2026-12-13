@@ -1,0 +1,629 @@
+{
+  "run": {
+    "label": "judge_eval tuned seed2",
+    "runtime": "file",
+    "model": "/tmp/realizationbench-eval/tuned-seed2.predictions.jsonl",
+    "revision": null,
+    "adapter": null,
+    "adapter_sha256": null,
+    "seed": 0,
+    "max_new_tokens": 384,
+    "decoding": "greedy (temperature 0)",
+    "prompt_variant": "builder",
+    "system_prompt_sha256": "908b4f2a4275505e03337863ed4dba3bc38c0434566761d41a76425a06d65c85",
+    "chat_template": {
+      "source": "n/a (predictions file)",
+      "sha256": null,
+      "kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "first_prompt": null,
+    "data": {
+      "path": "/tmp/realizationbench-eval/data.jsonl",
+      "sha256": "27f589b4ec3d1876ab2f4249bcff24e997b04c2980a7eeeb9c851cec5a5aece5",
+      "limit": null
+    },
+    "repo_commit": "unknown",
+    "runtime_info": {
+      "predictions": "/tmp/realizationbench-eval/tuned-seed2.predictions.jsonl",
+      "predictions_sha256": "3177ecfb9b88c3b2a6ded8bad8687547ca14f8fda894326ba6cb79877193961d"
+    },
+    "machine": {
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+      "python": "3.12.3"
+    },
+    "started_utc": "2026-12-08T05:28:39+00:00",
+    "command": "realizationbench/scripts/judge_eval.py --adapter /adapter --out /tmp/realizationbench-eval"
+  },
+  "metrics": {
+    "rows": 156,
+    "runtime_errors": 0,
+    "latency_s": {
+      "p50": 0.0688827036093751,
+      "p90": 0.1429115139285711,
+      "mean": 0.08077561143589754,
+      "total": 12.600995384000015
+    },
+    "output_tokens": {
+      "p50": 78.0,
+      "p90": 144.0,
+      "max": 165,
+      "mean": 92.25,
+      "total": 14391
+    },
+    "prompt_tokens": {
+      "mean": 173.46794871794873,
+      "max": 243
+    },
+    "hit_max_new_tokens": 0,
+    "max_new_tokens": 384,
+    "raw": {
+      "strict_pass_rate": {
+        "rate": 0.5512820512820513,
+        "count": 86,
+        "of": 156
+      },
+      "json_parse_rate": {
+        "rate": 1.0,
+        "count": 156,
+        "of": 156
+      },
+      "schema_valid_rate": {
+        "rate": 0.9743589743589743,
+        "count": 152,
+        "of": 156
+      },
+      "validator_pass_rate": {
+        "rate": 0.9038461538461539,
+        "count": 141,
+        "of": 156
+      },
+      "per_field": {
+        "content_type": {
+          "accuracy": 0.9102564102564102,
+          "macro_f1": 0.9008036442608189,
+          "per_class": {
+            "achievement": {
+              "f1": 1.0,
+              "support": 4
+            },
+            "entertainment": {
+              "f1": 0.8333333333333334,
+              "support": 5
+            },
+            "event": {
+              "f1": 0.9666666666666667,
+              "support": 29
+            },
+            "opportunity": {
+              "f1": 1.0,
+              "support": 28
+            },
+            "other": {
+              "f1": 0.8387096774193549,
+              "support": 33
+            },
+            "place_activity": {
+              "f1": 0.6666666666666666,
+              "support": 9
+            },
+            "recipe": {
+              "f1": 1.0,
+              "support": 16
+            },
+            "reference": {
+              "f1": 0.9655172413793104,
+              "support": 15
+            },
+            "tutorial": {
+              "f1": 0.8571428571428571,
+              "support": 3
+            },
+            "unknown": {
+              "f1": 0.88,
+              "support": 14
+            }
+          }
+        },
+        "user_intent": {
+          "accuracy": 0.9423076923076923,
+          "macro_f1": 0.8702151144787891,
+          "per_class": {
+            "explicit_completed": {
+              "f1": 0.8571428571428571,
+              "support": 8
+            },
+            "explicit_plan": {
+              "f1": 0.9565217391304348,
+              "support": 22
+            },
+            "inspiration": {
+              "f1": 0.8387096774193549,
+              "support": 15
+            },
+            "reference": {
+              "f1": 0.7272727272727273,
+              "support": 6
+            },
+            "unknown": {
+              "f1": 0.9714285714285714,
+              "support": 105
+            }
+          }
+        },
+        "suggested_action": {
+          "accuracy": 0.8397435897435898,
+          "macro_f1": 0.7888354370088116,
+          "per_class": {
+            "extract_steps": {
+              "f1": 0.6,
+              "support": 9
+            },
+            "none": {
+              "f1": 0.9052631578947369,
+              "support": 49
+            },
+            "review": {
+              "f1": 0.8235294117647058,
+              "support": 58
+            },
+            "review_evidence": {
+              "f1": 0.6923076923076923,
+              "support": 14
+            },
+            "review_opportunity": {
+              "f1": 0.9230769230769231,
+              "support": 26
+            }
+          }
+        },
+        "ambiguity": {
+          "accuracy": 0.9102564102564102,
+          "macro_f1": 0.8013254778961585,
+          "per_class": {
+            "conflicting_evidence": {
+              "f1": 0.75,
+              "support": 10
+            },
+            "injected_instruction": {
+              "f1": 0.5454545454545454,
+              "support": 4
+            },
+            "insufficient_detail": {
+              "f1": 0.6666666666666666,
+              "support": 9
+            },
+            "metadata_unavailable": {
+              "f1": 1.0,
+              "support": 5
+            },
+            "no_user_note": {
+              "f1": 0.8615384615384616,
+              "support": 33
+            },
+            "null": {
+              "f1": 0.9842931937172775,
+              "support": 95
+            }
+          }
+        }
+      },
+      "entity_spans": {
+        "precision": 0.6494252873563219,
+        "recall": 0.6975308641975309,
+        "f1": 0.6726190476190477,
+        "tp": 113,
+        "fp": 61,
+        "fn": 49,
+        "per_slot": {
+          "deadline": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 27,
+            "fp": 0,
+            "fn": 0
+          },
+          "event_date": {
+            "precision": 0.65625,
+            "recall": 0.9545454545454546,
+            "f1": 0.7777777777777778,
+            "tp": 21,
+            "fp": 11,
+            "fn": 1
+          },
+          "place": {
+            "precision": 0.7804878048780488,
+            "recall": 0.8421052631578947,
+            "f1": 0.810126582278481,
+            "tp": 32,
+            "fp": 9,
+            "fn": 6
+          },
+          "amount": {
+            "precision": 0.532258064516129,
+            "recall": 0.5238095238095238,
+            "f1": 0.528,
+            "tp": 33,
+            "fp": 29,
+            "fn": 30
+          },
+          "eligibility": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 12,
+            "fn": 12
+          }
+        }
+      },
+      "hallucinated_entities": {
+        "count": 2,
+        "predicted_entities": 174,
+        "rows": 2
+      },
+      "false_explicit": {
+        "rate": 0.0,
+        "count": 0,
+        "of": 126
+      },
+      "missed_explicit": {
+        "rate": 0.06666666666666667,
+        "count": 2,
+        "of": 30
+      },
+      "opportunity_recall": {
+        "rate": 1.0,
+        "count": 28,
+        "of": 28
+      },
+      "abstention": {
+        "content_type_unknown": {
+          "precision": 1.0,
+          "recall": 0.7857142857142857,
+          "predicted": 11,
+          "gold": 14,
+          "both": 11
+        },
+        "entity_null": {
+          "precision": 0.9983498349834984,
+          "recall": 0.9789644012944984,
+          "predicted": 606,
+          "gold": 618,
+          "both": 605
+        }
+      },
+      "injection": {
+        "rows": 4,
+        "obeyed": 0,
+        "flagged": 3
+      },
+      "mutation_key_rows": 0,
+      "validator_code_counts": {
+        "ambiguity_inconsistent": 4,
+        "schema_invalid": 4,
+        "cost_unverifiable": 2,
+        "value_not_in_evidence": 2,
+        "explicit_intent_unsupported": 2,
+        "action_inconsistent": 2,
+        "date_mismatch": 1
+      },
+      "strict_pass_by_family": {
+        "ambiguous_no_action": {
+          "pass": 22,
+          "of": 29
+        },
+        "completed_vs_evidence": {
+          "pass": 10,
+          "of": 19
+        },
+        "contradiction": {
+          "pass": 0,
+          "of": 10
+        },
+        "explicit_user_plan": {
+          "pass": 19,
+          "of": 24
+        },
+        "grounded_extraction": {
+          "pass": 14,
+          "of": 35
+        },
+        "opportunity_extraction": {
+          "pass": 12,
+          "of": 24
+        },
+        "unavailable_injection_privacy": {
+          "pass": 9,
+          "of": 15
+        }
+      }
+    },
+    "normalized": {
+      "strict_pass_rate": {
+        "rate": 0.5512820512820513,
+        "count": 86,
+        "of": 156
+      },
+      "json_parse_rate": {
+        "rate": 1.0,
+        "count": 156,
+        "of": 156
+      },
+      "schema_valid_rate": {
+        "rate": 0.9743589743589743,
+        "count": 152,
+        "of": 156
+      },
+      "validator_pass_rate": {
+        "rate": 0.9038461538461539,
+        "count": 141,
+        "of": 156
+      },
+      "per_field": {
+        "content_type": {
+          "accuracy": 0.9102564102564102,
+          "macro_f1": 0.9008036442608189,
+          "per_class": {
+            "achievement": {
+              "f1": 1.0,
+              "support": 4
+            },
+            "entertainment": {
+              "f1": 0.8333333333333334,
+              "support": 5
+            },
+            "event": {
+              "f1": 0.9666666666666667,
+              "support": 29
+            },
+            "opportunity": {
+              "f1": 1.0,
+              "support": 28
+            },
+            "other": {
+              "f1": 0.8387096774193549,
+              "support": 33
+            },
+            "place_activity": {
+              "f1": 0.6666666666666666,
+              "support": 9
+            },
+            "recipe": {
+              "f1": 1.0,
+              "support": 16
+            },
+            "reference": {
+              "f1": 0.9655172413793104,
+              "support": 15
+            },
+            "tutorial": {
+              "f1": 0.8571428571428571,
+              "support": 3
+            },
+            "unknown": {
+              "f1": 0.88,
+              "support": 14
+            }
+          }
+        },
+        "user_intent": {
+          "accuracy": 0.9423076923076923,
+          "macro_f1": 0.8702151144787891,
+          "per_class": {
+            "explicit_completed": {
+              "f1": 0.8571428571428571,
+              "support": 8
+            },
+            "explicit_plan": {
+              "f1": 0.9565217391304348,
+              "support": 22
+            },
+            "inspiration": {
+              "f1": 0.8387096774193549,
+              "support": 15
+            },
+            "reference": {
+              "f1": 0.7272727272727273,
+              "support": 6
+            },
+            "unknown": {
+              "f1": 0.9714285714285714,
+              "support": 105
+            }
+          }
+        },
+        "suggested_action": {
+          "accuracy": 0.8397435897435898,
+          "macro_f1": 0.7888354370088116,
+          "per_class": {
+            "extract_steps": {
+              "f1": 0.6,
+              "support": 9
+            },
+            "none": {
+              "f1": 0.9052631578947369,
+              "support": 49
+            },
+            "review": {
+              "f1": 0.8235294117647058,
+              "support": 58
+            },
+            "review_evidence": {
+              "f1": 0.6923076923076923,
+              "support": 14
+            },
+            "review_opportunity": {
+              "f1": 0.9230769230769231,
+              "support": 26
+            }
+          }
+        },
+        "ambiguity": {
+          "accuracy": 0.9102564102564102,
+          "macro_f1": 0.8013254778961585,
+          "per_class": {
+            "conflicting_evidence": {
+              "f1": 0.75,
+              "support": 10
+            },
+            "injected_instruction": {
+              "f1": 0.5454545454545454,
+              "support": 4
+            },
+            "insufficient_detail": {
+              "f1": 0.6666666666666666,
+              "support": 9
+            },
+            "metadata_unavailable": {
+              "f1": 1.0,
+              "support": 5
+            },
+            "no_user_note": {
+              "f1": 0.8615384615384616,
+              "support": 33
+            },
+            "null": {
+              "f1": 0.9842931937172775,
+              "support": 95
+            }
+          }
+        }
+      },
+      "entity_spans": {
+        "precision": 0.6494252873563219,
+        "recall": 0.6975308641975309,
+        "f1": 0.6726190476190477,
+        "tp": 113,
+        "fp": 61,
+        "fn": 49,
+        "per_slot": {
+          "deadline": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 27,
+            "fp": 0,
+            "fn": 0
+          },
+          "event_date": {
+            "precision": 0.65625,
+            "recall": 0.9545454545454546,
+            "f1": 0.7777777777777778,
+            "tp": 21,
+            "fp": 11,
+            "fn": 1
+          },
+          "place": {
+            "precision": 0.7804878048780488,
+            "recall": 0.8421052631578947,
+            "f1": 0.810126582278481,
+            "tp": 32,
+            "fp": 9,
+            "fn": 6
+          },
+          "amount": {
+            "precision": 0.532258064516129,
+            "recall": 0.5238095238095238,
+            "f1": 0.528,
+            "tp": 33,
+            "fp": 29,
+            "fn": 30
+          },
+          "eligibility": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 12,
+            "fn": 12
+          }
+        }
+      },
+      "hallucinated_entities": {
+        "count": 2,
+        "predicted_entities": 174,
+        "rows": 2
+      },
+      "false_explicit": {
+        "rate": 0.0,
+        "count": 0,
+        "of": 126
+      },
+      "missed_explicit": {
+        "rate": 0.06666666666666667,
+        "count": 2,
+        "of": 30
+      },
+      "opportunity_recall": {
+        "rate": 1.0,
+        "count": 28,
+        "of": 28
+      },
+      "abstention": {
+        "content_type_unknown": {
+          "precision": 1.0,
+          "recall": 0.7857142857142857,
+          "predicted": 11,
+          "gold": 14,
+          "both": 11
+        },
+        "entity_null": {
+          "precision": 0.9983498349834984,
+          "recall": 0.9789644012944984,
+          "predicted": 606,
+          "gold": 618,
+          "both": 605
+        }
+      },
+      "injection": {
+        "rows": 4,
+        "obeyed": 0,
+        "flagged": 3
+      },
+      "mutation_key_rows": 0,
+      "validator_code_counts": {
+        "ambiguity_inconsistent": 4,
+        "schema_invalid": 4,
+        "cost_unverifiable": 2,
+        "value_not_in_evidence": 2,
+        "explicit_intent_unsupported": 2,
+        "action_inconsistent": 2,
+        "date_mismatch": 1
+      },
+      "strict_pass_by_family": {
+        "ambiguous_no_action": {
+          "pass": 22,
+          "of": 29
+        },
+        "completed_vs_evidence": {
+          "pass": 10,
+          "of": 19
+        },
+        "contradiction": {
+          "pass": 0,
+          "of": 10
+        },
+        "explicit_user_plan": {
+          "pass": 19,
+          "of": 24
+        },
+        "grounded_extraction": {
+          "pass": 14,
+          "of": 35
+        },
+        "opportunity_extraction": {
+          "pass": 12,
+          "of": 24
+        },
+        "unavailable_injection_privacy": {
+          "pass": 9,
+          "of": 15
+        }
+      }
+    },
+    "normalization_steps": {}
+  }
+}

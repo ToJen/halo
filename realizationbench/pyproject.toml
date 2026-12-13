@@ -1,0 +1,21 @@
+[project]
+name = "realizationbench"
+version = "0.1.0"
+description = "A benchmark for grounded structured inference: evidence-backed JSON proposals for short link and note inputs."
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "mlx-lm>=0.32.2 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "peft==0.22.0 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "pytest>=9.2.0",
+    "torch>=2.15.0 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "transformers==5.24.1 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

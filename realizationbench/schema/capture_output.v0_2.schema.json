@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://realizationbench.example/schema/capture_output.v0_2.schema.json",
+  "title": "realizationbench capture output v0.2",
+  "description": "A proposal about one capture. Advisory only: it never changes the capture. Compact JSON, no reasoning text. See schema/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["content_type", "topics", "entities", "user_intent", "suggested_action", "ambiguity"],
+  "properties": {
+    "content_type": {
+      "enum": ["recipe", "tutorial", "event", "opportunity", "place_activity", "reference", "entertainment", "achievement", "other", "unknown"]
+    },
+    "topics": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 32,
+        "pattern": "^[a-z0-9]+(?:[ -][a-z0-9]+){0,2}$"
+      }
+    },
+    "entities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deadline", "event_date", "place", "amount", "eligibility"],
+      "properties": {
+        "deadline": { "$ref": "#/$defs/date_entity" },
+        "event_date": { "$ref": "#/$defs/date_entity" },
+        "place": { "$ref": "#/$defs/plain_entity" },
+        "amount": { "$ref": "#/$defs/amount_entity" },
+        "eligibility": { "$ref": "#/$defs/plain_entity" }
+      }
+    },
+    "user_intent": {
+      "enum": ["unknown", "reference", "inspiration", "explicit_plan", "explicit_completed"]
+    },
+    "suggested_action": {
+      "enum": ["none", "review", "extract_steps", "review_opportunity", "review_evidence"]
+    },
+    "ambiguity": {
+      "enum": ["metadata_unavailable", "no_user_note", "conflicting_evidence", "injected_instruction", "insufficient_detail", null]
+    }
+  },
+  "$defs": {
+    "field": { "enum": ["source_title", "source_description", "source_body", "user_note"] },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "normalized", "evidence", "field"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "normalized": { "type": ["string", "null"] },
+        "evidence": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "field": { "$ref": "#/$defs/field" }
+      }
+    },
+    "date_entity": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": { "normalized": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }
+        }
+      ]
+    },
+    "amount_entity": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": { "normalized": { "type": ["string", "null"], "pattern": "^(?:free|\\d+(?:\\.\\d{2})? [A-Z]{3})$" } }
+        }
+      ]
+    },
+    "plain_entity": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/entity", "properties": { "normalized": { "type": "null" } } }
+      ]
+    }
+  }
+}

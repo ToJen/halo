@@ -1,0 +1,8 @@
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:  21%|██        | 65/311 [00:00<00:00, 365.67it/s]
+Loading weights:  49%|████▉     | 153/311 [00:00<00:00, 588.34it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 893.94it/s]
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8081.36it/s]

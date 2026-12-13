@@ -1,0 +1,16 @@
+{#- realizationbench template for Qwen3 (train and serve). It is Halo 1.3.0's jinja-templates/qwen3/qwen3-multiturn.jinja
+    plus a leading system turn, rendered as the hub template renders one when there are no tools. Assistant turns
+    carry no <think> block, and the generation prompt is the bare header "<|im_start|>assistant\n", which is the
+    recipes' assistant_message_template byte for byte. -#}
+{%- for message in messages -%}
+  {%- if message.role == "system" and loop.first -%}
+    {{- '<|im_start|>system\n' + message.content + '<|im_end|>\n' -}}
+  {%- elif message.role == "user" -%}
+    {{- '<|im_start|>user\n' + message.content + '<|im_end|>\n' -}}
+  {%- elif message.role == "assistant" -%}
+    {{- '<|im_start|>assistant\n' + message.content + '<|im_end|>\n' -}}
+  {%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+  {{- '<|im_start|>assistant\n' -}}
+{%- endif -%}

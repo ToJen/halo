@@ -1,0 +1,28 @@
+
+Saving the dataset (0/1 shards):   0%|          | 0/3001 [00:00<?, ? examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 3001/3001 [00:00<00:00, 847902.08 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 3001/3001 [00:00<00:00, 814067.15 examples/s]
+
+Saving the dataset (0/1 shards):   0%|          | 0/104 [00:00<?, ? examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 104/104 [00:00<00:00, 61385.82 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 104/104 [00:00<00:00, 57867.82 examples/s]
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-08 14:44:34,352 >> PyTorch: setting up devices
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11860.91it/s]
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   6%|▌         | 23/399 [00:00<00:02, 142.23it/s]
+Loading weights:  10%|█         | 41/399 [00:00<00:02, 158.73it/s]
+Loading weights:  20%|██        | 80/399 [00:00<00:01, 250.84it/s]
+Loading weights:  28%|██▊       | 110/399 [00:00<00:01, 264.71it/s]
+Loading weights:  37%|███▋      | 149/399 [00:00<00:00, 304.60it/s]
+Loading weights:  45%|████▌     | 181/399 [00:00<00:00, 263.81it/s]
+Loading weights:  52%|█████▏    | 209/399 [00:00<00:00, 259.88it/s]
+Loading weights:  59%|█████▉    | 236/399 [00:00<00:00, 241.97it/s]
+Loading weights:  66%|██████▌   | 264/399 [00:01<00:00, 243.74it/s]
+Loading weights: 100%|██████████| 399/399 [00:01<00:00, 341.70it/s]

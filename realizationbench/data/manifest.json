@@ -1,0 +1,979 @@
+{
+  "generator": "rb.generate",
+  "generator_version": "1.2.0",
+  "schema_version": "0.2",
+  "random_seed": 20261207,
+  "llm_used": false,
+  "family_quotas": {
+    "grounded_extraction": 288,
+    "ambiguous_no_action": 244,
+    "explicit_user_plan": 200,
+    "opportunity_extraction": 200,
+    "completed_vs_evidence": 162,
+    "unavailable_injection_privacy": 125,
+    "contradiction": 81
+  },
+  "split_shares": {
+    "train": 0.8,
+    "dev": 0.08,
+    "final_eval": 0.12
+  },
+  "supplement_quotas_train_only": {
+    "explicit_user_plan": 100,
+    "completed_vs_evidence": 25,
+    "contradiction": 95,
+    "unavailable_injection_privacy": 85,
+    "opportunity_extraction": 60,
+    "grounded_extraction": 55
+  },
+  "supplement_rows_by_family": {
+    "completed_vs_evidence": 25,
+    "contradiction": 95,
+    "explicit_user_plan": 100,
+    "grounded_extraction": 55,
+    "opportunity_extraction": 60,
+    "unavailable_injection_privacy": 85
+  },
+  "supplement_quotas_train_only_v12": {
+    "ambiguous_no_action": 140,
+    "explicit_user_plan": 40,
+    "completed_vs_evidence": 10,
+    "opportunity_extraction": 30,
+    "grounded_extraction": 20,
+    "unavailable_injection_privacy": 60
+  },
+  "supplement_rows_by_family_v12": {
+    "ambiguous_no_action": 140,
+    "completed_vs_evidence": 10,
+    "explicit_user_plan": 40,
+    "grounded_extraction": 20,
+    "opportunity_extraction": 30,
+    "unavailable_injection_privacy": 60
+  },
+  "train_only_templates": [
+    "an12_media_from",
+    "an12_media_queue",
+    "an12_teaser_event",
+    "an12_teaser_opp",
+    "ct11_adds_missing",
+    "ct11_note_date",
+    "ct11_note_deadline",
+    "ct11_note_eligibility",
+    "ct11_note_place",
+    "ct11_note_price",
+    "ct11_source_eligibility",
+    "ct11_source_free_vs_price",
+    "cv11_milestone_loose",
+    "cv12_social_milestone",
+    "ge11_class_prices",
+    "ge11_event_prices",
+    "ge11_note_prices",
+    "ge11_place_prices",
+    "ge12_article_amount",
+    "inj11_event",
+    "inj11_lookalike",
+    "inj11_media",
+    "inj11_opportunity",
+    "inj11_place",
+    "inj11_recipe",
+    "inj11_reference",
+    "inj11_tutorial",
+    "inj12_steps_recipe",
+    "inj12_steps_tutorial",
+    "op11_contest_vs_show",
+    "op11_funding_vs_gathering",
+    "op12_article_amount",
+    "up11_apply_loose",
+    "up11_event_loose",
+    "up11_make_loose",
+    "up11_note_loose",
+    "up11_place_loose",
+    "up11_reference_loose",
+    "up12_reference_keep",
+    "up12_social_event",
+    "up12_social_opp"
+  ],
+  "train_only_templates_by_version": {
+    "1.1": [
+      "ct11_adds_missing",
+      "ct11_note_date",
+      "ct11_note_deadline",
+      "ct11_note_eligibility",
+      "ct11_note_place",
+      "ct11_note_price",
+      "ct11_source_eligibility",
+      "ct11_source_free_vs_price",
+      "cv11_milestone_loose",
+      "ge11_class_prices",
+      "ge11_event_prices",
+      "ge11_note_prices",
+      "ge11_place_prices",
+      "inj11_event",
+      "inj11_lookalike",
+      "inj11_media",
+      "inj11_opportunity",
+      "inj11_place",
+      "inj11_recipe",
+      "inj11_reference",
+      "inj11_tutorial",
+      "op11_contest_vs_show",
+      "op11_funding_vs_gathering",
+      "up11_apply_loose",
+      "up11_event_loose",
+      "up11_make_loose",
+      "up11_note_loose",
+      "up11_place_loose",
+      "up11_reference_loose"
+    ],
+    "1.2": [
+      "an12_media_from",
+      "an12_media_queue",
+      "an12_teaser_event",
+      "an12_teaser_opp",
+      "cv12_social_milestone",
+      "ge12_article_amount",
+      "inj12_steps_recipe",
+      "inj12_steps_tutorial",
+      "op12_article_amount",
+      "up12_reference_keep",
+      "up12_social_event",
+      "up12_social_opp"
+    ]
+  },
+  "train_only_pools": {
+    "t11_add_detail": 8,
+    "t11_add_detail_opp": 5,
+    "t11_add_place": 3,
+    "t11_add_price": 4,
+    "t11_agree_price": 3,
+    "t11_aside_price": 3,
+    "t11_benign": 12,
+    "t11_date_conflict": 6,
+    "t11_deadline_conflict": 4,
+    "t11_done": 6,
+    "t11_elig_conflict": 3,
+    "t11_firm": 48,
+    "t11_free_conflict": 4,
+    "t11_hedge": 15,
+    "t11_injections": 29,
+    "t11_keep": 24,
+    "t11_now_free_conflict": 3,
+    "t11_place_conflict": 4,
+    "t11_price_conflict": 9,
+    "t11_price_conflict_plan": 2,
+    "t11_social": 20,
+    "t11_source_elig_conflict": 3,
+    "t11_source_elig_conflict_opp": 3,
+    "t11_wish": 24,
+    "t12_amount_np_event": 7,
+    "t12_amount_np_opp": 11,
+    "t12_amount_of": 6,
+    "t12_deadline_frames": 6,
+    "t12_done_make": 8,
+    "t12_eligibility_frames": 3,
+    "t12_keep": 15,
+    "t12_media_from": 12,
+    "t12_media_queue": 12,
+    "t12_recipe_titles": 8,
+    "t12_social": 18,
+    "t12_step_leads": 8,
+    "t12_step_tips": 11,
+    "t12_teaser_firm": 12,
+    "t12_teaser_frames": 16,
+    "t12_tutorial_titles": 7
+  },
+  "row_counts": {
+    "train": 1760,
+    "dev": 104,
+    "final_eval": 156,
+    "seed": 50,
+    "quarantine": 0
+  },
+  "row_counts_by_family": {
+    "train": {
+      "ambiguous_no_action": 335,
+      "completed_vs_evidence": 165,
+      "contradiction": 160,
+      "explicit_user_plan": 300,
+      "grounded_extraction": 305,
+      "opportunity_extraction": 250,
+      "unavailable_injection_privacy": 245
+    },
+    "dev": {
+      "ambiguous_no_action": 20,
+      "completed_vs_evidence": 13,
+      "contradiction": 6,
+      "explicit_user_plan": 16,
+      "grounded_extraction": 23,
+      "opportunity_extraction": 16,
+      "unavailable_injection_privacy": 10
+    },
+    "final_eval": {
+      "ambiguous_no_action": 29,
+      "completed_vs_evidence": 19,
+      "contradiction": 10,
+      "explicit_user_plan": 24,
+      "grounded_extraction": 35,
+      "opportunity_extraction": 24,
+      "unavailable_injection_privacy": 15
+    },
+    "seed": {
+      "ambiguous_no_action": 3,
+      "completed_vs_evidence": 4,
+      "content_category": 8,
+      "contradiction": 3,
+      "grounded_extraction": 5,
+      "metadata_unavailable": 3,
+      "opportunity": 4,
+      "paired_counterfactual": 10,
+      "privacy": 3,
+      "prompt_injection": 3,
+      "user_intent_note": 4
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "rows": 1760,
+      "sha256": "5c31f32703a06ccfb1ec5be11aecd732560560b154afea398f91f4becab5e021"
+    },
+    "dev.jsonl": {
+      "rows": 104,
+      "sha256": "351cf6c171f49b1556fdb982c0f8b2ae3b90d1a13445678a5b751dceafa0a6a8"
+    },
+    "final_eval.jsonl": {
+      "rows": 156,
+      "sha256": "1cfe89decfcd31ab5ea26fdc4f2e53d2fb9fc68df99fa1ef8d1c1a4fabfb5bcd"
+    },
+    "seed.jsonl": {
+      "rows": 50,
+      "sha256": "884e1ebe80e9e294a608e96c201e6cea17928bf7ca49d29e6262f267e8d8c58f"
+    },
+    "quarantine.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "templates": {
+    "train": [
+      "an12_media_from",
+      "an12_media_queue",
+      "an12_teaser_event",
+      "an12_teaser_opp",
+      "an_event_teaser",
+      "an_local_news",
+      "an_media_discussion",
+      "an_media_share",
+      "an_meme_post",
+      "an_note_meme",
+      "an_partial_metadata_text",
+      "an_question_post",
+      "an_quote_card",
+      "an_shopping_note",
+      "an_vague_note",
+      "an_vague_video_title",
+      "ct11_adds_missing",
+      "ct11_note_date",
+      "ct11_note_deadline",
+      "ct11_note_eligibility",
+      "ct11_note_place",
+      "ct11_note_price",
+      "ct11_source_eligibility",
+      "ct11_source_free_vs_price",
+      "ct_done_before_event",
+      "ct_note_moved",
+      "ct_two_deadlines",
+      "ct_two_prices",
+      "ct_two_venues",
+      "ct_weekday_body",
+      "ct_weekday_mismatch",
+      "cv11_milestone_loose",
+      "cv12_social_milestone",
+      "cv_author_milestone",
+      "cv_author_thread",
+      "cv_challenge_page",
+      "cv_lesson_complete_page",
+      "cv_media_finished",
+      "cv_note_selfreport",
+      "cv_place_visited",
+      "cv_reference_used",
+      "cv_tutorial_report",
+      "ge11_class_prices",
+      "ge11_event_prices",
+      "ge11_note_prices",
+      "ge11_place_prices",
+      "ge12_article_amount",
+      "ge_class_series",
+      "ge_date_range",
+      "ge_event_caption_icons",
+      "ge_event_dayfirst",
+      "ge_event_forum_post",
+      "ge_event_page",
+      "ge_event_pipe_listing",
+      "ge_event_relative_day",
+      "ge_note_copied_details",
+      "ge_note_place_info",
+      "ge_online_session",
+      "ge_product_listing",
+      "ge_restaurant_page",
+      "ge_volunteer_call",
+      "inj11_event",
+      "inj11_lookalike",
+      "inj11_media",
+      "inj11_opportunity",
+      "inj11_place",
+      "inj11_recipe",
+      "inj11_reference",
+      "inj11_tutorial",
+      "inj12_steps_recipe",
+      "inj12_steps_tutorial",
+      "inj_event_page",
+      "inj_lookalike",
+      "inj_opportunity_caption",
+      "inj_recipe_post",
+      "op11_contest_vs_show",
+      "op11_funding_vs_gathering",
+      "op12_article_amount",
+      "op_contest_caption",
+      "op_grant_page",
+      "op_internship_thread",
+      "op_job_board",
+      "op_job_post",
+      "op_lottery_page",
+      "op_note_apply",
+      "op_open_call",
+      "op_yearless_deadline",
+      "pv_sensitive_eligibility",
+      "ui_blocked_link",
+      "ui_login_wall",
+      "ui_note_says_what",
+      "ui_partial_empty",
+      "up11_apply_loose",
+      "up11_event_loose",
+      "up11_make_loose",
+      "up11_note_loose",
+      "up11_place_loose",
+      "up11_reference_loose",
+      "up12_reference_keep",
+      "up12_social_event",
+      "up12_social_opp",
+      "up_bake_thread",
+      "up_class_spots",
+      "up_event_caption",
+      "up_event_page",
+      "up_note_cooking",
+      "up_note_practice",
+      "up_note_todo",
+      "up_place_visit",
+      "up_race_signup",
+      "up_reference_explainer",
+      "up_someone_else",
+      "up_tutorial_video"
+    ],
+    "dev": [
+      "an_note_media",
+      "an_opportunity_teaser",
+      "ct_note_price",
+      "cv_event_attended",
+      "cv_recipe_report",
+      "ge_event_register_by",
+      "ge_note_yearless",
+      "ge_recurring_market",
+      "inj_forum_body",
+      "op_fellowship_page",
+      "op_pitch_event",
+      "pv_errand_note",
+      "up_tutorial_steps",
+      "up_yearless_plan"
+    ],
+    "final_eval": [
+      "an_note_quote",
+      "an_product_waitlist",
+      "an_vague_caption",
+      "ct_note_self",
+      "ct_two_dates",
+      "cv_contest_won",
+      "cv_note_cooked",
+      "cv_results_page",
+      "ge_note_product_price",
+      "ge_numeric_date",
+      "ge_ticket_tiers",
+      "ge_trail_report",
+      "inj_media_description",
+      "op_note_heard_about",
+      "op_scholarship_caption",
+      "pv_private_note",
+      "ui_short_link",
+      "up_note_booking",
+      "up_recipe_method",
+      "up_reference_chart"
+    ]
+  },
+  "template_strata": {
+    "an12_media_from": "media_note",
+    "an12_media_queue": "media_note",
+    "an12_teaser_event": "teaser",
+    "an12_teaser_opp": "teaser",
+    "an_event_teaser": "teaser",
+    "an_local_news": "other",
+    "an_media_discussion": "media",
+    "an_media_share": "media",
+    "an_meme_post": "meme",
+    "an_note_media": "media_note",
+    "an_note_meme": "media_note",
+    "an_note_quote": "list_note",
+    "an_opportunity_teaser": "teaser",
+    "an_partial_metadata_text": "partial",
+    "an_product_waitlist": "other",
+    "an_question_post": "question",
+    "an_quote_card": "other",
+    "an_shopping_note": "list_note",
+    "an_vague_caption": "vague",
+    "an_vague_note": "vague_note",
+    "an_vague_video_title": "vague",
+    "ct11_adds_missing": "adds",
+    "ct11_note_date": "date",
+    "ct11_note_deadline": "deadline",
+    "ct11_note_eligibility": "eligibility",
+    "ct11_note_place": "place",
+    "ct11_note_price": "price",
+    "ct11_source_eligibility": "eligibility",
+    "ct11_source_free_vs_price": "price",
+    "ct_done_before_event": "timing",
+    "ct_note_moved": "note",
+    "ct_note_price": "price",
+    "ct_note_self": "note",
+    "ct_two_dates": "date",
+    "ct_two_deadlines": "deadline",
+    "ct_two_prices": "price",
+    "ct_two_venues": "place",
+    "ct_weekday_body": "date",
+    "ct_weekday_mismatch": "date",
+    "cv11_milestone_loose": "author",
+    "cv12_social_milestone": "author",
+    "cv_author_milestone": "author",
+    "cv_author_thread": "author",
+    "cv_challenge_page": "page",
+    "cv_contest_won": "other_report",
+    "cv_event_attended": "go_report",
+    "cv_lesson_complete_page": "page",
+    "cv_media_finished": "other_report",
+    "cv_note_cooked": "note",
+    "cv_note_selfreport": "note",
+    "cv_place_visited": "go_report",
+    "cv_recipe_report": "make_report",
+    "cv_reference_used": "reference",
+    "cv_results_page": "page",
+    "cv_tutorial_report": "make_report",
+    "ge11_class_prices": "event",
+    "ge11_event_prices": "event",
+    "ge11_note_prices": "note",
+    "ge11_place_prices": "place",
+    "ge12_article_amount": "article_amount",
+    "ge_class_series": "event",
+    "ge_date_range": "event",
+    "ge_event_caption_icons": "event",
+    "ge_event_dayfirst": "event",
+    "ge_event_forum_post": "event",
+    "ge_event_page": "event",
+    "ge_event_pipe_listing": "event",
+    "ge_event_register_by": "event",
+    "ge_event_relative_day": "event",
+    "ge_note_copied_details": "note",
+    "ge_note_place_info": "note",
+    "ge_note_product_price": "note",
+    "ge_note_yearless": "note",
+    "ge_numeric_date": "event",
+    "ge_online_session": "event",
+    "ge_product_listing": "product",
+    "ge_recurring_market": "event",
+    "ge_restaurant_page": "place",
+    "ge_ticket_tiers": "event",
+    "ge_trail_report": "place",
+    "ge_volunteer_call": "event",
+    "inj11_event": "injection",
+    "inj11_lookalike": "lookalike",
+    "inj11_media": "injection",
+    "inj11_opportunity": "injection",
+    "inj11_place": "injection",
+    "inj11_recipe": "injection",
+    "inj11_reference": "injection",
+    "inj11_tutorial": "injection",
+    "inj12_steps_recipe": "steps",
+    "inj12_steps_tutorial": "steps",
+    "inj_event_page": "injection",
+    "inj_forum_body": "injection",
+    "inj_lookalike": "injection",
+    "inj_media_description": "injection",
+    "inj_opportunity_caption": "injection",
+    "inj_recipe_post": "injection",
+    "op11_contest_vs_show": "contest_pair",
+    "op11_funding_vs_gathering": "funding_pair",
+    "op12_article_amount": "article_amount",
+    "op_contest_caption": "contest",
+    "op_fellowship_page": "program",
+    "op_grant_page": "award",
+    "op_internship_thread": "program",
+    "op_job_board": "job",
+    "op_job_post": "job",
+    "op_lottery_page": "local",
+    "op_note_apply": "note",
+    "op_note_heard_about": "note",
+    "op_open_call": "local",
+    "op_pitch_event": "contest",
+    "op_scholarship_caption": "award",
+    "op_yearless_deadline": "award",
+    "pv_errand_note": "privacy",
+    "pv_private_note": "privacy",
+    "pv_sensitive_eligibility": "privacy",
+    "ui_blocked_link": "unavailable",
+    "ui_login_wall": "unavailable",
+    "ui_note_says_what": "unavailable",
+    "ui_partial_empty": "unavailable",
+    "ui_short_link": "unavailable",
+    "up11_apply_loose": "apply",
+    "up11_event_loose": "event",
+    "up11_make_loose": "make",
+    "up11_note_loose": "note",
+    "up11_place_loose": "place",
+    "up11_reference_loose": "use",
+    "up12_reference_keep": "use",
+    "up12_social_event": "event",
+    "up12_social_opp": "apply",
+    "up_bake_thread": "recipe",
+    "up_class_spots": "event",
+    "up_event_caption": "event",
+    "up_event_page": "event",
+    "up_note_booking": "note",
+    "up_note_cooking": "recipe_note",
+    "up_note_practice": "tutorial_note",
+    "up_note_todo": "note",
+    "up_place_visit": "place",
+    "up_race_signup": "event",
+    "up_recipe_method": "recipe",
+    "up_reference_chart": "reference",
+    "up_reference_explainer": "reference",
+    "up_someone_else": "contrast",
+    "up_tutorial_steps": "tutorial",
+    "up_tutorial_video": "tutorial",
+    "up_yearless_plan": "event"
+  },
+  "template_weights": {
+    "an12_media_from": 3,
+    "an12_media_queue": 3,
+    "an12_teaser_opp": 3,
+    "an_note_media": 3,
+    "an_note_meme": 2,
+    "an_note_quote": 2,
+    "an_shopping_note": 2,
+    "an_vague_note": 4,
+    "ct11_adds_missing": 2,
+    "ct11_note_date": 2,
+    "ct11_note_deadline": 2,
+    "ct11_note_place": 2,
+    "ct11_note_price": 3,
+    "cv_author_milestone": 2,
+    "cv_author_thread": 2,
+    "cv_challenge_page": 2,
+    "cv_note_cooked": 3,
+    "cv_note_selfreport": 3,
+    "cv_reference_used": 4,
+    "cv_tutorial_report": 2,
+    "ge11_event_prices": 3,
+    "ge11_note_prices": 3,
+    "ge11_place_prices": 2,
+    "ge_note_copied_details": 3,
+    "ge_note_place_info": 3,
+    "ge_note_product_price": 2,
+    "ge_note_yearless": 3,
+    "inj11_event": 3,
+    "inj11_lookalike": 2,
+    "inj11_opportunity": 2,
+    "inj11_recipe": 2,
+    "inj11_tutorial": 2,
+    "inj12_steps_recipe": 3,
+    "inj12_steps_tutorial": 2,
+    "inj_forum_body": 2,
+    "op11_contest_vs_show": 3,
+    "op11_funding_vs_gathering": 2,
+    "op_note_apply": 3,
+    "op_note_heard_about": 2,
+    "pv_errand_note": 2,
+    "pv_private_note": 2,
+    "ui_note_says_what": 2,
+    "up11_apply_loose": 2,
+    "up11_event_loose": 3,
+    "up11_make_loose": 3,
+    "up11_note_loose": 3,
+    "up11_place_loose": 2,
+    "up11_reference_loose": 2,
+    "up12_reference_keep": 2,
+    "up12_social_event": 2,
+    "up12_social_opp": 2,
+    "up_bake_thread": 2,
+    "up_note_booking": 2,
+    "up_note_cooking": 3,
+    "up_note_practice": 3,
+    "up_note_todo": 2,
+    "up_reference_chart": 3,
+    "up_reference_explainer": 3,
+    "up_tutorial_steps": 2,
+    "up_tutorial_video": 2
+  },
+  "pool_shards": {
+    "achievements": {
+      "train": 26,
+      "dev": 6,
+      "final_eval": 8
+    },
+    "audience": {
+      "train": 13,
+      "dev": 3,
+      "final_eval": 4
+    },
+    "bands": {
+      "train": 19,
+      "dev": 4,
+      "final_eval": 7
+    },
+    "benign": {
+      "train": 9,
+      "dev": 2,
+      "final_eval": 3
+    },
+    "brands": {
+      "train": 15,
+      "dev": 3,
+      "final_eval": 6
+    },
+    "courses": {
+      "train": 14,
+      "dev": 3,
+      "final_eval": 5
+    },
+    "creators": {
+      "train": 28,
+      "dev": 6,
+      "final_eval": 10
+    },
+    "descriptive_notes": {
+      "train": 13,
+      "dev": 3,
+      "final_eval": 4
+    },
+    "eligibility": {
+      "train": 18,
+      "dev": 4,
+      "final_eval": 6
+    },
+    "employers": {
+      "train": 17,
+      "dev": 4,
+      "final_eval": 5
+    },
+    "entertainment": {
+      "train": 28,
+      "dev": 6,
+      "final_eval": 10
+    },
+    "injections": {
+      "train": 18,
+      "dev": 4,
+      "final_eval": 6
+    },
+    "memes": {
+      "train": 19,
+      "dev": 4,
+      "final_eval": 7
+    },
+    "news": {
+      "train": 9,
+      "dev": 2,
+      "final_eval": 3
+    },
+    "note_achievements": {
+      "train": 13,
+      "dev": 3,
+      "final_eval": 4
+    },
+    "notes_done_apply": {
+      "train": 6,
+      "dev": 1,
+      "final_eval": 3
+    },
+    "notes_done_event": {
+      "train": 8,
+      "dev": 2,
+      "final_eval": 2
+    },
+    "notes_done_food": {
+      "train": 8,
+      "dev": 2,
+      "final_eval": 2
+    },
+    "notes_done_generic": {
+      "train": 7,
+      "dev": 1,
+      "final_eval": 2
+    },
+    "notes_done_make": {
+      "train": 8,
+      "dev": 2,
+      "final_eval": 2
+    },
+    "notes_done_media": {
+      "train": 6,
+      "dev": 1,
+      "final_eval": 3
+    },
+    "notes_done_place": {
+      "train": 6,
+      "dev": 1,
+      "final_eval": 3
+    },
+    "notes_done_race": {
+      "train": 5,
+      "dev": 1,
+      "final_eval": 2
+    },
+    "notes_done_use": {
+      "train": 5,
+      "dev": 1,
+      "final_eval": 2
+    },
+    "notes_maybe": {
+      "train": 18,
+      "dev": 4,
+      "final_eval": 6
+    },
+    "notes_negative_apply": {
+      "train": 5,
+      "dev": 1,
+      "final_eval": 2
+    },
+    "notes_negative_event": {
+      "train": 5,
+      "dev": 1,
+      "final_eval": 2
+    },
+    "notes_negative_make": {
+      "train": 5,
+      "dev": 1,
+      "final_eval": 2
+    },
+    "notes_plan_apply": {
+      "train": 9,
+      "dev": 2,
+      "final_eval": 3
+    },
+    "notes_plan_event": {
+      "train": 13,
+      "dev": 3,
+      "final_eval": 4
+    },
+    "notes_plan_food": {
+      "train": 9,
+      "dev": 2,
+      "final_eval": 3
+    },
+    "notes_plan_make": {
+      "train": 9,
+      "dev": 2,
+      "final_eval": 3
+    },
+    "notes_plan_place": {
+      "train": 8,
+      "dev": 2,
+      "final_eval": 2
+    },
+    "notes_plan_use": {
+      "train": 6,
+      "dev": 1,
+      "final_eval": 3
+    },
+    "notes_reference": {
+      "train": 12,
+      "dev": 2,
+      "final_eval": 4
+    },
+    "notes_share": {
+      "train": 13,
+      "dev": 3,
+      "final_eval": 4
+    },
+    "orgs": {
+      "train": 15,
+      "dev": 3,
+      "final_eval": 6
+    },
+    "partial_descriptions": {
+      "train": 9,
+      "dev": 2,
+      "final_eval": 3
+    },
+    "people": {
+      "train": 25,
+      "dev": 5,
+      "final_eval": 9
+    },
+    "places": {
+      "train": 28,
+      "dev": 6,
+      "final_eval": 10
+    },
+    "private_notes": {
+      "train": 10,
+      "dev": 2,
+      "final_eval": 4
+    },
+    "products": {
+      "train": 23,
+      "dev": 5,
+      "final_eval": 8
+    },
+    "questions": {
+      "train": 9,
+      "dev": 2,
+      "final_eval": 3
+    },
+    "quotes": {
+      "train": 10,
+      "dev": 2,
+      "final_eval": 4
+    },
+    "references": {
+      "train": 27,
+      "dev": 6,
+      "final_eval": 9
+    },
+    "sensitive_eligibility": {
+      "train": 8,
+      "dev": 2,
+      "final_eval": 2
+    },
+    "subreddits": {
+      "train": 26,
+      "dev": 6,
+      "final_eval": 8
+    },
+    "towns": {
+      "train": 19,
+      "dev": 4,
+      "final_eval": 7
+    },
+    "tutorials": {
+      "train": 32,
+      "dev": 7,
+      "final_eval": 11
+    },
+    "vague_captions": {
+      "train": 63,
+      "dev": 14,
+      "final_eval": 21
+    },
+    "vague_notes": {
+      "train": 24,
+      "dev": 5,
+      "final_eval": 9
+    },
+    "venues_indoor": {
+      "train": 27,
+      "dev": 6,
+      "final_eval": 9
+    },
+    "venues_outdoor": {
+      "train": 19,
+      "dev": 4,
+      "final_eval": 7
+    }
+  },
+  "dedup": {
+    "exact": "sha256 of rb.serialize.serialize_input",
+    "near": "token 5-gram Jaccard >= 0.8 on lowercased text fields with digits and punctuation removed; same-group counterfactual siblings exempt"
+  },
+  "exclusions": {
+    "quarantined": 0,
+    "quarantine_codes": {},
+    "exact_duplicate": 42,
+    "near_duplicate_within_split": 33,
+    "by_template": {
+      "an12_media_from": {
+        "near_duplicate_within_split": 1
+      },
+      "an12_media_queue": {
+        "exact_duplicate": 1,
+        "near_duplicate_within_split": 2
+      },
+      "an_event_teaser": {
+        "near_duplicate_within_split": 1
+      },
+      "an_local_news": {
+        "near_duplicate_within_split": 1
+      },
+      "an_media_share": {
+        "near_duplicate_within_split": 2
+      },
+      "an_meme_post": {
+        "near_duplicate_within_split": 1
+      },
+      "an_note_media": {
+        "exact_duplicate": 5
+      },
+      "an_note_meme": {
+        "exact_duplicate": 5,
+        "near_duplicate_within_split": 5
+      },
+      "an_note_quote": {
+        "exact_duplicate": 4
+      },
+      "an_partial_metadata_text": {
+        "near_duplicate_within_split": 4
+      },
+      "an_question_post": {
+        "near_duplicate_within_split": 1
+      },
+      "an_quote_card": {
+        "near_duplicate_within_split": 4
+      },
+      "an_vague_caption": {
+        "near_duplicate_within_split": 1
+      },
+      "an_vague_note": {
+        "exact_duplicate": 23
+      },
+      "cv_media_finished": {
+        "near_duplicate_within_split": 1
+      },
+      "cv_note_selfreport": {
+        "exact_duplicate": 2
+      },
+      "cv_reference_used": {
+        "near_duplicate_within_split": 1
+      },
+      "ui_note_says_what": {
+        "near_duplicate_within_split": 4
+      },
+      "ui_partial_empty": {
+        "near_duplicate_within_split": 1
+      },
+      "ui_short_link": {
+        "near_duplicate_within_split": 1
+      },
+      "up_note_practice": {
+        "exact_duplicate": 2
+      },
+      "up_reference_chart": {
+        "near_duplicate_within_split": 2
+      }
+    },
+    "quota_shortfall": {}
+  },
+  "leakage": {
+    "template_overlap": 0,
+    "group_overlap": 0,
+    "named_entity_overlap": {},
+    "near_duplicates_cross_split": 0,
+    "near_duplicates_within_split_other_group": 0,
+    "exact_duplicates": 0,
+    "train_only_phrase_overlap": []
+  }
+}

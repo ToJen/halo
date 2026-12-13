@@ -1,0 +1,16 @@
+judge_eval base greedy: strict raw 0.0% (0/156), normalized 0.0% (0/156); parse raw 96.8% (151/156); schema raw 0.0% (0/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/base-greedy
+base  greedy  strict 0.000 validator 0.000 entity_f1 0.000
+judge_eval base seed0: strict raw 0.0% (0/156), normalized 0.0% (0/156); parse raw 98.7% (154/156); schema raw 0.0% (0/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/base-seed0
+base  seed0   strict 0.000 validator 0.000 entity_f1 0.000
+judge_eval base seed1: strict raw 0.0% (0/156), normalized 0.0% (0/156); parse raw 98.1% (153/156); schema raw 0.0% (0/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/base-seed1
+base  seed1   strict 0.000 validator 0.000 entity_f1 0.000
+judge_eval base seed2: strict raw 0.0% (0/156), normalized 0.0% (0/156); parse raw 94.9% (148/156); schema raw 0.0% (0/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/base-seed2
+base  seed2   strict 0.000 validator 0.000 entity_f1 0.000
+judge_eval tuned greedy: strict raw 74.4% (116/156), normalized 74.4% (116/156); parse raw 100.0% (156/156); schema raw 98.7% (154/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/tuned-greedy
+tuned greedy  strict 0.744 validator 0.974 entity_f1 0.816
+judge_eval tuned seed0: strict raw 76.3% (119/156), normalized 76.3% (119/156); parse raw 100.0% (156/156); schema raw 100.0% (156/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/tuned-seed0
+tuned seed0   strict 0.763 validator 0.987 entity_f1 0.829
+judge_eval tuned seed1: strict raw 73.1% (114/156), normalized 73.1% (114/156); parse raw 100.0% (156/156); schema raw 98.1% (153/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/tuned-seed1
+tuned seed1   strict 0.731 validator 0.968 entity_f1 0.816
+judge_eval tuned seed2: strict raw 77.6% (121/156), normalized 77.6% (121/156); parse raw 100.0% (156/156); schema raw 98.7% (154/156); runtime errors 0/156 -> /tmp/realizationbench-run/eval/tuned-seed2
+tuned seed2   strict 0.776 validator 0.974 entity_f1 0.841

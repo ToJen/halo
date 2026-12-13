@@ -1,0 +1,21 @@
+
+Saving the dataset (0/1 shards):   0%|          | 0/1760 [00:00<?, ? examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 1760/1760 [00:00<00:00, 457144.85 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 1760/1760 [00:00<00:00, 440320.61 examples/s]
+
+Saving the dataset (0/1 shards):   0%|          | 0/104 [00:00<?, ? examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 104/104 [00:00<00:00, 49749.96 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 104/104 [00:00<00:00, 46708.17 examples/s]
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-08 05:28:11,428 >> PyTorch: setting up devices
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4474.50it/s]
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:  27%|██▋       | 84/311 [00:00<00:00, 724.10it/s]
+Loading weights:  50%|█████     | 157/311 [00:00<00:00, 613.24it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 927.02it/s]

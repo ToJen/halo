@@ -1,0 +1,46 @@
+{
+  "data": "final_eval.jsonl",
+  "rows": 156,
+  "base": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+  "adapter": "/adapter",
+  "decoding": "greedy, then temperature 0.7 / top-p 0.95 per seed",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": {
+    "base_spec": {
+      "greedy": {
+        "strict_pass_rate": 0.03205128205128205,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.7948717948717948,
+        "validator_pass_rate": 0.1794871794871795,
+        "entity_f1": 0.5510835913312694
+      },
+      "seed0": {
+        "strict_pass_rate": 0.03205128205128205,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.8076923076923077,
+        "validator_pass_rate": 0.19230769230769232,
+        "entity_f1": 0.5527950310559007
+      },
+      "seed1": {
+        "strict_pass_rate": 0.038461538461538464,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.8205128205128205,
+        "validator_pass_rate": 0.1987179487179487,
+        "entity_f1": 0.5527950310559007
+      },
+      "seed2": {
+        "strict_pass_rate": 0.038461538461538464,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.8205128205128205,
+        "validator_pass_rate": 0.19230769230769232,
+        "entity_f1": 0.5386996904024768
+      },
+      "sampled_strict_mean": 0.03632478632478633,
+      "sampled_strict_sd": 0.0037009632640360654
+    }
+  }
+}

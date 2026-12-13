@@ -1,0 +1,19 @@
+{
+  "data": "dev.jsonl",
+  "rows": 104,
+  "base": "Qwen/Qwen3-14B@40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "adapter": "/tmp/scale-14b-v14/checkpoints/checkpoint-524",
+  "decoding": "greedy, then temperature 0.7 / top-p 0.95 per seed",
+  "seeds": [],
+  "results": {
+    "tuned": {
+      "greedy": {
+        "strict_pass_rate": 0.7788461538461539,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "validator_pass_rate": 0.9807692307692307,
+        "entity_f1": 0.9036144578313253
+      }
+    }
+  }
+}

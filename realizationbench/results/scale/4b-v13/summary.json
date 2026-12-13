@@ -1,0 +1,31 @@
+{
+  "model": "4b",
+  "sft": "data/sft-v13",
+  "tag": "-v13",
+  "best": "checkpoint-660",
+  "dev": {
+    "checkpoint-220": {
+      "strict_pass_rate": 0.6730769230769231,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 0.9519230769230769,
+      "validator_pass_rate": 0.7980769230769231,
+      "entity_f1": 0.9529780564263323
+    },
+    "checkpoint-440": {
+      "strict_pass_rate": 0.6730769230769231,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "validator_pass_rate": 0.9807692307692307,
+      "entity_f1": 0.89375
+    },
+    "checkpoint-660": {
+      "strict_pass_rate": 0.6923076923076923,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "validator_pass_rate": 0.9807692307692307,
+      "entity_f1": 0.875
+    }
+  },
+  "train_minutes": 5.8385264356931055,
+  "total_minutes": 13.070230384667715
+}

@@ -1,0 +1,78 @@
+{
+  "data": "final_eval.jsonl",
+  "rows": 156,
+  "base": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+  "adapter": "/tmp/scale-8b-v14/checkpoints/checkpoint-786",
+  "decoding": "greedy, then temperature 0.7 / top-p 0.95 per seed",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": {
+    "base": {
+      "greedy": {
+        "strict_pass_rate": 0.0,
+        "json_parse_rate": 0.967948717948718,
+        "schema_valid_rate": 0.0,
+        "validator_pass_rate": 0.0,
+        "entity_f1": 0.0
+      },
+      "seed0": {
+        "strict_pass_rate": 0.0,
+        "json_parse_rate": 0.9871794871794872,
+        "schema_valid_rate": 0.0,
+        "validator_pass_rate": 0.0,
+        "entity_f1": 0.0
+      },
+      "seed1": {
+        "strict_pass_rate": 0.0,
+        "json_parse_rate": 0.9807692307692307,
+        "schema_valid_rate": 0.0,
+        "validator_pass_rate": 0.0,
+        "entity_f1": 0.0
+      },
+      "seed2": {
+        "strict_pass_rate": 0.0,
+        "json_parse_rate": 0.9487179487179487,
+        "schema_valid_rate": 0.0,
+        "validator_pass_rate": 0.0,
+        "entity_f1": 0.0
+      },
+      "sampled_strict_mean": 0.0,
+      "sampled_strict_sd": 0.0
+    },
+    "tuned": {
+      "greedy": {
+        "strict_pass_rate": 0.75,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "validator_pass_rate": 0.9807692307692307,
+        "entity_f1": 0.8401253918495298
+      },
+      "seed0": {
+        "strict_pass_rate": 0.7628205128205128,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9871794871794872,
+        "validator_pass_rate": 0.9807692307692307,
+        "entity_f1": 0.8364779874213837
+      },
+      "seed1": {
+        "strict_pass_rate": 0.7564102564102564,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9871794871794872,
+        "validator_pass_rate": 0.9743589743589743,
+        "entity_f1": 0.8338557993730408
+      },
+      "seed2": {
+        "strict_pass_rate": 0.782051282051282,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9871794871794872,
+        "validator_pass_rate": 0.9807692307692307,
+        "entity_f1": 0.81875
+      },
+      "sampled_strict_mean": 0.767094017094017,
+      "sampled_strict_sd": 0.01334401281709061
+    }
+  }
+}

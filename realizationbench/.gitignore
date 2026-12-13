@@ -1,0 +1,11 @@
+.env
+*.key
+private/
+data/raw_teacher/
+.venv
+__pycache__/
+.pytest_cache/
+build/
+checkpoints/
+merged/
+results/probe-mlx/adapter/

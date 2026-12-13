@@ -1,0 +1,115 @@
+# SFT: Qwen3-14B LoRA on realizationbench: the 0.6B recipe with only the model and output_dir changed
+# (scale-up run, 2026-12-08). Everything below the header is the 0.6B recipe's text; its notes about 0.6B still apply
+# to data, template and lengths (Qwen3-14B does not tie lm_head; it stays frozen like embed_tokens, so the same 7 projections and no modules_to_save).
+# Copied from Halo 1.3.0 examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml (competition branch 4a6c0a60). Changed:
+#   model_name_or_path + model_revision, dataset (local DatasetDict), test_size removed, chat_template +
+#   force_chat_template, lora_r / lora_alpha, num_train_epochs, gradient_accumulation_steps, warmup_steps, max_length, output_dir, eval and save
+#   cadence, report_to. Everything else is upstream's.
+# Launch from the Halo checkout root, files staged as in recipes/README.md:
+#   whitehalo launch sft recipes/realizationbench/qwen3-0.6b-realizationbench-lora.yaml -n 1 -- --report_to=none
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-14B
+model_revision: 40c069824f4251a91eefaf281ebe4c544efd3e18  # Hub main on 2026-12-08
+
+# --- Dataset ---
+# A local .jsonl loads as a train split only, and Halo then evaluates on the first 100 TRAIN rows; test_size would
+# carve eval rows out of train across counterfactual groups. So scripts/build_halo_dataset.py writes
+# data/sft/train.jsonl (train) and data/sft/dev.jsonl (test) as one save_to_disk DatasetDict, read here. A relative
+# path resolves against /workspace, the mounted Halo checkout. No test_size: it would merge and re-split the two.
+dataset:
+- /tmp/scale-14b-v14/data/halo
+conversation_field: messages
+# Chat template: training and serving use the same bytes, with no <think> block anywhere.
+# - Unset, the hub template is used, and Halo renders SFT rows without enable_thinking, so it writes
+#   "<think>\n\n</think>\n\n" before the last reply; with the marker below that empty block would be trained.
+# - Halo's jinja-templates/qwen3/qwen3-multiturn.jinja writes no think block but drops system messages, and every
+#   row carries rb.serialize.SYSTEM_PROMPT.
+# - So chat_template is qwen3-multiturn.jinja plus the hub's system turn (same bytes as
+#   recipes/qwen3-nothink-system.jinja; tests/test_recipes.py checks it). On the seeds it renders exactly the hub's
+#   enable_thinking=False conversation minus the empty think block (scripts/measure_lengths.py).
+# - assistant_message_template is the template's generation prompt byte for byte, so the loss covers the JSON reply
+#   and its <|im_end|>. force_chat_template is needed to replace the tokenizer's own template.
+# - The checkpoint exports it as chat_template.jinja: evaluate and serve the adapter with that file
+#   (rb.eval --chat-template, vLLM --chat-template). Not the base model: under this template Qwen3-0.6B opens a
+#   <think> block (seen locally), so its baseline uses the hub template with enable_thinking=False.
+assistant_message_template: "<|im_start|>assistant\n"
+chat_template: |
+  {#- realizationbench template for Qwen3 (train and serve). It is Halo 1.3.0's jinja-templates/qwen3/qwen3-multiturn.jinja
+      plus a leading system turn, rendered as the hub template renders one when there are no tools. Assistant turns
+      carry no <think> block, and the generation prompt is the bare header "<|im_start|>assistant\n", which is the
+      recipes' assistant_message_template byte for byte. -#}
+  {%- for message in messages -%}
+    {%- if message.role == "system" and loop.first -%}
+      {{- '<|im_start|>system\n' + message.content + '<|im_end|>\n' -}}
+    {%- elif message.role == "user" -%}
+      {{- '<|im_start|>user\n' + message.content + '<|im_end|>\n' -}}
+    {%- elif message.role == "assistant" -%}
+      {{- '<|im_start|>assistant\n' + message.content + '<|im_end|>\n' -}}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if add_generation_prompt -%}
+    {{- '<|im_start|>assistant\n' -}}
+  {%- endif -%}
+force_chat_template: true
+
+# --- LoRA ---
+# r 16 / alpha 32 (upstream 64 / 128, the same alpha/r of 2): first hypothesis for one narrow task on a 0.6B base
+# and a few thousand rows. Halo's Qwen3-0.6B GPU test uses 64 / 128 for 5 steps to exercise the pipeline, not to
+# tune quality, so it says nothing against 16. r 16 here = 10,092,544 LoRA parameters (PEFT 0.22.0, measured
+# locally), and vLLM serves it without raising --max-lora-rank (default 16).
+# Only the 7 projections: Qwen3-0.6B ties lm_head to embed_tokens (tie_word_embeddings: true), so neither is a
+# target and nothing goes in modules_to_save; the merged model keeps the tie.
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+# Step budget, set from the local MLX probe (results/probe-mlx/REPORT.md): 260 unpacked steps of 4 rows reached
+# dev loss 0.071 and 55.8% dev strict pass. Packed to 1,024 tokens (~279 tokens/row), an epoch is ~283 sequences;
+# upstream's accumulation 4 would give only ~35 optimizer steps in 2 epochs. Accumulation 1 x 3 epochs gives ~210 (v1.0, 1,040 rows; ~295 with v1.1, 1,460 rows)
+# steps (~3,100 rows seen). Estimate, not measured: check the step count in the first log lines. Each epoch is saved
+# and scored on dev with rb.eval; pick by dev, never by final_eval.
+num_train_epochs: 3.0
+gradient_accumulation_steps: 1
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+# Upstream's 32 warmup steps would be most of a run this short. Transformers 5.24.1 reads a float < 1 as a ratio.
+warmup_steps: 0.1
+
+# --- Sequence Length & Packing ---
+# Seeds (seeds/reference_examples.jsonl, prompt + target, Qwen3 tokenizer, this template): p50 278, p90 373,
+# p99 438.1, max 445 tokens; the smallest power of two >= p99 * 1.25 (547.7) is 1024. Rows longer than max_length
+# are DROPPED, not truncated: run scripts/measure_lengths.py on data/sft/*.jsonl before launch, 2048 if any row
+# is over 1024.
+max_length: 1024
+packing: true
+
+# --- Output ---
+output_dir: checkpoints/qwen3-14b-realizationbench-lora
+# Upstream evaluates every 500 steps, more than this whole run: evaluate (dev loss) and save once per epoch instead,
+# so each epoch's adapter can be scored with rb.eval.
+eval_strategy: epoch
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4

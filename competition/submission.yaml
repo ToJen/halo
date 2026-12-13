@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "openrouter"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Evidence, not assumptions: Qwen3-8B LoRA for grounded structured extraction from short unstructured inputs"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Post-trained Qwen/Qwen3-8B with Halo 1.3.0 (LoRA r16, 3 epochs, one H100) on RealizationBench, a benchmark for grounded structured inference: one short unstructured input (a link's page text or a typed note, with an optional accompanying note) must become one schema-valid JSON object with a content type, evidence-grounded deadline, date, place, amount and eligibility (verbatim quotes), an intent label, an action and an ambiguity flag; only the accompanying note may make the intent explicit, missing or conflicting evidence leaves a slot null, and instructions embedded in the source text must be flagged, not followed. Data: a deterministic generator (train, dev, final_eval) plus teacher rewrites of train rows: 1,241 paraphrases with labels unchanged (v1.3) and 490 that also rephrase eligibility and place (v1.4), all validator-clean. On 156 held-out rows (templates and phrasings no training row uses, from the same generator), the base model gets 0% strict pass with the task prompt and 3.2% when given the output format and one example; the adapter gets 76.7% (mean of 3 sampled seeds; 75.0% greedy), 98.1% pass every label rule, 0 non-explicit notes read as plans and 4 of 4 planted instructions flagged (final_eval has only 4). A model-size and data sweep (0.6B to 14B, v1.2 to v1.5 data) is in realizationbench/results/scale/. Halo itself is unchanged."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +54,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash realizationbench/scripts/reproduce.sh"       # ONE command that reproduces your result
+  config: "realizationbench/recipes/qwen3-8b-realizationbench-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 16.0     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,23 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "strict pass rate on realizationbench final_eval (passes the validator; content type, intent and action equal gold; every entity slot null in both or the same evidence from the same field)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "% of 156 rows"
+  baseline: 0.0    # headline number WITHOUT your change (base commit, or the base model)
+  value: 76.7       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "eval_command on one H100 in the public Halo 1.3.0 image: final_eval 156 rows, bf16, batch 64, max 384 new tokens, sampling temperature 0.7 top-p 0.95 at seeds 0 1 2 (value = their mean; greedy alongside); base = Qwen/Qwen3-8B at b968826d with its own template, thinking off, task prompt; adapter = checkpoint-786 of the v1.4 run, training seed 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+  - {label: "greedy", baseline: 0.0, value: 75.0}
+  - {label: "sampled seed 0", baseline: 0.0, value: 76.3}
+  - {label: "sampled seed 1", baseline: 0.0, value: 75.6}
+  - {label: "sampled seed 2", baseline: 0.0, value: 78.2}
+  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +107,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/lifeoftomi/qwen3-8b-realizationbench-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "realizationbench/recipes/qwen3-8b-realizationbench-lora.yaml"            # path of the Halo config you trained with
+  command: "halo launch sft <copy of realizationbench/recipes/qwen3-8b-realizationbench-lora.yaml with the dataset line pointing at the DatasetDict built from realizationbench/data/sft-v14> -- --output_dir=<dir> --report_to=none --seed=42 (run on a Modal H100 through realizationbench/recipes/modal_scale.py --models 8b,14b --sft data/sft-v14 --tag -v14; bash realizationbench/scripts/reproduce.sh runs the same steps)"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/lifeoftomi/realizationbench"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "realizationbench/rb/generate.py (every row of train, dev and final_eval) realizationbench/rb/teacher.py (the v1.3 paraphrases) and realizationbench/rb/teacher_entities.py (the v1.4 rewrites)"      # path of the code that generated it
+  generated_with: ["openrouter: qwen/qwen3-235b-a22b-2507"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python realizationbench/scripts/judge_eval.py --adapter lifeoftomi/qwen3-8b-realizationbench-lora"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "realizationbench/data/final_eval.jsonl (also the final_eval split of https://huggingface.co/datasets/lifeoftomi/realizationbench)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/lifeoftomi/status/2131908496987996315"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -120,9 +125,9 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  used: "Modal: every GPU job, one H100 each in the public Halo image, USD 39.20 of Modal credits in all and USD 0.00 billed (Modal billing report, Dec 1-11): training and evaluating the submitted model, i.e. the 0.6B smoke and full runs, a ten-run sweep (Qwen3 1.7B to 14B, v1.2 to v1.5 data) with dev and final_eval scoring, and the eval_command and run.command rehearsals (USD 16.53, about 3.8 H100-hours); post-freeze research, i.e. distillation, the small edge checkpoints that run offline on an iPhone and the photo study (USD 21.04, about 4.8 H100-hours); and the demo's model server (one L40S, scales to zero; demo/modal_serve.py; USD 1.63). OpenRouter: the teacher qwen/qwen3-235b-a22b-2507 for the v1.3 and v1.4 rewrites (1,731 accepted rows, USD 0.27, zero data retention) and two prompted baselines (that model and openai/gpt-5.6-luna, USD 0.13)"          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/lifeoftomi/realizationbench-demo"           # where to look at what you built, for example a demo
+  video: "https://huggingface.co/spaces/lifeoftomi/realizationbench-demo/resolve/main/film-v4-extraction.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -138,7 +143,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -150,16 +155,30 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/lifeoftomi/realizationbench-demo"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:
+- realizationbench/results/scale
+- realizationbench/results/reproduce
+- realizationbench/results/reproduce-8b-v13
+- realizationbench/results/baseline-spec-8b
+- realizationbench/results/api-baselines
+- realizationbench/results/judge-eval-0.6b
+- realizationbench/results/reproduce-0.6b
+- realizationbench/results/final-eval/REPORT.md
+- realizationbench/results/halo-v12/REPORT.md
+- realizationbench/results/halo-full/REPORT.md
+- realizationbench/results/halo-smoke/REPORT.md
+# paths with logs, traces or profiles
+agents:
+- {name: "Claude Code", model: "claude-opus-5-5"}
+# coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Dataset, eval and demo are new (realizationbench/); Halo is unchanged. final_eval shares no template, phrase pool shard, entity value or counterfactual group with train or dev and is hash-pinned since v1.0. Eleven configurations (the 0.6B model and ten sweep runs) were scored on final_eval (results/scale/REPORT.md lists all), so it is not a single-shot number; the submitted run (8B, v1.4) was chosen by a rule committed before the v1.4 runs were scored: best dev strict pass, 14B only with a lead of 3 or more dev rows (8B v1.3 scored 77.6% greedy / 75.4% mean on final_eval); a later dev-guided v1.5 round (180 generator rows) lifted dev to 98/104 but scored 73.9% mean, so by its own pre-set rule it was not adopted. run.command retrains from scratch and scores: in its rehearsal from a clean checkout (16.0 minutes, 7.8 of them training) the retrained model scored 73.1% greedy and 74.8% mean over the 3 seeds. Same rows with the output format and one example in the prompt, but not the label rules: untuned Qwen3-8B 3.2% greedy, qwen3-235b-a22b-2507 7.1% and gpt-5.6-luna 11.5% (one greedy run each). Demo and writeup: the HF Space above. Agent trajectories are not included in this submission. Trajectories: not submitted. The coding-agent sessions behind this work (Claude Code, listed under agents) also contain unrelated private project material that cannot be published, so they are withheld rather than partially redacted."           # free form: anything else the judges should know
+limitations: "final_eval was held out from training but is not a clean test: eleven configurations were scored on it, its per-slot errors guided the v1.3 and v1.4 data and the v1.5 adoption rule used its mean, so treat it as a validation set. final_eval comes from the same template generator as train (held-out templates), so it measures fit to the generator's conventions; no real-world input was evaluated. Eligibility scores 0 of 12 on final_eval: in 6 rows (greedy) the group is right but the quote starts at for where the gold quote also takes the award noun (bursary for ...), in the other 6 none is given; gold labels were not changed. A bare day (on the 14th) can resolve to the wrong month. With a planted instruction and an accompanying note together, the model can flag the instruction yet let it set the intent (the validator rejects it); final_eval has only 4 planted-instruction rows. Plan and completion cues come from a fixed phrase list. English, synthetic, short inputs."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "Qwen/Qwen3-8B", base_revision: "b968826d9c46dd6066d109eabc6255188de91218", adapter_sha256: "ed083bc45d3c092b070028be9e5c3232bd41258102ca008b7485f5a67629a095"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
